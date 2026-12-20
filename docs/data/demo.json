@@ -1,0 +1,4742 @@
+{
+ "demo": true,
+ "regions": {
+  "asia": {
+   "region": "asia",
+   "generated_utc": "2025-01-31T21:45:00Z",
+   "session_date": "2025-01-31",
+   "fx_to_usd": {
+    "USD": 1.0,
+    "EUR": 1.08,
+    "AUD": 0.65,
+    "GBP": 1.27,
+    "JPY": 0.006667,
+    "HKD": 0.128205,
+    "CHF": 1.136364
+   },
+   "fx_to_eur": {
+    "USD": 0.925926,
+    "EUR": 1.0,
+    "AUD": 0.601852,
+    "GBP": 1.175926,
+    "JPY": 0.006173,
+    "HKD": 0.118708,
+    "CHF": 1.052189
+   },
+   "meta": {
+    "universe": 16,
+    "downloaded": 15,
+    "skipped": 1,
+    "prefiltered": 13,
+    "results": 12,
+    "errors": []
+   },
+   "results": [
+    {
+     "ticker": "4335.T",
+     "name": "Demo Cirro Nikkei",
+     "index": "Nikkei 225",
+     "currency": "JPY",
+     "exchange": null,
+     "sector": "Communication Services",
+     "tradingview": "TSE:4335",
+     "price": 7959.659,
+     "atr": 182.6683,
+     "atr_usd": 1.2178,
+     "avg_volume": 2322815,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 8,
+     "grade": "A+",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 53.07,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 187.2,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 6.33,
+       "note": "resistenza piu' vicina: high52 9115.96, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 7581.81,
+       "stop": 7475.95,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 105.86,
+       "t1": 7740.6,
+       "t2": 7793.53,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.79,
+       "resistance": 7665.76,
+       "warnings": [
+        "resistenza prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 7581.8078,
+      "ema20": 7417.7736,
+      "sma100": 7276.9118,
+      "sma200": 7665.7602,
+      "high52": 9115.9586,
+      "low52": 6334.912
+     }
+    },
+    {
+     "ticker": "XDV.AX",
+     "name": "Demo Meta ASX",
+     "index": "ASX 200",
+     "currency": "AUD",
+     "exchange": null,
+     "sector": "Healthcare",
+     "tradingview": "ASX:XDV",
+     "price": 153.8375,
+     "atr": 3.4932,
+     "atr_usd": 2.2706,
+     "avg_volume": 2309306,
+     "rvol": 0.78,
+     "cult": false,
+     "warnings": [
+      "settore Healthcare: il corso invita a diffidare (p.17)"
+     ],
+     "score": 8,
+     "grade": "A+",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 99.99,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 205.4,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 3.62,
+       "note": "resistenza piu' vicina: sma100 166.48, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 149.81,
+       "stop": 148.06,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.75,
+       "t1": 152.44,
+       "t2": 153.31,
+       "rr_t2": 2.0,
+       "rr_realistico": 1.9,
+       "resistance": 153.14,
+       "warnings": [
+        "resistenza prima del target"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 149.808,
+      "ema20": 149.6064,
+      "sma100": 166.4827,
+      "sma200": 153.1407,
+      "high52": 190.5063,
+      "low52": 92.0285
+     }
+    },
+    {
+     "ticker": "4261.T",
+     "name": "Demo Alfa Nikkei",
+     "index": "Nikkei 225",
+     "currency": "JPY",
+     "exchange": null,
+     "sector": "Technology",
+     "tradingview": "TSE:4261",
+     "price": 9526.7226,
+     "atr": 203.7426,
+     "atr_usd": 1.3584,
+     "avg_volume": 2221105,
+     "rvol": 0.78,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 63.51,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 273.1,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.56,
+       "note": "resistenza piu' vicina: high52 9641.67, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 9221.41,
+       "stop": 9119.54,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 101.87,
+       "t1": 9374.21,
+       "t2": 9425.15,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 9641.67,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 9221.4085,
+      "ema20": 9065.1108,
+      "sma100": 8144.4819,
+      "sma200": 7547.2717,
+      "high52": 9641.6745,
+      "low52": 5628.2754
+     }
+    },
+    {
+     "ticker": "4372.T",
+     "name": "Demo Delta Nikkei",
+     "index": "Nikkei 225",
+     "currency": "JPY",
+     "exchange": null,
+     "sector": "Industrials",
+     "tradingview": "TSE:4372",
+     "price": 8928.3716,
+     "atr": 204.0189,
+     "atr_usd": 1.3602,
+     "avg_volume": 2358597,
+     "rvol": 2.03,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 59.53,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-30: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 262.7,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "n/d: date earnings non disponibili; verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 2.79,
+       "note": "resistenza piu' vicina: high52 9498.48, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 8947.5,
+       "limit": 8967.9,
+       "stop": 8812.3,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 135.2,
+       "t1": 9150.3,
+       "t2": 9217.9,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 9498.48,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 8604.7875,
+      "ema20": 8636.0876,
+      "sma100": 8876.1347,
+      "sma200": 8655.4404,
+      "high52": 9498.4773,
+      "low52": 7446.9634
+     }
+    },
+    {
+     "ticker": "4409.T",
+     "name": "Demo Egeo Nikkei",
+     "index": "Nikkei 225",
+     "currency": "JPY",
+     "exchange": null,
+     "sector": "Healthcare",
+     "tradingview": "TSE:4409",
+     "price": 3757.3839,
+     "atr": 90.1177,
+     "atr_usd": 0.6008,
+     "avg_volume": 2242943,
+     "rvol": 0.77,
+     "cult": false,
+     "warnings": [
+      "settore Healthcare: il corso invita a diffidare (p.17)"
+     ],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 25.05,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 301.9,
+       "note": "da outstanding; milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.5,
+       "note": "supporto piu' vicina: low52 3712.59, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 3905.18,
+       "stop": 3950.24,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 45.06,
+       "t1": 3837.59,
+       "t2": 3815.06,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 3712.59,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 3905.1768,
+      "ema20": 3965.3146,
+      "sma100": 4390.9909,
+      "sma200": 4426.5789,
+      "high52": 4954.5028,
+      "low52": 3712.5869
+     }
+    },
+    {
+     "ticker": "4724.HK",
+     "name": "Demo Jonio Hang",
+     "index": "Hang Seng",
+     "currency": "HKD",
+     "exchange": null,
+     "sector": "Financial Services",
+     "tradingview": "HKEX:4724",
+     "price": 156.7989,
+     "atr": 3.6043,
+     "atr_usd": 0.4621,
+     "avg_volume": 2269977,
+     "rvol": 1.99,
+     "cult": false,
+     "warnings": [
+      "ATR in USD sotto 0.48 (soglia del corso)"
+     ],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 20.1,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-30: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 217.1,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-28",
+       "note": "earnings del 2025-01-28 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.04,
+       "note": "supporto piu' vicina: low52 156.64, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 156.46,
+       "limit": 156.1,
+       "stop": 158.86,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 2.4,
+       "t1": 152.86,
+       "t2": 151.66,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 167.7225,
+      "ema20": 169.5164,
+      "sma100": 179.3052,
+      "sma200": 192.2732,
+      "high52": 219.5661,
+      "low52": 156.6422
+     }
+    },
+    {
+     "ticker": "EOA.AX",
+     "name": "Demo Nova ASX",
+     "index": "ASX 200",
+     "currency": "AUD",
+     "exchange": null,
+     "sector": "Basic Materials",
+     "tradingview": "ASX:EOA",
+     "price": 49.6699,
+     "atr": 1.0946,
+     "atr_usd": 0.7115,
+     "avg_volume": 2112525,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 32.29,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 171.6,
+       "note": "da outstanding; milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.09,
+       "note": "resistenza piu' vicina: high52 49.77, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 49.82,
+       "limit": 49.93,
+       "stop": 48.18,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.64,
+       "t1": 52.28,
+       "t2": 53.1,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 45.9527,
+      "ema20": 45.0849,
+      "sma100": 39.8295,
+      "sma200": 37.545,
+      "high52": 49.7692,
+      "low52": 30.3186
+     }
+    },
+    {
+     "ticker": "JHL.AX",
+     "name": "Demo Kora ASX",
+     "index": "ASX 200",
+     "currency": "AUD",
+     "exchange": null,
+     "sector": "Communication Services",
+     "tradingview": "ASX:JHL",
+     "price": 35.3709,
+     "atr": 0.8047,
+     "atr_usd": 0.5231,
+     "avg_volume": 2314055,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 22.99,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 69.5,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "n/d: date earnings non disponibili; verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 5.1,
+       "note": "supporto piu' vicina: low52 31.27, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 35.86,
+       "stop": 36.36,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.5,
+       "t1": 35.11,
+       "t2": 34.86,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.71,
+       "resistance": 35.51,
+       "warnings": [
+        "supporto prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 35.8575,
+      "ema20": 35.9704,
+      "sma100": 36.3809,
+      "sma200": 35.5052,
+      "high52": 46.1183,
+      "low52": 31.2671
+     }
+    },
+    {
+     "ticker": "LZF.AX",
+     "name": "Demo Onda ASX",
+     "index": "ASX 200",
+     "currency": "AUD",
+     "exchange": null,
+     "sector": "Consumer Cyclical",
+     "tradingview": "ASX:LZF",
+     "price": 51.2366,
+     "atr": 1.2215,
+     "atr_usd": 0.794,
+     "avg_volume": 2263292,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 33.3,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 370.0,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.51,
+       "note": "resistenza piu' vicina: high52 51.85, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 49.0,
+       "stop": 48.27,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.73,
+       "t1": 50.1,
+       "t2": 50.46,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 51.85,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 48.9968,
+      "ema20": 47.7696,
+      "sma100": 39.6046,
+      "sma200": 34.8063,
+      "high52": 51.8548,
+      "low52": 26.965
+     }
+    },
+    {
+     "ticker": "4298.T",
+     "name": "Demo Borea Nikkei",
+     "index": "Nikkei 225",
+     "currency": "JPY",
+     "exchange": null,
+     "sector": "Financial Services",
+     "tradingview": "TSE:4298",
+     "price": 14143.1163,
+     "atr": 304.5783,
+     "atr_usd": 2.0306,
+     "avg_volume": 2096094,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 94.29,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 144.2,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.09,
+       "note": "resistenza piu' vicina: high52 14171.40, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 14186.63,
+       "limit": 14217.09,
+       "stop": 13729.76,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 456.87,
+       "t1": 14871.93,
+       "t2": 15100.37,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 13302.4464,
+      "ema20": 13101.1622,
+      "sma100": 11958.7329,
+      "sma200": 11864.4523,
+      "high52": 14171.4025,
+      "low52": 9201.2111
+     }
+    },
+    {
+     "ticker": "4512.HK",
+     "name": "Demo Faro Hang",
+     "index": "Hang Seng",
+     "currency": "HKD",
+     "exchange": null,
+     "sector": "Basic Materials",
+     "tradingview": "HKEX:4512",
+     "price": 83.7259,
+     "atr": 2.2696,
+     "atr_usd": 0.291,
+     "avg_volume": 1978774,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [
+      "ATR in USD sotto 0.48 (soglia del corso)"
+     ],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": false,
+       "value": 10.73,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-31: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 60.3,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-29",
+       "note": "earnings del 2025-01-29 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.07,
+       "note": "supporto piu' vicina: low52 83.56, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 83.45,
+       "limit": 83.22,
+       "stop": 86.85,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 3.4,
+       "t1": 78.35,
+       "t2": 76.65,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 91.982,
+      "ema20": 93.5739,
+      "sma100": 103.5731,
+      "sma200": 110.9257,
+      "high52": 125.6757,
+      "low52": 83.5588
+     }
+    },
+    {
+     "ticker": "4671.HK",
+     "name": "Demo Iride Hang",
+     "index": "Hang Seng",
+     "currency": "HKD",
+     "exchange": null,
+     "sector": "Technology",
+     "tradingview": "HKEX:4671",
+     "price": 593.7181,
+     "atr": 13.7034,
+     "atr_usd": 1.7568,
+     "avg_volume": 2203741,
+     "rvol": 0.81,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 76.12,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": false,
+       "value": 48.4,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.52,
+       "note": "resistenza piu' vicina: high52 600.88, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 574.21,
+       "stop": 565.77,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 8.44,
+       "t1": 586.87,
+       "t2": 591.09,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 600.88,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 574.2096,
+      "ema20": 563.2012,
+      "sma100": 473.8932,
+      "sma200": 387.4696,
+      "high52": 600.8821,
+      "low52": 248.835
+     }
+    }
+   ]
+  },
+  "europe": {
+   "region": "europe",
+   "generated_utc": "2025-01-31T21:45:00Z",
+   "session_date": "2025-01-31",
+   "fx_to_usd": {
+    "USD": 1.0,
+    "EUR": 1.08,
+    "AUD": 0.65,
+    "GBP": 1.27,
+    "JPY": 0.006667,
+    "HKD": 0.128205,
+    "CHF": 1.136364
+   },
+   "fx_to_eur": {
+    "USD": 0.925926,
+    "EUR": 1.0,
+    "AUD": 0.601852,
+    "GBP": 1.175926,
+    "JPY": 0.006173,
+    "HKD": 0.118708,
+    "CHF": 1.052189
+   },
+   "meta": {
+    "universe": 31,
+    "downloaded": 30,
+    "skipped": 1,
+    "prefiltered": 25,
+    "results": 24,
+    "errors": []
+   },
+   "results": [
+    {
+     "ticker": "DFCA.PA",
+     "name": "Demo Meta CAC",
+     "index": "CAC 40",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Healthcare",
+     "tradingview": "EURONEXT:DFCA",
+     "price": 261.3031,
+     "atr": 5.9669,
+     "atr_usd": 6.4443,
+     "avg_volume": 2241671,
+     "rvol": 1.97,
+     "cult": false,
+     "warnings": [
+      "settore Healthcare: il corso invita a diffidare (p.17)"
+     ],
+     "score": 8,
+     "grade": "A+",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 282.21,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-30: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 209.3,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-28",
+       "note": "earnings del 2025-01-28 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 2.9,
+       "note": "resistenza piu' vicina: sma100 278.59, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 261.86,
+       "limit": 262.46,
+       "stop": 257.91,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 3.95,
+       "t1": 267.78,
+       "t2": 269.76,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 278.59,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 247.9649,
+      "ema20": 248.4256,
+      "sma100": 278.5871,
+      "sma200": 255.2224,
+      "high52": 318.1537,
+      "low52": 150.6424
+     }
+    },
+    {
+     "ticker": "NRXU.DE",
+     "name": "Demo Gemma DAX",
+     "index": "DAX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Consumer Cyclical",
+     "tradingview": "XETR:NRXU",
+     "price": 122.1913,
+     "atr": 3.1917,
+     "atr_usd": 3.447,
+     "avg_volume": 2214960,
+     "rvol": 1.98,
+     "cult": false,
+     "warnings": [],
+     "score": 8,
+     "grade": "A+",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 131.97,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-30: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 175.1,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-28",
+       "note": "earnings del 2025-01-28 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 4.21,
+       "note": "supporto piu' vicina: low52 108.75, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 121.91,
+       "limit": 121.59,
+       "stop": 123.82,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.91,
+       "t1": 119.04,
+       "t2": 118.09,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 108.75,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 129.2367,
+      "ema20": 130.1136,
+      "sma100": 124.6943,
+      "sma200": 122.5063,
+      "high52": 155.8778,
+      "low52": 108.746
+     }
+    },
+    {
+     "ticker": "LZDQ.MI",
+     "name": "Demo Cirro FTSE",
+     "index": "FTSE MIB",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Communication Services",
+     "tradingview": "MIL:LZDQ",
+     "price": 26.7867,
+     "atr": 0.7059,
+     "atr_usd": 0.7624,
+     "avg_volume": 2057793,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 28.93,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-31: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": false,
+       "value": 444.9,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-29",
+       "note": "earnings del 2025-01-29 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 4.65,
+       "note": "supporto piu' vicina: low52 23.51, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 26.7,
+       "limit": 26.63,
+       "stop": 27.76,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.06,
+       "t1": 25.11,
+       "t2": 24.58,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 23.51,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 29.2573,
+      "ema20": 29.775,
+      "sma100": 29.5642,
+      "sma200": 28.2237,
+      "high52": 33.8258,
+      "low52": 23.5064
+     }
+    },
+    {
+     "ticker": "OAVJ.MC",
+     "name": "Demo Vela IBEX",
+     "index": "IBEX 35",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Basic Materials",
+     "tradingview": "BME:OAVJ",
+     "price": 44.6185,
+     "atr": 0.9518,
+     "atr_usd": 1.0279,
+     "avg_volume": 2571070,
+     "rvol": 0.79,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 48.19,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 333.0,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.57,
+       "note": "resistenza piu' vicina: high52 45.16, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 43.55,
+       "stop": 43.07,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.48,
+       "t1": 44.27,
+       "t2": 44.51,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 45.16,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 43.5474,
+      "ema20": 42.8331,
+      "sma100": 39.5183,
+      "sma200": 38.9196,
+      "high52": 45.1569,
+      "low52": 35.1988
+     }
+    },
+    {
+     "ticker": "RBMC.PA",
+     "name": "Demo Onda CAC",
+     "index": "CAC 40",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Consumer Cyclical",
+     "tradingview": "EURONEXT:RBMC",
+     "price": 110.1716,
+     "atr": 3.2019,
+     "atr_usd": 3.458,
+     "avg_volume": 2019498,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 118.99,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-31: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 271.7,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-29",
+       "note": "earnings del 2025-01-29 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.07,
+       "note": "supporto piu' vicina: low52 109.95, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 109.79,
+       "limit": 109.47,
+       "stop": 114.59,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 4.8,
+       "t1": 102.59,
+       "t2": 100.19,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 119.5611,
+      "ema20": 122.5959,
+      "sma100": 147.3303,
+      "sma200": 168.6678,
+      "high52": 210.3893,
+      "low52": 109.9517
+     }
+    },
+    {
+     "ticker": "SKJR.AS",
+     "name": "Demo Faro AEX",
+     "index": "AEX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Basic Materials",
+     "tradingview": "EURONEXT:SKJR",
+     "price": 90.4462,
+     "atr": 1.9659,
+     "atr_usd": 2.1232,
+     "avg_volume": 2160310,
+     "rvol": 0.79,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 97.68,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 237.0,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 6.09,
+       "note": "resistenza piu' vicina: high52 102.41, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 87.62,
+       "stop": 86.43,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.19,
+       "t1": 89.4,
+       "t2": 90.0,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 102.41,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 87.6211,
+      "ema20": 86.8886,
+      "sma100": 84.0885,
+      "sma200": 83.5156,
+      "high52": 102.4111,
+      "low52": 72.2117
+     }
+    },
+    {
+     "ticker": "TTGG.SW",
+     "name": "Demo Sirio SMI",
+     "index": "SMI",
+     "currency": "CHF",
+     "exchange": null,
+     "sector": "Communication Services",
+     "tradingview": "SIX:TTGG",
+     "price": 84.1804,
+     "atr": 2.147,
+     "atr_usd": 2.4398,
+     "avg_volume": 2106433,
+     "rvol": 1.97,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 95.66,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-30: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 75.7,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-28",
+       "note": "earnings del 2025-01-28 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.64,
+       "note": "supporto piu' vicina: sma100 82.81, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 4,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 83.99,
+       "limit": 83.77,
+       "stop": 85.3,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.31,
+       "t1": 82.02,
+       "t2": 81.37,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.9,
+       "resistance": 82.81,
+       "warnings": [
+        "supporto prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 84.8273,
+      "ema20": 83.9309,
+      "sma100": 82.8117,
+      "sma200": 87.7059,
+      "high52": 115.7168,
+      "low52": 76.8987
+     }
+    },
+    {
+     "ticker": "WUWZ.PA",
+     "name": "Demo Lira CAC",
+     "index": "CAC 40",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Industrials",
+     "tradingview": "EURONEXT:WUWZ",
+     "price": 49.2848,
+     "atr": 1.2186,
+     "atr_usd": 1.3161,
+     "avg_volume": 2549381,
+     "rvol": 0.77,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 53.23,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 250.0,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.94,
+       "note": "resistenza piu' vicina: high52 50.43, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 47.24,
+       "stop": 46.49,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.75,
+       "t1": 48.36,
+       "t2": 48.74,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 50.43,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 47.2373,
+      "ema20": 46.4389,
+      "sma100": 44.392,
+      "sma200": 43.7538,
+      "high52": 50.4264,
+      "low52": 35.7522
+     }
+    },
+    {
+     "ticker": "XDUO.AS",
+     "name": "Demo Cirro AEX",
+     "index": "AEX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Communication Services",
+     "tradingview": "EURONEXT:XDUO",
+     "price": 114.5206,
+     "atr": 2.8783,
+     "atr_usd": 3.1086,
+     "avg_volume": 1858662,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 123.68,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-31: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 241.4,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-29",
+       "note": "earnings del 2025-01-29 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 1.15,
+       "note": "supporto piu' vicina: low52 111.20, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 114.15,
+       "limit": 113.86,
+       "stop": 118.47,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 4.32,
+       "t1": 107.67,
+       "t2": 105.51,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.68,
+       "resistance": 111.2,
+       "warnings": [
+        "supporto prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 120.5651,
+      "ema20": 120.9077,
+      "sma100": 119.0859,
+      "sma200": 121.6244,
+      "high52": 140.392,
+      "low52": 111.2011
+     }
+    },
+    {
+     "ticker": "CWFL.MC",
+     "name": "Demo Aria IBEX",
+     "index": "IBEX 35",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Energy",
+     "tradingview": "BME:CWFL",
+     "price": 34.4712,
+     "atr": 0.8202,
+     "atr_usd": 0.8858,
+     "avg_volume": 2294710,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [
+      "settore Energy: il corso invita a diffidare (p.17)"
+     ],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 37.23,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 241.9,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.51,
+       "note": "resistenza piu' vicina: high52 34.89, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 33.24,
+       "stop": 32.74,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.5,
+       "t1": 33.99,
+       "t2": 34.24,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 34.89,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 33.2408,
+      "ema20": 32.729,
+      "sma100": 29.8006,
+      "sma200": 29.9831,
+      "high52": 34.8872,
+      "low52": 24.9184
+     }
+    },
+    {
+     "ticker": "GGST.DE",
+     "name": "Demo Faro DAX",
+     "index": "DAX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Basic Materials",
+     "tradingview": "XETR:GGST",
+     "price": 252.8323,
+     "atr": 5.9305,
+     "atr_usd": 6.4049,
+     "avg_volume": 2238202,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 273.06,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 60.6,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.51,
+       "note": "resistenza piu' vicina: high52 255.88, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 240.0,
+       "stop": 236.58,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 3.42,
+       "t1": 245.13,
+       "t2": 246.84,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 255.88,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 240.0037,
+      "ema20": 234.7157,
+      "sma100": 208.5086,
+      "sma200": 194.3796,
+      "high52": 255.8831,
+      "low52": 169.284
+     }
+    },
+    {
+     "ticker": "JHKM.MC",
+     "name": "Demo Alfa IBEX",
+     "index": "IBEX 35",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Technology",
+     "tradingview": "BME:JHKM",
+     "price": 15.8377,
+     "atr": 0.3383,
+     "atr_usd": 0.3653,
+     "avg_volume": 2238326,
+     "rvol": 1.97,
+     "cult": false,
+     "warnings": [
+      "ATR in USD sotto 0.48 (soglia del corso)"
+     ],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 17.1,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-30: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 320.9,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "n/d: date earnings non disponibili; verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.51,
+       "note": "resistenza piu' vicina: high52 16.01, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 15.87,
+       "limit": 15.9,
+       "stop": 15.63,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.24,
+       "t1": 16.23,
+       "t2": 16.35,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.58,
+       "resistance": 16.01,
+       "warnings": [
+        "resistenza prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 14.768,
+      "ema20": 14.6917,
+      "sma100": 14.2485,
+      "sma200": 13.5257,
+      "high52": 16.0085,
+      "low52": 11.8056
+     }
+    },
+    {
+     "ticker": "LZEQ.AS",
+     "name": "Demo Egeo AEX",
+     "index": "AEX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Healthcare",
+     "tradingview": "EURONEXT:LZEQ",
+     "price": 117.4527,
+     "atr": 2.8429,
+     "atr_usd": 3.0703,
+     "avg_volume": 2043267,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [
+      "settore Healthcare: il corso invita a diffidare (p.17)"
+     ],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 126.85,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 288.6,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.96,
+       "note": "resistenza piu' vicina: high52 120.17, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 117.83,
+       "limit": 118.11,
+       "stop": 113.57,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 4.26,
+       "t1": 124.22,
+       "t2": 126.35,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.55,
+       "resistance": 120.17,
+       "warnings": [
+        "resistenza prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 113.1181,
+      "ema20": 112.368,
+      "sma100": 104.066,
+      "sma200": 97.1929,
+      "high52": 120.1725,
+      "low52": 72.3454
+     }
+    },
+    {
+     "ticker": "PJRY.PA",
+     "name": "Demo Kora CAC",
+     "index": "CAC 40",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Communication Services",
+     "tradingview": "EURONEXT:PJRY",
+     "price": 119.2995,
+     "atr": 2.6957,
+     "atr_usd": 2.9114,
+     "avg_volume": 2068615,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 128.84,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 116.8,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "n/d: date earnings non disponibili; verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 5.56,
+       "note": "resistenza piu' vicina: high52 134.28, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 119.67,
+       "limit": 119.94,
+       "stop": 115.63,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 4.04,
+       "t1": 125.73,
+       "t2": 127.75,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 134.28,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 116.006,
+      "ema20": 115.9754,
+      "sma100": 115.5226,
+      "sma200": 118.4181,
+      "high52": 134.2834,
+      "low52": 91.0409
+     }
+    },
+    {
+     "ticker": "VLAK.MC",
+     "name": "Demo Zefiro IBEX",
+     "index": "IBEX 35",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Consumer Cyclical",
+     "tradingview": "BME:VLAK",
+     "price": 27.9293,
+     "atr": 0.6856,
+     "atr_usd": 0.7404,
+     "avg_volume": 2003183,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 30.16,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": false,
+       "value": 534.2,
+       "note": "da outstanding; milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 3.65,
+       "note": "resistenza piu' vicina: sma100 30.43, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 4,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 28.02,
+       "limit": 28.09,
+       "stop": 26.99,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.03,
+       "t1": 29.56,
+       "t2": 30.08,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 30.43,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 27.2819,
+      "ema20": 27.6742,
+      "sma100": 30.4292,
+      "sma200": 31.4213,
+      "high52": 36.1127,
+      "low52": 25.8963
+     }
+    },
+    {
+     "ticker": "XDTO.MI",
+     "name": "Demo Alfa FTSE",
+     "index": "FTSE MIB",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Technology",
+     "tradingview": "MIL:XDTO",
+     "price": 46.7575,
+     "atr": 0.9741,
+     "atr_usd": 1.0521,
+     "avg_volume": 2144682,
+     "rvol": 1.98,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 50.5,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-30: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 121.7,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-28",
+       "note": "earnings del 2025-01-28 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.05,
+       "note": "resistenza piu' vicina: high52 46.80, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 46.85,
+       "limit": 46.95,
+       "stop": 46.15,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.7,
+       "t1": 47.9,
+       "t2": 48.25,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 44.0044,
+      "ema20": 43.2766,
+      "sma100": 39.0573,
+      "sma200": 36.2991,
+      "high52": 46.8043,
+      "low52": 27.1599
+     }
+    },
+    {
+     "ticker": "AELH.SW",
+     "name": "Demo Tevere SMI",
+     "index": "SMI",
+     "currency": "CHF",
+     "exchange": null,
+     "sector": "Industrials",
+     "tradingview": "SIX:AELH",
+     "price": 50.7885,
+     "atr": 1.1303,
+     "atr_usd": 1.2844,
+     "avg_volume": 2294812,
+     "rvol": 0.81,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 57.71,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 266.0,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.54,
+       "note": "supporto piu' vicina: low52 50.18, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 52.01,
+       "stop": 52.62,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.61,
+       "t1": 51.1,
+       "t2": 50.79,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 50.18,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 52.0115,
+      "ema20": 52.715,
+      "sma100": 58.0375,
+      "sma200": 62.0329,
+      "high52": 74.2966,
+      "low52": 50.183
+     }
+    },
+    {
+     "ticker": "FXWE.SW",
+     "name": "Demo Quarzo SMI",
+     "index": "SMI",
+     "currency": "CHF",
+     "exchange": null,
+     "sector": "Technology",
+     "tradingview": "SIX:FXWE",
+     "price": 95.5608,
+     "atr": 2.2242,
+     "atr_usd": 2.5275,
+     "avg_volume": 1990435,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 108.59,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 328.9,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.09,
+       "note": "resistenza piu' vicina: high52 95.77, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 95.86,
+       "limit": 96.09,
+       "stop": 92.52,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 3.34,
+       "t1": 100.87,
+       "t2": 102.54,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 91.2856,
+      "ema20": 91.014,
+      "sma100": 89.6945,
+      "sma200": 87.9562,
+      "high52": 95.772,
+      "low52": 64.3109
+     }
+    },
+    {
+     "ticker": "IYMX.DE",
+     "name": "Demo Jonio DAX",
+     "index": "DAX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Financial Services",
+     "tradingview": "XETR:IYMX",
+     "price": 152.0804,
+     "atr": 3.1159,
+     "atr_usd": 3.3652,
+     "avg_volume": 2350199,
+     "rvol": 0.79,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 164.25,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": false,
+       "value": 415.1,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.59,
+       "note": "resistenza piu' vicina: high52 153.92, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 146.67,
+       "stop": 145.11,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.56,
+       "t1": 149.01,
+       "t2": 149.79,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 153.92,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 146.6666,
+      "ema20": 144.8108,
+      "sma100": 136.0622,
+      "sma200": 127.2337,
+      "high52": 153.9155,
+      "low52": 110.4602
+     }
+    },
+    {
+     "ticker": "KQHB.PA",
+     "name": "Demo Nova CAC",
+     "index": "CAC 40",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Basic Materials",
+     "tradingview": "EURONEXT:KQHB",
+     "price": 106.086,
+     "atr": 2.8305,
+     "atr_usd": 3.0569,
+     "avg_volume": 2359386,
+     "rvol": 0.81,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 114.57,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 306.0,
+       "note": "da outstanding; milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.45,
+       "note": "supporto piu' vicina: low52 104.82, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 111.16,
+       "stop": 112.58,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.42,
+       "t1": 109.03,
+       "t2": 108.32,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 104.82,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 111.1575,
+      "ema20": 113.812,
+      "sma100": 130.9873,
+      "sma200": 140.0855,
+      "high52": 167.2023,
+      "low52": 104.8212
+     }
+    },
+    {
+     "ticker": "MIBF.SW",
+     "name": "Demo Rotta SMI",
+     "index": "SMI",
+     "currency": "CHF",
+     "exchange": null,
+     "sector": "Financial Services",
+     "tradingview": "SIX:MIBF",
+     "price": 217.7642,
+     "atr": 5.1013,
+     "atr_usd": 5.7969,
+     "avg_volume": 2292668,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 247.46,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 337.3,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "n/d: date earnings non disponibili; verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.46,
+       "note": "resistenza piu' vicina: sma100 220.11, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 212.86,
+       "stop": 209.58,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 3.28,
+       "t1": 217.78,
+       "t2": 219.42,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 220.11,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 212.8642,
+      "ema20": 211.7123,
+      "sma100": 220.1071,
+      "sma200": 205.2715,
+      "high52": 253.5728,
+      "low52": 168.8757
+     }
+    },
+    {
+     "ticker": "QSPN.AS",
+     "name": "Demo Borea AEX",
+     "index": "AEX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Financial Services",
+     "tradingview": "EURONEXT:QSPN",
+     "price": 88.0033,
+     "atr": 2.3286,
+     "atr_usd": 2.5149,
+     "avg_volume": 2251984,
+     "rvol": 0.78,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 95.04,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": false,
+       "value": 430.6,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.45,
+       "note": "supporto piu' vicina: low52 86.95, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 4,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 91.78,
+       "stop": 92.94,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.16,
+       "t1": 90.04,
+       "t2": 89.46,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 86.95,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 91.7806,
+      "ema20": 93.5166,
+      "sma100": 93.8378,
+      "sma200": 95.7489,
+      "high52": 114.4722,
+      "low52": 86.954
+     }
+    },
+    {
+     "ticker": "UCCV.DE",
+     "name": "Demo Hydra DAX",
+     "index": "DAX",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Energy",
+     "tradingview": "XETR:UCCV",
+     "price": 61.8832,
+     "atr": 1.5333,
+     "atr_usd": 1.656,
+     "avg_volume": 2590998,
+     "rvol": 0.81,
+     "cult": false,
+     "warnings": [
+      "settore Energy: il corso invita a diffidare (p.17)"
+     ],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 66.83,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 366.8,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.48,
+       "note": "supporto piu' vicina: low52 61.15, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 63.52,
+       "stop": 64.41,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.89,
+       "t1": 62.19,
+       "t2": 61.74,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 61.15,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 63.5173,
+      "ema20": 64.107,
+      "sma100": 67.6397,
+      "sma200": 77.3387,
+      "high52": 95.1273,
+      "low52": 61.1454
+     }
+    },
+    {
+     "ticker": "ZVNS.MI",
+     "name": "Demo Egeo FTSE",
+     "index": "FTSE MIB",
+     "currency": "EUR",
+     "exchange": null,
+     "sector": "Healthcare",
+     "tradingview": "MIL:ZVNS",
+     "price": 11.3274,
+     "atr": 0.2382,
+     "atr_usd": 0.2572,
+     "avg_volume": 1908202,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [
+      "ATR in USD sotto 0.48 (soglia del corso)",
+      "settore Healthcare: il corso invita a diffidare (p.17)"
+     ],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": false,
+       "value": 12.23,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 321.2,
+       "note": "da outstanding; milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.1,
+       "note": "resistenza piu' vicina: high52 11.35, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 4,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 11.36,
+       "limit": 11.39,
+       "stop": 11.0,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.36,
+       "t1": 11.9,
+       "t2": 12.08,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 10.6012,
+      "ema20": 10.4906,
+      "sma100": 9.6239,
+      "sma200": 9.5572,
+      "high52": 11.35,
+      "low52": 8.5475
+     }
+    }
+   ]
+  },
+  "us": {
+   "region": "us",
+   "generated_utc": "2025-01-31T21:45:00Z",
+   "session_date": "2025-01-31",
+   "fx_to_usd": {
+    "USD": 1.0,
+    "EUR": 1.08,
+    "AUD": 0.65,
+    "GBP": 1.27,
+    "JPY": 0.006667,
+    "HKD": 0.128205,
+    "CHF": 1.136364
+   },
+   "fx_to_eur": {
+    "USD": 0.925926,
+    "EUR": 1.0,
+    "AUD": 0.601852,
+    "GBP": 1.175926,
+    "JPY": 0.006173,
+    "HKD": 0.118708,
+    "CHF": 1.052189
+   },
+   "meta": {
+    "universe": 16,
+    "downloaded": 15,
+    "skipped": 1,
+    "prefiltered": 13,
+    "results": 12,
+    "errors": []
+   },
+   "results": [
+    {
+     "ticker": "JHIM",
+     "name": "Demo Meta S&P",
+     "index": "S&P SmallCap 600",
+     "currency": "USD",
+     "exchange": "NMS",
+     "sector": "Healthcare",
+     "tradingview": "NASDAQ:JHIM",
+     "price": 52.4627,
+     "atr": 1.1913,
+     "atr_usd": 1.1913,
+     "avg_volume": 2309306,
+     "rvol": 0.78,
+     "cult": false,
+     "warnings": [
+      "settore Healthcare: il corso invita a diffidare (p.17)"
+     ],
+     "score": 8,
+     "grade": "A+",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 52.46,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 282.6,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 3.62,
+       "note": "resistenza piu' vicina: sma100 56.78, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 51.09,
+       "stop": 50.49,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.6,
+       "t1": 51.99,
+       "t2": 52.29,
+       "rr_t2": 2.0,
+       "rr_realistico": 1.89,
+       "resistance": 52.23,
+       "warnings": [
+        "resistenza prima del target"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 51.0886,
+      "ema20": 51.0198,
+      "sma100": 56.7751,
+      "sma200": 52.2251,
+      "high52": 64.9678,
+      "low52": 31.3842
+     }
+    },
+    {
+     "ticker": "RBKC",
+     "name": "Demo Cirro S&P",
+     "index": "S&P 500",
+     "currency": "USD",
+     "exchange": "NMS",
+     "sector": "Communication Services",
+     "tradingview": "NASDAQ:RBKC",
+     "price": 82.512,
+     "atr": 1.8936,
+     "atr_usd": 1.8936,
+     "avg_volume": 2322815,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 7,
+     "grade": "A",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 82.51,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": false,
+       "value": 420.6,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 6.33,
+       "note": "resistenza piu' vicina: high52 94.50, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 78.6,
+       "stop": 77.5,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.1,
+       "t1": 80.25,
+       "t2": 80.8,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.79,
+       "resistance": 79.47,
+       "warnings": [
+        "resistenza prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 78.5951,
+      "ema20": 76.8947,
+      "sma100": 75.4345,
+      "sma200": 79.4654,
+      "high52": 94.4986,
+      "low52": 65.6695
+     }
+    },
+    {
+     "ticker": "DFAA",
+     "name": "Demo Alfa S&P",
+     "index": "S&P 500",
+     "currency": "USD",
+     "exchange": "NMS",
+     "sector": "Technology",
+     "tradingview": "NASDAQ:DFAA",
+     "price": 106.9515,
+     "atr": 2.2873,
+     "atr_usd": 2.2873,
+     "avg_volume": 2221105,
+     "rvol": 0.78,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 106.95,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 244.7,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.56,
+       "note": "resistenza piu' vicina: high52 108.24, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 103.52,
+       "stop": 102.38,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.14,
+       "t1": 105.23,
+       "t2": 105.8,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 108.24,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 103.5239,
+      "ema20": 101.7692,
+      "sma100": 91.4338,
+      "sma200": 84.7292,
+      "high52": 108.242,
+      "low52": 63.1857
+     }
+    },
+    {
+     "ticker": "FXUE",
+     "name": "Demo Egeo S&P",
+     "index": "S&P 500",
+     "currency": "USD",
+     "exchange": "NYQ",
+     "sector": "Healthcare",
+     "tradingview": "NYSE:FXUE",
+     "price": 292.5211,
+     "atr": 7.0159,
+     "atr_usd": 7.0159,
+     "avg_volume": 2242943,
+     "rvol": 0.77,
+     "cult": false,
+     "warnings": [
+      "settore Healthcare: il corso invita a diffidare (p.17)"
+     ],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 292.52,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 354.0,
+       "note": "da outstanding; milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.5,
+       "note": "supporto piu' vicina: low52 289.03, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 304.03,
+       "stop": 307.54,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 3.51,
+       "t1": 298.76,
+       "t2": 297.01,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 289.03,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 304.0272,
+      "ema20": 308.709,
+      "sma100": 341.8489,
+      "sma200": 344.6195,
+      "high52": 385.7196,
+      "low52": 289.0336
+     }
+    },
+    {
+     "ticker": "HPOI",
+     "name": "Demo Iride S&P",
+     "index": "S&P MidCap 400",
+     "currency": "USD",
+     "exchange": "NMS",
+     "sector": "Technology",
+     "tradingview": "NASDAQ:HPOI",
+     "price": 235.081,
+     "atr": 5.4258,
+     "atr_usd": 5.4258,
+     "avg_volume": 2203741,
+     "rvol": 0.81,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 235.08,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 250.1,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.52,
+       "note": "resistenza piu' vicina: high52 237.92, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 227.36,
+       "stop": 224.02,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 3.34,
+       "t1": 232.37,
+       "t2": 234.04,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 237.92,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 227.3567,
+      "ema20": 222.9979,
+      "sma100": 187.6367,
+      "sma200": 153.4175,
+      "high52": 237.9176,
+      "low52": 98.5255
+     }
+    },
+    {
+     "ticker": "MIZF",
+     "name": "Demo Faro S&P",
+     "index": "S&P MidCap 400",
+     "currency": "USD",
+     "exchange": "ASE",
+     "sector": "Basic Materials",
+     "tradingview": "AMEX:MIZF",
+     "price": 45.4353,
+     "atr": 1.2316,
+     "atr_usd": 1.2316,
+     "avg_volume": 1978774,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 45.44,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-31: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 249.7,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-29",
+       "note": "earnings del 2025-01-29 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.07,
+       "note": "supporto piu' vicina: low52 45.34, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 45.28,
+       "limit": 45.16,
+       "stop": 47.13,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.85,
+       "t1": 42.5,
+       "t2": 41.58,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 49.9155,
+      "ema20": 50.7794,
+      "sma100": 56.2057,
+      "sma200": 60.1956,
+      "high52": 68.2,
+      "low52": 45.3446
+     }
+    },
+    {
+     "ticker": "OATJ",
+     "name": "Demo Jonio S&P",
+     "index": "S&P MidCap 400",
+     "currency": "USD",
+     "exchange": "NGM",
+     "sector": "Financial Services",
+     "tradingview": "NASDAQ:OATJ",
+     "price": 100.2331,
+     "atr": 2.304,
+     "atr_usd": 2.304,
+     "avg_volume": 2269977,
+     "rvol": 1.99,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 100.23,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-30: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 265.1,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-28",
+       "note": "earnings del 2025-01-28 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.04,
+       "note": "supporto piu' vicina: low52 100.13, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "short",
+       "short": true,
+       "order_type": "STOP-LIMIT",
+       "entry": 100.02,
+       "limit": 99.79,
+       "stop": 101.55,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.53,
+       "t1": 97.72,
+       "t2": 96.96,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 107.2159,
+      "ema20": 108.3626,
+      "sma100": 114.6201,
+      "sma200": 122.9099,
+      "high52": 140.3568,
+      "low52": 100.1329
+     }
+    },
+    {
+     "ticker": "VLYK",
+     "name": "Demo Kora S&P",
+     "index": "S&P SmallCap 600",
+     "currency": "USD",
+     "exchange": "NYQ",
+     "sector": "Communication Services",
+     "tradingview": "NYSE:VLYK",
+     "price": 46.3453,
+     "atr": 1.0544,
+     "atr_usd": 1.0544,
+     "avg_volume": 2314055,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 46.35,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": -5.66,
+       "note": "catalizzatore del 2025-01-28: gap -0.40%, var -5.66%"
+      },
+      "float": {
+       "ok": true,
+       "value": 123.8,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "n/d: date earnings non disponibili; verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.03,
+       "note": "chiusura a 0.03 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 5.1,
+       "note": "supporto piu' vicina: low52 40.97, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": -0.4,
+      "change_pct": -5.66,
+      "rvol": 3.2,
+      "direction": "short",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "short",
+       "short": true,
+       "order_type": "LIMIT",
+       "entry": 46.98,
+       "stop": 47.64,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.66,
+       "t1": 45.99,
+       "t2": 45.66,
+       "rr_t2": 2.0,
+       "rr_realistico": 0.69,
+       "resistance": 46.52,
+       "warnings": [
+        "supporto prima del target",
+        "rr realistico < 1.5"
+       ]
+      }
+     ],
+     "levels": {
+      "ema13": 46.9829,
+      "ema20": 47.1309,
+      "sma100": 47.6688,
+      "sma200": 46.5214,
+      "high52": 60.4273,
+      "low52": 40.9683
+     }
+    },
+    {
+     "ticker": "XDSO",
+     "name": "Demo Onda S&P",
+     "index": "S&P SmallCap 600",
+     "currency": "USD",
+     "exchange": "NMS",
+     "sector": "Consumer Cyclical",
+     "tradingview": "NASDAQ:XDSO",
+     "price": 81.8534,
+     "atr": 1.9514,
+     "atr_usd": 1.9514,
+     "avg_volume": 2263292,
+     "rvol": 0.8,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 81.85,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-28: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 92.8,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": true,
+       "value": "2025-01-24",
+       "note": "earnings del 2025-01-24 (entro 10 giorni dal catalizzatore)"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.51,
+       "note": "resistenza piu' vicina: high52 82.84, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-28",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 3
+     },
+     "setups": [
+      {
+       "type": "retest_13ema",
+       "direction": "long",
+       "short": false,
+       "order_type": "LIMIT",
+       "entry": 78.28,
+       "stop": 77.11,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.17,
+       "t1": 80.03,
+       "t2": 80.62,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 82.84,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 78.2753,
+      "ema20": 76.3147,
+      "sma100": 63.2707,
+      "sma200": 55.6051,
+      "high52": 82.8411,
+      "low52": 43.0782
+     }
+    },
+    {
+     "ticker": "YMPD",
+     "name": "Demo Delta S&P",
+     "index": "S&P 500",
+     "currency": "USD",
+     "exchange": "NGM",
+     "sector": "Industrials",
+     "tradingview": "NASDAQ:YMPD",
+     "price": 52.4274,
+     "atr": 1.198,
+     "atr_usd": 1.198,
+     "avg_volume": 2358597,
+     "rvol": 2.03,
+     "cult": false,
+     "warnings": [],
+     "score": 6,
+     "grade": "A-",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 52.43,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-30: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 93.2,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "n/d: date earnings non disponibili; verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": true,
+       "value": 2.79,
+       "note": "resistenza piu' vicina: high52 55.78, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 1,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-30",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 1
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 52.54,
+       "limit": 52.66,
+       "stop": 51.75,
+       "stop_clamped": false,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 0.79,
+       "t1": 53.72,
+       "t2": 54.12,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": 55.78,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 50.5273,
+      "ema20": 50.7111,
+      "sma100": 52.1207,
+      "sma200": 50.8247,
+      "high52": 55.775,
+      "low52": 43.7286
+     }
+    },
+    {
+     "ticker": "AEJH",
+     "name": "Demo Hydra S&P",
+     "index": "S&P MidCap 400",
+     "currency": "USD",
+     "exchange": "NYQ",
+     "sector": "Energy",
+     "tradingview": "NYSE:AEJH",
+     "price": 46.7745,
+     "atr": 1.0676,
+     "atr_usd": 1.0676,
+     "avg_volume": 2318488,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [
+      "settore Energy: il corso invita a diffidare (p.17)"
+     ],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 46.77,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": true,
+       "value": 363.1,
+       "note": "milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.09,
+       "note": "resistenza piu' vicina: high52 46.87, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": false,
+       "value": 2,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 46.92,
+       "limit": 47.03,
+       "stop": 45.32,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.6,
+       "t1": 49.32,
+       "t2": 50.12,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 44.6162,
+      "ema20": 44.3664,
+      "sma100": 42.4418,
+      "sma200": 37.7164,
+      "high52": 46.868,
+      "low52": 30.2763
+     }
+    },
+    {
+     "ticker": "QSNN",
+     "name": "Demo Nova S&P",
+     "index": "S&P SmallCap 600",
+     "currency": "USD",
+     "exchange": "NYQ",
+     "sector": "Basic Materials",
+     "tradingview": "NYSE:QSNN",
+     "price": 37.6566,
+     "atr": 0.8298,
+     "atr_usd": 0.8298,
+     "avg_volume": 2112525,
+     "rvol": 3.2,
+     "cult": false,
+     "warnings": [],
+     "score": 5,
+     "grade": "B",
+     "filters": {
+      "prezzo": {
+       "ok": true,
+       "value": 37.66,
+       "note": "prezzo in USD, range 15-400"
+      },
+      "gap": {
+       "ok": true,
+       "value": 6.0,
+       "note": "catalizzatore del 2025-01-31: gap +0.40%, var +6.00%"
+      },
+      "float": {
+       "ok": false,
+       "value": 442.7,
+       "note": "da outstanding; milioni di azioni, range 60-400"
+      },
+      "notizia": {
+       "ok": null,
+       "value": null,
+       "note": "verifica notizia su Investing"
+      },
+      "pattern": {
+       "ok": true,
+       "value": 0.96,
+       "note": "chiusura a 0.96 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+      },
+      "volume": {
+       "ok": true,
+       "value": 3.2,
+       "note": "RVOL del catalizzatore (soglia 2.0)"
+      },
+      "spazio": {
+       "ok": false,
+       "value": 0.09,
+       "note": "resistenza piu' vicina: high52 37.73, distanza in ATR (soglia 2.0)"
+      },
+      "giorni_caldi": {
+       "ok": true,
+       "value": 3,
+       "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+      }
+     },
+     "catalyst": {
+      "date": "2025-01-31",
+      "gap_pct": 0.4,
+      "change_pct": 6.0,
+      "rvol": 3.2,
+      "direction": "long",
+      "days_ago": 0
+     },
+     "setups": [
+      {
+       "type": "rottura_massimo",
+       "direction": "long",
+       "short": false,
+       "order_type": "STOP-LIMIT",
+       "entry": 37.77,
+       "limit": 37.86,
+       "stop": 36.53,
+       "stop_clamped": true,
+       "valid": "solo sessione successiva",
+       "risk_per_share": 1.24,
+       "t1": 39.63,
+       "t2": 40.25,
+       "rr_t2": 2.0,
+       "rr_realistico": 2.0,
+       "resistance": null,
+       "warnings": []
+      }
+     ],
+     "levels": {
+      "ema13": 34.8385,
+      "ema20": 34.1805,
+      "sma100": 30.1963,
+      "sma200": 28.4643,
+      "high52": 37.7319,
+      "low52": 22.9857
+     }
+    }
+   ]
+  }
+ }
+}

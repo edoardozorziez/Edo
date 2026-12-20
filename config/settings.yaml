@@ -1,0 +1,64 @@
+# Tutte le soglie dello screener. Le percentuali sono espresse in punti percentuali (3.5 = 3,5%).
+data:
+  batch_size: 100            # ticker per chiamata yf.download
+  min_bars: 220              # sotto questa soglia il ticker e' scartato
+  stale_days: 7              # ultima barra piu' vecchia di N giorni rispetto alla piu' recente => scartato
+  retries: 3
+  backoff_s: 3
+  fundamentals_workers: 6
+  fundamentals_timeout_s: 25
+
+indicators:
+  ema_fast: 13
+  ema_slow: 20
+  sma_mid: 100
+  sma_long: 200
+  atr_period: 14
+  vol_avg_period: 20         # sessioni PRECEDENTI a quella corrente
+  week52_bars: 252
+
+catalyst:
+  lookback: 5                # ultime N sessioni
+  threshold_pct: 3.5         # |gap%| o |var%|
+
+filters:
+  price_usd: [15, 400]
+  float_m: [60, 400]         # milioni di azioni
+  news_days_before: 10
+  rvol_min: 2.0              # volume del catalizzatore
+  pattern_top: 0.66          # long: posizione chiusura nel range >= 0.66 (short: <= 1-0.66 = 0.34)
+  retrace_max: 0.5           # max ritracciamento del corpo del catalizzatore
+  space_atr: 2.0             # distanza dalla resistenza/supporto piu' vicino in ATR
+  hot_days:
+    lookback: 20
+    threshold_pct: 3.0
+    min_count: 3
+
+extras:
+  atr_usd_min: 0.48          # corso
+  cult_avg_volume: 10000000
+  warn_sectors: [healthcare, energy]
+
+setups:
+  tick: 0.01
+  retest_13ema:
+    touch_atr: 0.25
+    stop_lookback: 3
+    stop_buffer_atr: 0.1
+    min_risk_atr: 0.5
+  rottura_massimo:
+    close_pos_min: 0.75      # chiusura nel 25% alto del range (short: <= 0.25)
+    rvol_min: 1.5
+    trigger_buffer_atr: 0.05
+    limit_buffer_atr: 0.1
+    stop_buffer_atr: 0.05
+    max_risk_atr: 1.5
+  targets:
+    t1_r: 1.5
+    t2_r: 2.0
+    rr_realistico_min: 1.5
+
+output:
+  min_score: 5               # nel JSON solo titoli con score >= min_score e almeno un setup
+  min_prefilter_score: 3     # score tecnico minimo per scaricare i fondamentali
+  grades: {8: "A+", 7: "A", 6: "A-", 5: "B"}

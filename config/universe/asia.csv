@@ -1,0 +1,532 @@
+ticker,name,index,currency
+1332.T,Nissui,Nikkei 225,JPY
+1605.T,Inpex,Nikkei 225,JPY
+1721.T,Comsys,Nikkei 225,JPY
+1801.T,Taisei,Nikkei 225,JPY
+1802.T,Obayashi,Nikkei 225,JPY
+1803.T,Shimizu,Nikkei 225,JPY
+1808.T,Haseko,Nikkei 225,JPY
+1812.T,Kajima,Nikkei 225,JPY
+1925.T,Daiwa House,Nikkei 225,JPY
+1928.T,Sekisui House,Nikkei 225,JPY
+1963.T,JGC,Nikkei 225,JPY
+2002.T,Nisshin Seifun,Nikkei 225,JPY
+2269.T,Meiji,Nikkei 225,JPY
+2282.T,NH Foods,Nikkei 225,JPY
+2413.T,M3,Nikkei 225,JPY
+2432.T,DeNA,Nikkei 225,JPY
+2501.T,Sapporo,Nikkei 225,JPY
+2502.T,Asahi Group,Nikkei 225,JPY
+2503.T,Kirin,Nikkei 225,JPY
+2801.T,Kikkoman,Nikkei 225,JPY
+2802.T,Ajinomoto,Nikkei 225,JPY
+2871.T,Nichirei,Nikkei 225,JPY
+2914.T,Japan Tobacco,Nikkei 225,JPY
+3086.T,J.Front Retailing,Nikkei 225,JPY
+3092.T,ZOZO,Nikkei 225,JPY
+3099.T,Isetan Mitsukoshi,Nikkei 225,JPY
+3101.T,Toyobo,Nikkei 225,JPY
+3103.T,Unitika,Nikkei 225,JPY
+3289.T,Tokyu Fudosan,Nikkei 225,JPY
+3382.T,Seven & i,Nikkei 225,JPY
+3401.T,Teijin,Nikkei 225,JPY
+3402.T,Toray,Nikkei 225,JPY
+3405.T,Kuraray,Nikkei 225,JPY
+3407.T,Asahi Kasei,Nikkei 225,JPY
+3436.T,Sumco,Nikkei 225,JPY
+3659.T,Nexon,Nikkei 225,JPY
+3861.T,Oji Holdings,Nikkei 225,JPY
+3863.T,Nippon Paper,Nikkei 225,JPY
+4004.T,Resonac,Nikkei 225,JPY
+4005.T,Sumitomo Chemical,Nikkei 225,JPY
+4021.T,Nissan Chemical,Nikkei 225,JPY
+4042.T,Tosoh,Nikkei 225,JPY
+4043.T,Tokuyama,Nikkei 225,JPY
+4061.T,Denka,Nikkei 225,JPY
+4062.T,Ibiden,Nikkei 225,JPY
+4063.T,Shin-Etsu Chemical,Nikkei 225,JPY
+4151.T,Kyowa Kirin,Nikkei 225,JPY
+4183.T,Mitsui Chemicals,Nikkei 225,JPY
+4188.T,Mitsubishi Chemical,Nikkei 225,JPY
+4202.T,Daicel,Nikkei 225,JPY
+4204.T,Sekisui Chemical,Nikkei 225,JPY
+4208.T,UBE,Nikkei 225,JPY
+4307.T,Nomura Research,Nikkei 225,JPY
+4324.T,Dentsu,Nikkei 225,JPY
+4452.T,Kao,Nikkei 225,JPY
+4502.T,Takeda,Nikkei 225,JPY
+4503.T,Astellas,Nikkei 225,JPY
+4506.T,Sumitomo Pharma,Nikkei 225,JPY
+4507.T,Shionogi,Nikkei 225,JPY
+4519.T,Chugai,Nikkei 225,JPY
+4523.T,Eisai,Nikkei 225,JPY
+4528.T,Ono Pharmaceutical,Nikkei 225,JPY
+4543.T,Terumo,Nikkei 225,JPY
+4568.T,Daiichi Sankyo,Nikkei 225,JPY
+4578.T,Otsuka Holdings,Nikkei 225,JPY
+4612.T,Nippon Paint,Nikkei 225,JPY
+4631.T,DIC,Nikkei 225,JPY
+4689.T,LY Corp,Nikkei 225,JPY
+4704.T,Trend Micro,Nikkei 225,JPY
+4755.T,Rakuten,Nikkei 225,JPY
+4901.T,Fujifilm,Nikkei 225,JPY
+4902.T,Konica Minolta,Nikkei 225,JPY
+4911.T,Shiseido,Nikkei 225,JPY
+5019.T,Idemitsu,Nikkei 225,JPY
+5020.T,ENEOS,Nikkei 225,JPY
+5101.T,Yokohama Rubber,Nikkei 225,JPY
+5108.T,Bridgestone,Nikkei 225,JPY
+5201.T,AGC,Nikkei 225,JPY
+5202.T,Nippon Sheet Glass,Nikkei 225,JPY
+5214.T,Nippon Electric Glass,Nikkei 225,JPY
+5232.T,Sumitomo Osaka Cement,Nikkei 225,JPY
+5233.T,Taiheiyo Cement,Nikkei 225,JPY
+5301.T,Tokai Carbon,Nikkei 225,JPY
+5332.T,TOTO,Nikkei 225,JPY
+5333.T,NGK Insulators,Nikkei 225,JPY
+5401.T,Nippon Steel,Nikkei 225,JPY
+5406.T,Kobe Steel,Nikkei 225,JPY
+5411.T,JFE,Nikkei 225,JPY
+5541.T,Pacific Metals,Nikkei 225,JPY
+5631.T,Japan Steel Works,Nikkei 225,JPY
+5703.T,Nippon Light Metal,Nikkei 225,JPY
+5706.T,Mitsui Kinzoku,Nikkei 225,JPY
+5707.T,Toho Zinc,Nikkei 225,JPY
+5711.T,Mitsubishi Materials,Nikkei 225,JPY
+5713.T,Sumitomo Metal Mining,Nikkei 225,JPY
+5714.T,DOWA,Nikkei 225,JPY
+5801.T,Furukawa Electric,Nikkei 225,JPY
+5802.T,Sumitomo Electric,Nikkei 225,JPY
+5803.T,Fujikura,Nikkei 225,JPY
+5901.T,Toyo Seikan,Nikkei 225,JPY
+6098.T,Recruit,Nikkei 225,JPY
+6103.T,Okuma,Nikkei 225,JPY
+6113.T,Amada,Nikkei 225,JPY
+6146.T,Disco,Nikkei 225,JPY
+6178.T,Japan Post Holdings,Nikkei 225,JPY
+6301.T,Komatsu,Nikkei 225,JPY
+6302.T,Sumitomo Heavy,Nikkei 225,JPY
+6305.T,Hitachi Construction,Nikkei 225,JPY
+6326.T,Kubota,Nikkei 225,JPY
+6361.T,Ebara,Nikkei 225,JPY
+6367.T,Daikin,Nikkei 225,JPY
+6471.T,NSK,Nikkei 225,JPY
+6472.T,NTN,Nikkei 225,JPY
+6473.T,JTEKT,Nikkei 225,JPY
+6479.T,Minebea Mitsumi,Nikkei 225,JPY
+6501.T,Hitachi,Nikkei 225,JPY
+6503.T,Mitsubishi Electric,Nikkei 225,JPY
+6504.T,Fuji Electric,Nikkei 225,JPY
+6506.T,Yaskawa,Nikkei 225,JPY
+6526.T,Socionext,Nikkei 225,JPY
+6594.T,Nidec,Nikkei 225,JPY
+6645.T,Omron,Nikkei 225,JPY
+6674.T,GS Yuasa,Nikkei 225,JPY
+6701.T,NEC,Nikkei 225,JPY
+6702.T,Fujitsu,Nikkei 225,JPY
+6723.T,Renesas,Nikkei 225,JPY
+6724.T,Seiko Epson,Nikkei 225,JPY
+6752.T,Panasonic,Nikkei 225,JPY
+6753.T,Sharp,Nikkei 225,JPY
+6758.T,Sony,Nikkei 225,JPY
+6762.T,TDK,Nikkei 225,JPY
+6770.T,Alps Alpine,Nikkei 225,JPY
+6841.T,Yokogawa,Nikkei 225,JPY
+6857.T,Advantest,Nikkei 225,JPY
+6861.T,Keyence,Nikkei 225,JPY
+6869.T,Sysmex,Nikkei 225,JPY
+6902.T,Denso,Nikkei 225,JPY
+6920.T,Lasertec,Nikkei 225,JPY
+6952.T,Casio,Nikkei 225,JPY
+6954.T,Fanuc,Nikkei 225,JPY
+6963.T,Rohm,Nikkei 225,JPY
+6971.T,Kyocera,Nikkei 225,JPY
+6976.T,Taiyo Yuden,Nikkei 225,JPY
+6981.T,Murata,Nikkei 225,JPY
+6988.T,Nitto Denko,Nikkei 225,JPY
+7004.T,Hitachi Zosen,Nikkei 225,JPY
+7011.T,Mitsubishi Heavy,Nikkei 225,JPY
+7012.T,Kawasaki Heavy,Nikkei 225,JPY
+7013.T,IHI,Nikkei 225,JPY
+7186.T,Concordia Financial,Nikkei 225,JPY
+7201.T,Nissan,Nikkei 225,JPY
+7202.T,Isuzu,Nikkei 225,JPY
+7203.T,Toyota,Nikkei 225,JPY
+7211.T,Mitsubishi Motors,Nikkei 225,JPY
+7261.T,Mazda,Nikkei 225,JPY
+7267.T,Honda,Nikkei 225,JPY
+7269.T,Suzuki,Nikkei 225,JPY
+7270.T,Subaru,Nikkei 225,JPY
+7272.T,Yamaha Motor,Nikkei 225,JPY
+7309.T,Shimano,Nikkei 225,JPY
+7731.T,Nikon,Nikkei 225,JPY
+7733.T,Olympus,Nikkei 225,JPY
+7735.T,Screen Holdings,Nikkei 225,JPY
+7741.T,Hoya,Nikkei 225,JPY
+7751.T,Canon,Nikkei 225,JPY
+7752.T,Ricoh,Nikkei 225,JPY
+7832.T,Bandai Namco,Nikkei 225,JPY
+7911.T,Toppan,Nikkei 225,JPY
+7912.T,Dai Nippon Printing,Nikkei 225,JPY
+7951.T,Yamaha,Nikkei 225,JPY
+7974.T,Nintendo,Nikkei 225,JPY
+8001.T,Itochu,Nikkei 225,JPY
+8002.T,Marubeni,Nikkei 225,JPY
+8015.T,Toyota Tsusho,Nikkei 225,JPY
+8031.T,Mitsui & Co,Nikkei 225,JPY
+8035.T,Tokyo Electron,Nikkei 225,JPY
+8053.T,Sumitomo Corp,Nikkei 225,JPY
+8058.T,Mitsubishi Corp,Nikkei 225,JPY
+8233.T,Takashimaya,Nikkei 225,JPY
+8252.T,Marui,Nikkei 225,JPY
+8253.T,Credit Saison,Nikkei 225,JPY
+8267.T,Aeon,Nikkei 225,JPY
+8304.T,Aozora Bank,Nikkei 225,JPY
+8306.T,MUFG,Nikkei 225,JPY
+8308.T,Resona,Nikkei 225,JPY
+8309.T,Sumitomo Mitsui Trust,Nikkei 225,JPY
+8316.T,SMFG,Nikkei 225,JPY
+8331.T,Chiba Bank,Nikkei 225,JPY
+8354.T,Fukuoka Financial,Nikkei 225,JPY
+8411.T,Mizuho,Nikkei 225,JPY
+8591.T,Orix,Nikkei 225,JPY
+8601.T,Daiwa Securities,Nikkei 225,JPY
+8604.T,Nomura,Nikkei 225,JPY
+8630.T,Sompo,Nikkei 225,JPY
+8697.T,Japan Exchange Group,Nikkei 225,JPY
+8725.T,MS&AD,Nikkei 225,JPY
+8750.T,Dai-ichi Life,Nikkei 225,JPY
+8766.T,Tokio Marine,Nikkei 225,JPY
+8795.T,T&D Holdings,Nikkei 225,JPY
+8801.T,Mitsui Fudosan,Nikkei 225,JPY
+8802.T,Mitsubishi Estate,Nikkei 225,JPY
+8804.T,Tokyo Tatemono,Nikkei 225,JPY
+8830.T,Sumitomo Realty,Nikkei 225,JPY
+9001.T,Tobu,Nikkei 225,JPY
+9005.T,Tokyu,Nikkei 225,JPY
+9007.T,Odakyu,Nikkei 225,JPY
+9008.T,Keio,Nikkei 225,JPY
+9009.T,Keisei,Nikkei 225,JPY
+9020.T,JR East,Nikkei 225,JPY
+9021.T,JR West,Nikkei 225,JPY
+9022.T,JR Central,Nikkei 225,JPY
+9064.T,Yamato Holdings,Nikkei 225,JPY
+9101.T,NYK Line,Nikkei 225,JPY
+9104.T,Mitsui OSK,Nikkei 225,JPY
+9107.T,Kawasaki Kisen,Nikkei 225,JPY
+9201.T,Japan Airlines,Nikkei 225,JPY
+9202.T,ANA Holdings,Nikkei 225,JPY
+9432.T,NTT,Nikkei 225,JPY
+9433.T,KDDI,Nikkei 225,JPY
+9434.T,SoftBank Corp,Nikkei 225,JPY
+9501.T,TEPCO,Nikkei 225,JPY
+9502.T,Chubu Electric,Nikkei 225,JPY
+9503.T,Kansai Electric,Nikkei 225,JPY
+9531.T,Tokyo Gas,Nikkei 225,JPY
+9532.T,Osaka Gas,Nikkei 225,JPY
+9602.T,Toho,Nikkei 225,JPY
+9613.T,NTT Data,Nikkei 225,JPY
+9735.T,Secom,Nikkei 225,JPY
+9766.T,Konami,Nikkei 225,JPY
+9843.T,Nitori,Nikkei 225,JPY
+9983.T,Fast Retailing,Nikkei 225,JPY
+9984.T,SoftBank Group,Nikkei 225,JPY
+2587.T,Suntory Beverage,Nikkei 225,JPY
+4684.T,Obic,Nikkei 225,JPY
+7453.T,Ryohin Keikaku,Nikkei 225,JPY
+7532.T,Pan Pacific,Nikkei 225,JPY
+9962.T,Misumi,Nikkei 225,JPY
+9697.T,Capcom,Nikkei 225,JPY
+9684.T,Square Enix,Nikkei 225,JPY
+8113.T,Unicharm,Nikkei 225,JPY
+6586.T,Makita,Nikkei 225,JPY
+6417.T,Sankyo,Nikkei 225,JPY
+5334.T,NGK Spark Plug,Nikkei 225,JPY
+7003.T,Mitsui E&S,Nikkei 225,JPY
+7762.T,Citizen,Nikkei 225,JPY
+3105.T,Nisshinbo,Nikkei 225,JPY
+0005.HK,HSBC Holdings plc,Hang Seng,HKD
+0388.HK,HKEx Limited,Hang Seng,HKD
+0939.HK,China Construction Bank,Hang Seng,HKD
+1299.HK,AIA Group Limited,Hang Seng,HKD
+1398.HK,Industrial and Commercial Bank of China,Hang Seng,HKD
+2318.HK,Ping An Insurance,Hang Seng,HKD
+2388.HK,BOC Hong Kong (Holdings) Ltd,Hang Seng,HKD
+2628.HK,China Life,Hang Seng,HKD
+3968.HK,China Merchants Bank,Hang Seng,HKD
+3988.HK,Bank of China Ltd,Hang Seng,HKD
+0002.HK,CLP Holdings Limited,Hang Seng,HKD
+0003.HK,Hong Kong and China Gas Company Limited,Hang Seng,HKD
+0006.HK,Power Assets Holdings Limited,Hang Seng,HKD
+0836.HK,China Resources Power,Hang Seng,HKD
+1038.HK,Cheung Kong Infrastructure Holdings Limited,Hang Seng,HKD
+2688.HK,ENN Energy,Hang Seng,HKD
+0012.HK,Henderson Land Development Company Limited,Hang Seng,HKD
+0016.HK,Sun Hung Kai Properties Limited,Hang Seng,HKD
+0101.HK,Hang Lung Properties Limited,Hang Seng,HKD
+0688.HK,China Overseas Land & Investment Limited,Hang Seng,HKD
+0823.HK,Link REIT,Hang Seng,HKD
+0960.HK,Longfor Properties,Hang Seng,HKD
+1109.HK,China Resources Land Limited,Hang Seng,HKD
+1113.HK,CK Asset Holdings,Hang Seng,HKD
+1209.HK,China Resources Mixc Lifestyle,Hang Seng,HKD
+1997.HK,Wharf Real Estate Investment Company Limited,Hang Seng,HKD
+0001.HK,CK Hutchison Holdings Limited,Hang Seng,HKD
+0027.HK,Galaxy Entertainment Group Ltd.,Hang Seng,HKD
+0066.HK,MTR Corporation Ltd,Hang Seng,HKD
+0175.HK,Geely Auto,Hang Seng,HKD
+0241.HK,Alibaba Health,Hang Seng,HKD
+0267.HK,CITIC Limited,Hang Seng,HKD
+0285.HK,BYD Electronics,Hang Seng,HKD
+0288.HK,WH Group,Hang Seng,HKD
+0291.HK,China Resources Beer,Hang Seng,HKD
+0300.HK,Midea Group,Hang Seng,HKD
+0316.HK,Orient Overseas (International) Limited,Hang Seng,HKD
+0322.HK,Tingyi,Hang Seng,HKD
+0386.HK,Sinopec Corp,Hang Seng,HKD
+0669.HK,Techtronic Industries,Hang Seng,HKD
+0700.HK,Tencent Holdings Limited,Hang Seng,HKD
+0762.HK,China Unicom,Hang Seng,HKD
+0857.HK,PetroChina Company Limited,Hang Seng,HKD
+0868.HK,Xinyi Glass,Hang Seng,HKD
+0881.HK,Zhongsheng Group,Hang Seng,HKD
+0883.HK,CNOOC Limited,Hang Seng,HKD
+0941.HK,China Mobile Ltd,Hang Seng,HKD
+0968.HK,Xinyi Solar,Hang Seng,HKD
+0981.HK,Semiconductor Manufacturing International Corporation,Hang Seng,HKD
+0992.HK,Lenovo,Hang Seng,HKD
+1024.HK,Kuaishou,Hang Seng,HKD
+1044.HK,Hengan International Group Co. Ltd,Hang Seng,HKD
+1088.HK,China Shenhua Energy,Hang Seng,HKD
+1093.HK,CSPC Pharmaceutical Group,Hang Seng,HKD
+1099.HK,Sinopharm Group,Hang Seng,HKD
+1177.HK,Sino Biopharm,Hang Seng,HKD
+1211.HK,BYD Company,Hang Seng,HKD
+1378.HK,China Hongqiao Group,Hang Seng,HKD
+1810.HK,Xiaomi,Hang Seng,HKD
+1876.HK,Budweiser Brewing Company APAC,Hang Seng,HKD
+1928.HK,Sands China,Hang Seng,HKD
+1929.HK,Chow Tai Fook,Hang Seng,HKD
+2015.HK,Li Auto,Hang Seng,HKD
+2020.HK,Anta Sports,Hang Seng,HKD
+2057.HK,ZTO Express,Hang Seng,HKD
+2269.HK,WuXi Biologics,Hang Seng,HKD
+2313.HK,Shenzhou International,Hang Seng,HKD
+2319.HK,Mengniu Dairy,Hang Seng,HKD
+2331.HK,Li-Ning,Hang Seng,HKD
+2359.HK,WuXi AppTec,Hang Seng,HKD
+2382.HK,Sunny Optical,Hang Seng,HKD
+2618.HK,JD Logistics,Hang Seng,HKD
+2899.HK,Zijin Mining,Hang Seng,HKD
+3690.HK,Meituan,Hang Seng,HKD
+3692.HK,Hansoh Pharmaceutical Group,Hang Seng,HKD
+6618.HK,JD Health,Hang Seng,HKD
+6690.HK,Haier,Hang Seng,HKD
+6862.HK,Haidilao,Hang Seng,HKD
+9618.HK,JD.com,Hang Seng,HKD
+9633.HK,Nongfu Spring,Hang Seng,HKD
+9888.HK,Baidu,Hang Seng,HKD
+9961.HK,Trip.com Group,Hang Seng,HKD
+9988.HK,Alibaba Group,Hang Seng,HKD
+9992.HK,Pop Mart,Hang Seng,HKD
+9999.HK,NetEase,Hang Seng,HKD
+360.AX,Life360,ASX 200,AUD
+4DX.AX,4DMedical,ASX 200,AUD
+A2M.AX,a2 Milk Company,ASX 200,AUD
+AAI.AX,Alcoa,ASX 200,AUD
+AFI.AX,Australian Foundation Investment Company,ASX 200,AUD
+AGL.AX,AGL Energy,ASX 200,AUD
+AIA.AX,Auckland International Airport Limited,ASX 200,AUD
+ALD.AX,Ampol,ASX 200,AUD
+ALK.AX,Alkane Resources,ASX 200,AUD
+ALL.AX,Aristocrat Leisure,ASX 200,AUD
+ALQ.AX,ALS,ASX 200,AUD
+ALX.AX,Atlas Arteria,ASX 200,AUD
+AMC.AX,Amcor,ASX 200,AUD
+AMP.AX,AMP,ASX 200,AUD
+ANN.AX,Ansell,ASX 200,AUD
+ANZ.AX,Australia & New Zealand Banking Group,ASX 200,AUD
+APA.AX,APA Group,ASX 200,AUD
+APE.AX,Eagers Automotive,ASX 200,AUD
+ARB.AX,ARB Corporation,ASX 200,AUD
+ARG.AX,Argo Investments,ASX 200,AUD
+ASB.AX,Austal,ASX 200,AUD
+ASK.AX,Abacus Storage King,ASX 200,AUD
+ASX.AX,ASX,ASX 200,AUD
+AUB.AX,AUB Group,ASX 200,AUD
+AZJ.AX,Aurizon,ASX 200,AUD
+BEN.AX,Bendigo & Adelaide Bank,ASX 200,AUD
+BFL.AX,BSP Financial Group,ASX 200,AUD
+BGA.AX,Bega Cheese,ASX 200,AUD
+BGL.AX,Bellevue Gold,ASX 200,AUD
+BHP.AX,BHP,ASX 200,AUD
+BOQ.AX,Bank of Queensland,ASX 200,AUD
+BPT.AX,Beach Energy,ASX 200,AUD
+BRG.AX,Breville Group,ASX 200,AUD
+BSL.AX,BlueScope,ASX 200,AUD
+BWP.AX,BWP Trust,ASX 200,AUD
+BXB.AX,Brambles,ASX 200,AUD
+CAR.AX,CAR Group,ASX 200,AUD
+CBA.AX,Commonwealth Bank,ASX 200,AUD
+CDA.AX,Codan,ASX 200,AUD
+CEN.AX,Contact Energy,ASX 200,AUD
+CGF.AX,Challenger,ASX 200,AUD
+CHC.AX,Charter Hall,ASX 200,AUD
+CIA.AX,Champion Iron,ASX 200,AUD
+CIP.AX,Centuria Industrial REIT,ASX 200,AUD
+CLW.AX,Charter Hall Long WALE REIT,ASX 200,AUD
+CMM.AX,Capricorn Metals,ASX 200,AUD
+CNU.AX,Chorus,ASX 200,AUD
+COH.AX,Cochlear,ASX 200,AUD
+COL.AX,Coles Group,ASX 200,AUD
+CPU.AX,Computershare,ASX 200,AUD
+CQR.AX,Charter Hall Retail REIT,ASX 200,AUD
+CSC.AX,Capstone Copper,ASX 200,AUD
+CSL.AX,CSL,ASX 200,AUD
+CTD.AX,Corporate Travel Management,ASX 200,AUD
+CWY.AX,Cleanaway,ASX 200,AUD
+CYL.AX,Catalyst Metals,ASX 200,AUD
+DBI.AX,Dalrymple Bay Infrastructure,ASX 200,AUD
+DNL.AX,Dyno Nobel,ASX 200,AUD
+DOW.AX,Downer Group,ASX 200,AUD
+DRO.AX,Droneshield,ASX 200,AUD
+DRR.AX,Deterra Royalties,ASX 200,AUD
+DXS.AX,Dexus,ASX 200,AUD
+DYL.AX,Deep Yellow,ASX 200,AUD
+EBO.AX,EBOS Group,ASX 200,AUD
+EDV.AX,Endeavour Group,ASX 200,AUD
+EMR.AX,Emerald Resources,ASX 200,AUD
+EOS.AX,Electro Optic Systems Holdings,ASX 200,AUD
+EVN.AX,Evolution Mining,ASX 200,AUD
+EVT.AX,EVT,ASX 200,AUD
+FBU.AX,Fletcher Building,ASX 200,AUD
+FLT.AX,Flight Centre Travel Group,ASX 200,AUD
+FMG.AX,Fortescue,ASX 200,AUD
+FPH.AX,Fisher & Paykel Healthcare,ASX 200,AUD
+FRW.AX,Freightways Group,ASX 200,AUD
+GDG.AX,Generation Development Group,ASX 200,AUD
+GGP.AX,Greatland Resources,ASX 200,AUD
+GMD.AX,Genesis Minerals,ASX 200,AUD
+GMG.AX,Goodman Group,ASX 200,AUD
+GNE.AX,Genesis Energy,ASX 200,AUD
+GPT.AX,GPT Group,ASX 200,AUD
+GQG.AX,GQG Partners,ASX 200,AUD
+HDN.AX,HomeCo Daily Needs REIT,ASX 200,AUD
+HUB.AX,HUB24,ASX 200,AUD
+HVN.AX,Harvey Norman,ASX 200,AUD
+IAG.AX,Insurance Australia Group,ASX 200,AUD
+IFL.AX,Insignia Financial,ASX 200,AUD
+IFT.AX,Infratil,ASX 200,AUD
+IGO.AX,IGO,ASX 200,AUD
+ILU.AX,Iluka Resources,ASX 200,AUD
+IMD.AX,IMDEX,ASX 200,AUD
+JBH.AX,JB Hi-Fi,ASX 200,AUD
+JHX.AX,James Hardie,ASX 200,AUD
+L1G.AX,L1 Group,ASX 200,AUD
+LLC.AX,Lendlease,ASX 200,AUD
+LNW.AX,Light & Wonder,ASX 200,AUD
+LOV.AX,Lovisa,ASX 200,AUD
+LSF.AX,L1 Long Short Fund,ASX 200,AUD
+LTR.AX,Liontown Resources,ASX 200,AUD
+LYC.AX,Lynas Rare Earths,ASX 200,AUD
+MCY.AX,Mercury NZ,ASX 200,AUD
+MEZ.AX,Meridian Energy,ASX 200,AUD
+MFF.AX,MFF Capital Investments,ASX 200,AUD
+MFG.AX,Magellan Financial Group,ASX 200,AUD
+MGR.AX,Mirvac,ASX 200,AUD
+MIN.AX,Mineral Resources,ASX 200,AUD
+MND.AX,Monadelphous Group,ASX 200,AUD
+MPL.AX,Medibank,ASX 200,AUD
+MQG.AX,Macquarie Group,ASX 200,AUD
+MSB.AX,Mesoblast,ASX 200,AUD
+MTS.AX,Metcash,ASX 200,AUD
+MXT.AX,Metrics Master Income Trust,ASX 200,AUD
+NAB.AX,National Australia Bank,ASX 200,AUD
+NEM.AX,Newmont,ASX 200,AUD
+NHC.AX,New Hope,ASX 200,AUD
+NHF.AX,Nib,ASX 200,AUD
+NIC.AX,Nickel Industries,ASX 200,AUD
+NSR.AX,National Storage,ASX 200,AUD
+NST.AX,Northern Star Resources,ASX 200,AUD
+NWH.AX,NRW Holdings,ASX 200,AUD
+NWL.AX,Netwealth Group,ASX 200,AUD
+NWS.AX,News Corp Class B,ASX 200,AUD
+NXG.AX,Nexgen Energy,ASX 200,AUD
+NXT.AX,NextDC,ASX 200,AUD
+OBM.AX,Ora Banda Mining,ASX 200,AUD
+ORA.AX,Orora,ASX 200,AUD
+ORG.AX,Origin Energy,ASX 200,AUD
+ORI.AX,Orica,ASX 200,AUD
+PDI.AX,Predictive Discovery,ASX 200,AUD
+PDN.AX,Paladin Energy,ASX 200,AUD
+PLS.AX,PLS Group,ASX 200,AUD
+PME.AX,Pro Medicus,ASX 200,AUD
+PMV.AX,Premier Investments,ASX 200,AUD
+PNI.AX,Pinnacle Investment Management,ASX 200,AUD
+PPT.AX,Perpetual,ASX 200,AUD
+PRN.AX,Perenti,ASX 200,AUD
+PRU.AX,Perseus Mining,ASX 200,AUD
+PXA.AX,Pexa Group,ASX 200,AUD
+QAN.AX,Qantas,ASX 200,AUD
+QBE.AX,QBE Insurance,ASX 200,AUD
+QUB.AX,Qube Holdings,ASX 200,AUD
+RDX.AX,Redox,ASX 200,AUD
+REA.AX,REA Group,ASX 200,AUD
+REG.AX,Regis Healthcare,ASX 200,AUD
+REH.AX,Reece Group,ASX 200,AUD
+RGN.AX,Region Group,ASX 200,AUD
+RHC.AX,Ramsay Health Care,ASX 200,AUD
+RIO.AX,Rio Tinto,ASX 200,AUD
+RMD.AX,ResMed,ASX 200,AUD
+RMS.AX,Ramelius Resources,ASX 200,AUD
+RRL.AX,Regis Resources,ASX 200,AUD
+RSG.AX,Resolute Mining,ASX 200,AUD
+RWC.AX,Reliance Worldwide Corporation,ASX 200,AUD
+RYM.AX,Ryman Healthcare,ASX 200,AUD
+S32.AX,South32,ASX 200,AUD
+SCG.AX,Scentre Group,ASX 200,AUD
+SDF.AX,Steadfast Group,ASX 200,AUD
+SEK.AX,Seek,ASX 200,AUD
+SFR.AX,Sandfire Resources,ASX 200,AUD
+SGH.AX,SGH,ASX 200,AUD
+SGM.AX,Sims Metal,ASX 200,AUD
+SGP.AX,Stockland,ASX 200,AUD
+SHL.AX,Sonic Healthcare,ASX 200,AUD
+SIG.AX,Sigma Healthcare,ASX 200,AUD
+SMR.AX,Stanmore Resources,ASX 200,AUD
+SNZ.AX,Summerset Group Holdings,ASX 200,AUD
+SOL.AX,Soul Patts,ASX 200,AUD
+SPK.AX,Spark New Zealand,ASX 200,AUD
+STO.AX,Santos,ASX 200,AUD
+SUL.AX,Super Retail Group,ASX 200,AUD
+SUN.AX,Suncorp,ASX 200,AUD
+TAH.AX,Tabcorp,ASX 200,AUD
+TCL.AX,Transurban,ASX 200,AUD
+TLC.AX,The Lottery Corporation,ASX 200,AUD
+TLS.AX,Telstra,ASX 200,AUD
+TLX.AX,Telix Pharmaceuticals,ASX 200,AUD
+TNE.AX,TechnologyOne,ASX 200,AUD
+TPG.AX,TPG Telecom,ASX 200,AUD
+TUA.AX,Tuas,ASX 200,AUD
+TWE.AX,Treasury Wine Estates,ASX 200,AUD
+VAU.AX,Vault Minerals,ASX 200,AUD
+VCX.AX,Vicinity Centres,ASX 200,AUD
+VEA.AX,Viva Energy,ASX 200,AUD
+VGN.AX,Virgin Australia Holdings,ASX 200,AUD
+VNT.AX,Ventia Services Group,ASX 200,AUD
+WAF.AX,West African Resources,ASX 200,AUD
+WAM.AX,WAM Capital,ASX 200,AUD
+WBC.AX,Westpac,ASX 200,AUD
+WDS.AX,Woodside Energy Group,ASX 200,AUD
+WES.AX,Wesfarmers,ASX 200,AUD
+WGX.AX,Westgold Resources,ASX 200,AUD
+WHC.AX,Whitehaven Coal,ASX 200,AUD
+WLE.AX,WAM Leaders,ASX 200,AUD
+WOR.AX,Worley,ASX 200,AUD
+WOW.AX,Woolworths Group,ASX 200,AUD
+WTC.AX,Wisetech Global,ASX 200,AUD
+XRO.AX,Xero,ASX 200,AUD
+XYX.AX,"Block, Inc.",ASX 200,AUD
+YAL.AX,Yancoal Australia,ASX 200,AUD
+ZIM.AX,Zimplats Holdings,ASX 200,AUD
+ZIP.AX,Zip,ASX 200,AUD

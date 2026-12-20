@@ -1,0 +1,256 @@
+ticker,name,index,currency
+A2A.MI,A2A,FTSE MIB,EUR
+AMP.MI,Amplifon,FTSE MIB,EUR
+AVIO.MI,Avio,FTSE MIB,EUR
+AZM.MI,Azimut,FTSE MIB,EUR
+BGN.MI,Banca Generali,FTSE MIB,EUR
+BMED.MI,Banca Mediolanum,FTSE MIB,EUR
+BMPS.MI,Banca Monte dei Paschi di Siena,FTSE MIB,EUR
+BAMI.MI,Banco BPM,FTSE MIB,EUR
+BPE.MI,BPER Banca,FTSE MIB,EUR
+BC.MI,Brunello Cucinelli,FTSE MIB,EUR
+BZU.MI,Buzzi,FTSE MIB,EUR
+CPR.MI,Campari,FTSE MIB,EUR
+ENEL.MI,Enel,FTSE MIB,EUR
+ENI.MI,Eni,FTSE MIB,EUR
+RACE.MI,Ferrari,FTSE MIB,EUR
+FCT.MI,Fincantieri,FTSE MIB,EUR
+FBK.MI,FinecoBank,FTSE MIB,EUR
+G.MI,Generali,FTSE MIB,EUR
+HER.MI,Hera,FTSE MIB,EUR
+ISP.MI,Intesa Sanpaolo,FTSE MIB,EUR
+INW.MI,INWIT,FTSE MIB,EUR
+IG.MI,Italgas,FTSE MIB,EUR
+LDO.MI,Leonardo,FTSE MIB,EUR
+LTMC.MI,Lottomatica Group,FTSE MIB,EUR
+MB.MI,Mediobanca,FTSE MIB,EUR
+MONC.MI,Moncler,FTSE MIB,EUR
+NEXI.MI,Nexi,FTSE MIB,EUR
+PIRC.MI,Pirelli & C.,FTSE MIB,EUR
+PST.MI,Poste italiane,FTSE MIB,EUR
+PRY.MI,Prysmian,FTSE MIB,EUR
+SPM.MI,Saipem,FTSE MIB,EUR
+SRG.MI,Snam,FTSE MIB,EUR
+STLAM.MI,Stellantis,FTSE MIB,EUR
+STMMI.MI,STMicroelectronics,FTSE MIB,EUR
+TPRO.MI,Technoprobe,FTSE MIB,EUR
+TIT.MI,Telecom Italia,FTSE MIB,EUR
+TEN.MI,Tenaris,FTSE MIB,EUR
+TRN.MI,Terna,FTSE MIB,EUR
+UCG.MI,UniCredit,FTSE MIB,EUR
+UNI.MI,Unipol,FTSE MIB,EUR
+ADS.DE,Adidas,DAX,EUR
+AIR.PA,Airbus,DAX,EUR
+ALV.DE,Allianz,DAX,EUR
+BAS.DE,BASF,DAX,EUR
+BAYN.DE,Bayer,DAX,EUR
+BEI.DE,Beiersdorf,DAX,EUR
+BMW.DE,BMW,DAX,EUR
+BNR.DE,Brenntag,DAX,EUR
+CBK.DE,Commerzbank,DAX,EUR
+CON.DE,Continental,DAX,EUR
+DTG.DE,Daimler Truck,DAX,EUR
+DBK.DE,Deutsche Bank,DAX,EUR
+DB1.DE,Deutsche Börse,DAX,EUR
+DHL.DE,Deutsche Post,DAX,EUR
+DTE.DE,Deutsche Telekom,DAX,EUR
+EOAN.DE,E.ON,DAX,EUR
+FRE.DE,Fresenius,DAX,EUR
+FME.DE,Fresenius Medical Care,DAX,EUR
+G1A.DE,GEA Group,DAX,EUR
+HNR1.DE,Hannover Re,DAX,EUR
+HEI.DE,Heidelberg Materials,DAX,EUR
+HEN3.DE,Henkel,DAX,EUR
+IFX.DE,Infineon Technologies,DAX,EUR
+MBG.DE,Mercedes-Benz Group,DAX,EUR
+MRK.DE,Merck,DAX,EUR
+MTX.DE,MTU Aero Engines,DAX,EUR
+MUV2.DE,Munich Re,DAX,EUR
+PAH3.DE,Porsche SE,DAX,EUR
+QIA.DE,Qiagen,DAX,EUR
+RHM.DE,Rheinmetall,DAX,EUR
+RWE.DE,RWE,DAX,EUR
+SAP.DE,SAP,DAX,EUR
+G24.DE,Scout24,DAX,EUR
+SIE.DE,Siemens,DAX,EUR
+ENR.DE,Siemens Energy,DAX,EUR
+SHL.DE,Siemens Healthineers,DAX,EUR
+SY1.DE,Symrise,DAX,EUR
+VOW3.DE,Volkswagen Group,DAX,EUR
+VNA.DE,Vonovia,DAX,EUR
+ZAL.DE,Zalando,DAX,EUR
+AIXA.DE,Aixtron,MDAX,EUR
+AT1.DE,Aroundtown,MDAX,EUR
+NDA.DE,Aurubis,MDAX,EUR
+BC8.DE,Bechtle,MDAX,EUR
+BFSA.DE,Befesa,MDAX,EUR
+GBF.DE,Bilfinger,MDAX,EUR
+AFX.DE,Carl Zeiss Meditec,MDAX,EUR
+EVD.DE,CTS Eventim,MDAX,EUR
+DHER.DE,Delivery Hero,MDAX,EUR
+LHA.DE,Lufthansa,MDAX,EUR
+ECV.DE,Encavis,MDAX,EUR
+EVK.DE,Evonik,MDAX,EUR
+EVT.DE,Evotec,MDAX,EUR
+FRA.DE,Fraport,MDAX,EUR
+FNTN.DE,Freenet,MDAX,EUR
+FPE3.DE,Fuchs Petrolub,MDAX,EUR
+GXI.DE,Gerresheimer,MDAX,EUR
+HLE.DE,Hella,MDAX,EUR
+HFG.DE,HelloFresh,MDAX,EUR
+HAG.DE,Hensoldt,MDAX,EUR
+HOT.DE,Hochtief,MDAX,EUR
+BOSS.DE,Hugo Boss,MDAX,EUR
+JEN.DE,Jenoptik,MDAX,EUR
+JUN3.DE,Jungheinrich,MDAX,EUR
+SDF.DE,K+S,MDAX,EUR
+KGX.DE,KION Group,MDAX,EUR
+KBX.DE,Knorr-Bremse,MDAX,EUR
+KRN.DE,Krones,MDAX,EUR
+LXS.DE,Lanxess,MDAX,EUR
+LEG.DE,LEG Immobilien,MDAX,EUR
+NEM.DE,Nemetschek,MDAX,EUR
+NDX1.DE,Nordex,MDAX,EUR
+PUM.DE,Puma,MDAX,EUR
+RAA.DE,Rational,MDAX,EUR
+RDC.DE,Redcare Pharmacy,MDAX,EUR
+RRTL.DE,RTL Group,MDAX,EUR
+WAF.DE,Siltronic,MDAX,EUR
+STM.DE,Stabilus,MDAX,EUR
+SAX.DE,Ströer,MDAX,EUR
+TEG.DE,TAG Tegernsee Immobilien und Beteiligung,MDAX,EUR
+TLX.DE,Talanx,MDAX,EUR
+TMV.DE,TeamViewer,MDAX,EUR
+TKA.DE,ThyssenKrupp,MDAX,EUR
+8TRA.DE,Traton,MDAX,EUR
+TUI1.DE,TUI,MDAX,EUR
+UTDI.DE,United Internet,MDAX,EUR
+WCH.DE,Wacker Chemie,MDAX,EUR
+AC.PA,Accor,CAC 40,EUR
+AI.PA,Air Liquide,CAC 40,EUR
+AIR.PA,Airbus,CAC 40,EUR
+MT.AS,ArcelorMittal,CAC 40,EUR
+CS.PA,Axa,CAC 40,EUR
+BNP.PA,BNP Paribas,CAC 40,EUR
+EN.PA,Bouygues,CAC 40,EUR
+BVI.PA,Bureau Veritas,CAC 40,EUR
+CAP.PA,Capgemini,CAC 40,EUR
+CA.PA,Carrefour,CAC 40,EUR
+ACA.PA,Crédit Agricole,CAC 40,EUR
+BN.PA,Danone,CAC 40,EUR
+DSY.PA,Dassault Systèmes,CAC 40,EUR
+FGR.PA,Eiffage,CAC 40,EUR
+ENGI.PA,Engie,CAC 40,EUR
+EL.PA,EssilorLuxottica,CAC 40,EUR
+ERF.PA,Eurofins Scientific,CAC 40,EUR
+ENX.PA,Euronext,CAC 40,EUR
+RMS.PA,Hermès,CAC 40,EUR
+KER.PA,Kering,CAC 40,EUR
+OR.PA,L'Oréal,CAC 40,EUR
+LR.PA,Legrand,CAC 40,EUR
+MC.PA,LVMH,CAC 40,EUR
+ML.PA,Michelin,CAC 40,EUR
+ORA.PA,Orange,CAC 40,EUR
+RI.PA,Pernod Ricard,CAC 40,EUR
+PUB.PA,Publicis,CAC 40,EUR
+RNO.PA,Renault,CAC 40,EUR
+SAF.PA,Safran,CAC 40,EUR
+SGO.PA,Saint-Gobain,CAC 40,EUR
+SAN.PA,Sanofi,CAC 40,EUR
+SU.PA,Schneider Electric,CAC 40,EUR
+GLE.PA,Société Générale,CAC 40,EUR
+STLAP.PA,Stellantis,CAC 40,EUR
+STMPA.PA,STMicroelectronics,CAC 40,EUR
+HO.PA,Thales,CAC 40,EUR
+TTE.PA,TotalEnergies,CAC 40,EUR
+URW.PA,Unibail-Rodamco-Westfield,CAC 40,EUR
+VIE.PA,Veolia,CAC 40,EUR
+DG.PA,Vinci,CAC 40,EUR
+ACS.MC,ACS,IBEX 35,EUR
+ACX.MC,Acerinox,IBEX 35,EUR
+AMS.MC,Amadeus IT Group,IBEX 35,EUR
+ANA.MC,Acciona,IBEX 35,EUR
+ANE.MC,Acciona Energía,IBEX 35,EUR
+BBVA.MC,BBVA,IBEX 35,EUR
+BKT.MC,Bankinter,IBEX 35,EUR
+CABK.MC,CaixaBank,IBEX 35,EUR
+CLNX.MC,Cellnex Telecom,IBEX 35,EUR
+COL.MC,Inmobiliaria Colonial,IBEX 35,EUR
+AENA.MC,AENA,IBEX 35,EUR
+ELE.MC,Endesa,IBEX 35,EUR
+ENG.MC,Enagás,IBEX 35,EUR
+FDR.MC,Fluidra,IBEX 35,EUR
+FER.MC,Ferrovial,IBEX 35,EUR
+GRF.MC,Grifols,IBEX 35,EUR
+IAG.MC,International Airlines Group,IBEX 35,EUR
+IBE.MC,Iberdrola,IBEX 35,EUR
+IDR.MC,Indra,IBEX 35,EUR
+ITX.MC,Inditex,IBEX 35,EUR
+LOG.MC,Logista,IBEX 35,EUR
+MAP.MC,Mapfre,IBEX 35,EUR
+MRL.MC,Merlin Properties,IBEX 35,EUR
+MTS.MC,ArcelorMittal,IBEX 35,EUR
+NTGY.MC,Naturgy,IBEX 35,EUR
+PUIG.MC,Puig,IBEX 35,EUR
+RED.MC,Redeia Corporación,IBEX 35,EUR
+REP.MC,Repsol,IBEX 35,EUR
+ROVI.MC,Laboratorios Rovi,IBEX 35,EUR
+SAB.MC,Banco Sabadell,IBEX 35,EUR
+SAN.MC,Santander,IBEX 35,EUR
+SCYR.MC,Sacyr,IBEX 35,EUR
+SLR.MC,Solaria,IBEX 35,EUR
+TEF.MC,Telefónica,IBEX 35,EUR
+UNI.MC,Unicaja,IBEX 35,EUR
+ABN.AS,ABN AMRO,AEX,EUR
+ADYEN.AS,Adyen,AEX,EUR
+AD.AS,Ahold Delhaize,AEX,EUR
+AGN.AS,Aegon,AEX,EUR
+AKZA.AS,Akzo Nobel,AEX,EUR
+MT.AS,ArcelorMittal,AEX,EUR
+ASM.AS,ASM International,AEX,EUR
+ASML.AS,ASML,AEX,EUR
+ASRNL.AS,ASR Nederland,AEX,EUR
+BESI.AS,BE Semiconductor,AEX,EUR
+DSFIR.AS,DSM-Firmenich,AEX,EUR
+HEIA.AS,Heineken,AEX,EUR
+IMCD.AS,IMCD,AEX,EUR
+INGA.AS,ING,AEX,EUR
+KPN.AS,KPN,AEX,EUR
+NN.AS,NN Group,AEX,EUR
+PHIA.AS,Philips,AEX,EUR
+PRX.AS,Prosus,AEX,EUR
+RAND.AS,Randstad,AEX,EUR
+REN.AS,RELX,AEX,EUR
+SHELL.AS,Shell,AEX,EUR
+UMG.AS,Universal Music,AEX,EUR
+UNA.AS,Unilever,AEX,EUR
+WKL.AS,Wolters Kluwer,AEX,EUR
+EXO.AS,Exor,AEX,EUR
+GLPG.AS,Galapagos,AEX,EUR
+AALB.AS,Aalberts,AEX,EUR
+LIGHT.AS,Signify,AEX,EUR
+FLOW.AS,Flow Traders,AEX,EUR
+FUR.AS,Fugro,AEX,EUR
+CRBN.AS,Corbion,AEX,EUR
+OCI.AS,OCI,AEX,EUR
+TKWY.AS,Just Eat Takeaway,AEX,EUR
+NOVN.SW,Novartis International AG,SMI,CHF
+ROP.SW,Roche Holding AG,SMI,CHF
+NESN.SW,Nestlé SA,SMI,CHF
+ABBN.SW,ABB Ltd,SMI,CHF
+UBSG.SW,UBS Group AG,SMI,CHF
+CFR.SW,Compagnie Financière Richemont SA,SMI,CHF
+ZURN.SW,Zurich Insurance Group AG,SMI,CHF
+HOLN.SW,Holcim Limited,SMI,CHF
+SREN.SW,Swiss Reinsurance Company Ltd,SMI,CHF
+LONN.SW,Lonza Group AG,SMI,CHF
+SDZ.SW,Sandoz,SMI,CHF
+GIVN.SW,Givaudan SA,SMI,CHF
+ALC.SW,Alcon Inc,SMI,CHF
+SIKA.SW,Sika AG,SMI,CHF
+AMRZ.SW,Amrize AG,SMI,CHF
+SLHN.SW,Swiss Life Holding AG,SMI,CHF
+GALD.SW,Galderma,SMI,CHF
+GEBN.SW,Geberit AG,SMI,CHF
+PGHN.SW,Partners Group Holding AG,SMI,CHF
+LOGN.SW,Logitech International SA,SMI,CHF

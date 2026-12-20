@@ -1,0 +1,78 @@
+name: scan
+
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"    # asia   (08:30 UTC)
+    - cron: "45 16 * * 1-5"   # europe (16:45 UTC)
+    - cron: "30 21 * * 1-5"   # us     (21:30 UTC)
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Regione da scansionare"
+        type: choice
+        default: all
+        options: [all, asia, europe, us]
+
+# una sola scansione alla volta: i commit di docs/data non si accavallano
+concurrency:
+  group: scan-commit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Determina la regione
+        id: region
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_REGION: ${{ inputs.region }}
+        run: |
+          case "$SCHEDULE" in
+            "30 8 * * 1-5")  r=asia ;;
+            "45 16 * * 1-5") r=europe ;;
+            "30 21 * * 1-5") r=us ;;
+            *) r="${INPUT_REGION:-all}" ;;
+          esac
+          echo "region=$r" >> "$GITHUB_OUTPUT"
+          echo "Regione: $r"
+
+      - name: Scansione
+        run: python scan.py --region "${{ steps.region.outputs.region }}"
+
+      - name: Commit dei dati (con retry su conflitti)
+        env:
+          REGION: ${{ steps.region.outputs.region }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare"
+            exit 0
+          fi
+          git commit -m "data: scansione ${REGION} $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              exit 0
+            fi
+            echo "Tentativo $i fallito, riprovo..."
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "Push non riuscito dopo 5 tentativi" >&2
+          exit 1
