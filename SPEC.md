@@ -9,7 +9,7 @@ Le regole di ingresso su timeframe giornaliero sono un adattamento, NON sono nel
 - `scan.py --region {asia,europe,us}` – scarica i dati, calcola, scrive `docs/data/<region>.json`.
 - `update_universe.py` – rigenera le liste titoli (`config/universe/*.csv`) da Wikipedia; fallback: CSV già nel repo.
 - `docs/` – sito statico (GitHub Pages): `index.html`, `app.js`, `style.css`, legge `data/*.json`.
-- `.github/workflows/scan.yml` – cron lun–ven: asia 08:30 UTC, europe 16:45 UTC, us 21:30 UTC (+ `workflow_dispatch`
+- `.github/workflows/scan.yml` – cron lun–ven: asia 08:30 UTC, europe 17:15 UTC, us 21:30 UTC (+ `workflow_dispatch`
   con input region); esegue lo scan e fa commit di `docs/data/`. `universe.yml` settimanale (domenica).
 - `config/settings.yaml` (o .json) – tutte le soglie qui sotto, modificabili senza toccare il codice.
 - `tests/` – pytest con dati SINTETICI (nessuna rete): indicatori, filtri, setup, score, serializzazione.

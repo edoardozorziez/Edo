@@ -6,7 +6,7 @@ Le regole di ingresso su giornaliero sono un adattamento, **non** sono nel corso
 
 - `scan.py` scarica i dati (yfinance), calcola indicatori, 8 filtri e setup, scrive `docs/data/<regione>.json`.
 - `docs/` è un sito statico (HTML/CSS/JS, nessuna libreria esterna) che legge i JSON.
-- GitHub Actions esegue lo scan lun–ven (Asia 08:30 UTC, Europa 16:45 UTC, USA 21:30 UTC) e committa i dati.
+- GitHub Actions esegue lo scan lun–ven (Asia 08:30 UTC, Europa 17:15 UTC, USA 21:30 UTC) e committa i dati.
 
 > Strumento di studio personale, non è una raccomandazione di investimento.
 
