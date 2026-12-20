@@ -62,3 +62,17 @@ output:
   min_score: 5               # nel JSON solo titoli con score >= min_score e almeno un setup
   min_prefilter_score: 3     # score tecnico minimo per scaricare i fondamentali
   grades: {8: "A+", 7: "A", 6: "A-", 5: "B"}
+
+# Profilo del titolo (v2): soglie dei pilastri e della classe. Vedi screener/profile.py e docs/guida.html.
+profile:
+  catalizzatore:
+    forte_mov_pct: 5.0       # |movimento| del catalizzatore >= questo (e RVOL e notizia) => forte
+    forte_rvol: 3.0
+    debole_rvol: 1.5         # RVOL del catalizzatore sotto questa soglia => debole
+    debole_giorni: 3         # catalizzatore piu' vecchio di N sedute => debole
+  rischio_rendimento:
+    forte_rr: 2.0            # rr_realistico >= questo e nessuna resistenza prima del target => forte
+    debole_rr: 1.5           # rr_realistico sotto questa soglia => debole
+  titolo:
+    liquidita_min_eur: 1000000   # controvalore medio giornaliero sotto questa soglia => debole
+    atr_pct_range: [1.0, 8.0]    # ATR in % del prezzo: fuori range => solo "discreto"

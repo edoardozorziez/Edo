@@ -10,6 +10,7 @@ import pandas as pd
 
 from .filters import FILTER_KEYS, TECH_KEYS, evaluate_filters, score_of
 from .indicators import find_catalyst, key_levels
+from .profile import PILASTRI, build_profile
 from .setups import find_setups
 
 CURRENCIES = ["USD", "EUR", "JPY", "HKD", "CHF", "AUD", "GBP"]
@@ -80,7 +81,7 @@ def is_precandidate(tech: dict, cfg: dict) -> bool:
 
 
 def build_result(meta: dict, ind: pd.DataFrame, cfg: dict, fx_usd: float | None,
-                 fund: dict | None, tech: dict | None = None) -> dict | None:
+                 fund: dict | None, tech: dict | None = None, fx_eur: float | None = None) -> dict | None:
     """Risultato completo per un titolo; None se non supera score minimo / nessun setup."""
     tech = tech or analyze_technical(ind, cfg, fx_usd)
     cat, levels, setups = tech["cat"], tech["levels"], tech["setups"]
@@ -101,7 +102,7 @@ def build_result(meta: dict, ind: pd.DataFrame, cfg: dict, fx_usd: float | None,
     if sector and any(w in str(sector).lower() for w in ex["warn_sectors"]):
         warnings.append(WARN_TEXT["sector"].format(s=sector))
     cat_out = {k: v for k, v in cat.items() if k != "pos"}
-    return {
+    res = {
         "ticker": meta["ticker"],
         "name": fund.get("name") or meta.get("name") or meta["ticker"],
         "index": meta.get("index", ""),
@@ -123,6 +124,8 @@ def build_result(meta: dict, ind: pd.DataFrame, cfg: dict, fx_usd: float | None,
         "setups": setups,
         "levels": {k: round(v, 4) for k, v in levels.items()},
     }
+    res["profile"] = build_profile(sanitize(res), fx_eur, cfg)
+    return res
 
 
 def sanitize(o):
@@ -183,7 +186,7 @@ def validate_payload(p: dict) -> list[str]:
         w = r.get("ticker", "?")
         need(r, ["ticker", "name", "index", "currency", "exchange", "sector", "tradingview", "price", "atr",
                  "atr_usd", "avg_volume", "rvol", "cult", "warnings", "score", "grade", "filters", "catalyst",
-                 "setups", "levels"], w)
+                 "setups", "levels", "profile"], w)
         if errs:
             return errs
         need(r["filters"], FILTER_KEYS, w + ".filters")
@@ -198,6 +201,12 @@ def validate_payload(p: dict) -> list[str]:
         for s in r["setups"]:
             need(s, ["type", "direction", "order_type", "entry", "stop", "t1", "t2", "risk_per_share", "rr_t2",
                      "rr_realistico", "resistance", "warnings"], w + ".setup")
+        need(r["profile"], ["classe", "classe_motivo", "conformita_corso", "pilastri", "punti_forza",
+                            "punti_deboli"], w + ".profile")
+        if errs:
+            return errs
+        if [x.get("id") for x in r["profile"]["pilastri"]] != list(PILASTRI):
+            errs.append(f"{w}: pilastri incompleti")
         if r["score"] != sum(1 for f in r["filters"].values() if f["ok"] is True):
             errs.append(f"{w}: score incoerente")
     return errs

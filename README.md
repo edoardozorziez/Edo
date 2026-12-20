@@ -5,7 +5,7 @@ giornaliero i filtri di selezione e le regole di rischio del corso *"Da zero a D
 Le regole di ingresso su giornaliero sono un adattamento, **non** sono nel corso.
 
 - `scan.py` scarica i dati (yfinance), calcola indicatori, 8 filtri e setup, scrive `docs/data/<regione>.json`.
-- `docs/` è un sito statico (HTML/CSS/JS, nessuna libreria esterna) che legge i JSON.
+- `docs/` è un sito statico (HTML/CSS/JS, nessuna libreria esterna) che legge i JSON. **La guida è in [`docs/guida.html`](docs/guida.html)** (link «Guida» nell'header della pagina): legenda della strategia e manuale d'uso, con le soglie lette da `docs/data/settings.json`.
 - GitHub Actions esegue lo scan lun–ven (Asia 08:30 UTC, Europa 17:15 UTC, USA 21:30 UTC) e committa i dati.
 
 > Strumento di studio personale, non è una raccomandazione di investimento.
@@ -23,9 +23,25 @@ Le regole di ingresso su giornaliero sono un adattamento, **non** sono nel corso
 | 7 Spazio | p.17 | distanza dalla resistenza/supporto più vicino (max/min 52 sett., SMA100, SMA200) ≥ 2×ATR |
 | 8 Giorni caldi | p.17 | ≥ 3 sedute su 20 con \|var\| ≥ 3% |
 
-Score = filtri soddisfatti (0–8). Grado: 8 = A+, 7 = A, 6 = A-, 5 = B (default pagina: score ≥ 6).
-Un filtro con dato mancante vale `n/d`: non conta come soddisfatto ma è mostrato come tale.
+Lo **score** (filtri soddisfatti, 0–8) resta nel JSON ma la pagina **non lo mostra come voto**. Un filtro con dato mancante vale `n/d`:
+non conta come soddisfatto ma è mostrato come tale.
 Extra mostrati (non nello score): ATR ≥ 0,48 USD, titolo "cult" (volume medio ≥ 10 M), avviso su healthcare/energy (p.17).
+
+## Classe e pilastri (v2)
+
+Al posto del voto A+/A/B ogni titolo ha un `profile` (calcolato in `screener/profile.py`, soglie in `config/settings.yaml` → `profile:`):
+quattro **pilastri** valutati ciascuno *forte / discreto / debole / n/d* con una frase che spiega il perché e i numeri
+(catalizzatore, struttura, rischio/rendimento, titolo), più **punti di forza/deboli** e una **classe**:
+*setup completo* (nessun pilastro debole), *con riserve* (1 debole), *solo osservazione* (2+ deboli).
+Il quinto pilastro, **costi**, è calcolato nella pagina perché dipende dall'importo e dalle commissioni.
+
+## Importo, commissioni, convenienza
+
+Il capitale **non è un vincolo**: ogni scheda ha un simulatore con l'importo che scegli (parte da «importo tipico»).
+Mostra azioni (intere), perdita allo stop, commissioni, guadagni netti a T1/T2 e R:R netto, più una tabella con 1.000 / 2.500 / 5.000 /
+10.000 / 25.000 €. L'**importo minimo di convenienza** è il minimo per cui le commissioni andata+ritorno restano entro la *soglia costi*
+(default 10%) del guadagno lordo a T2. Le commissioni si impostano **per regione**: fissa €/ordine, % sul controvalore, minimo €/ordine
+(commissione = max(minimo, fissa + % × controvalore)). I calcoli sono in `docs/money.js` (funzioni pure, testate con Node).
 
 **Setup** (long; short simmetrico, da abilitare nella pagina): *Retest 13EMA* (ordine LIMIT sulla EMA13, p.71-104) e
 *Rottura massimo* (STOP-LIMIT sopra il massimo di oggi, p.61). Target a 1,5R e 2R (p.114-119). L'ordine vale per la sola
@@ -47,7 +63,8 @@ pip install -r requirements.txt
 python scan.py --region us            # asia | europe | us | all
 python scan.py --offline-demo         # dati sintetici -> docs/data/demo.json, nessuna rete
 python update_universe.py             # rigenera config/universe/*.csv da Wikipedia
-pytest                                # test (dati sintetici, nessuna rete)
+pytest                                # test Python (dati sintetici, nessuna rete)
+node --test tests/js/                 # test dei calcoli di denaro (docs/money.js), nessuna dipendenza
 cd docs && python -m http.server      # poi apri http://localhost:8000/?demo=1
 ```
 
@@ -57,8 +74,9 @@ cd docs && python -m http.server      # poi apri http://localhost:8000/?demo=1
 
 - **Soglie dello scanner**: `config/settings.yaml` (prezzo, float, soglia catalizzatore, RVOL, multipli di ATR, stop, target,
   score minimo nel JSON…). Nessuna modifica al codice; `python scan.py --config altro.yaml` usa un file alternativo.
-- **Capitale, rischio per trade, commissione, short, score minimo**: pannello *Impostazioni* della pagina (salvate nel browser).
-  Azioni = floor(min(rischio € / rischio per azione €, capitale € / ingresso €)); commissione applicata a ingresso e uscita.
+- **Importo tipico, soglia costi, commissioni per regione, mostra short**: pannello *Impostazioni* della pagina (salvate nel browser).
+  Spiegazione completa nella [guida](docs/guida.html#impostazioni).
+- Lo scan scrive anche `docs/data/settings.json` (le soglie effettive): la guida le legge da lì, quindi non va aggiornata a mano.
 
 ## Liste titoli
 

@@ -100,3 +100,78 @@ Link: `https://www.tradingview.com/chart/?symbol=<PREFIX>:<SYM>`.
 - Dettaglio espandibile: checklist degli 8 filtri (✓ / ✗ / n/d con nota), catalizzatore, livelli, avvisi,
   link TradingView e Investing (ricerca: `https://www.investing.com/search/?q=<ticker>`).
 - Piè di pagina: "Strumento di studio personale, non è una raccomandazione di investimento."
+
+---
+
+# v2 – modifiche richieste dall'utente (dic 2026)
+
+## 1. Niente "voto": profilo del titolo per pilastri + lettura spiegata
+Il grado A+/A/A-/B sparisce dall'interfaccia. Al suo posto `profile` nel JSON (calcolato in Python, `screener/profile.py`):
+```
+"profile": {
+  "classe": "setup_completo" | "setup_con_riserve" | "solo_osservazione",
+  "classe_motivo": "frase che spiega la classe",
+  "conformita_corso": {"soddisfatti": 7, "totale": 8, "nd": 1},
+  "pilastri": [ {"id","titolo","stato":"forte"|"discreto"|"debole"|"nd","valore_sintetico","spiegazione"} ],
+  "punti_forza": ["frase", …], "punti_deboli": ["frase", …]
+}
+```
+Pilastri (soglie in `config/settings.yaml` → `profile:`):
+- **catalizzatore** – gap/variazione %, RVOL del catalizzatore, notizia/earnings, giorni trascorsi.
+  forte: |mov| ≥ 5% e RVOL ≥ 3 e notizia ok; debole: RVOL < 1.5 o catalizzatore > 3 giorni fa; altrimenti discreto.
+- **struttura** – pattern della candela, allineamento close/EMA13/EMA20/SMA200 nella direzione, giorni caldi.
+  forte: pattern ok + trend allineato + giorni caldi ok; debole: pattern ko o contro SMA200; altrimenti discreto.
+- **rischio_rendimento** – rr_realistico del miglior setup, stop in multipli di ATR, % al T2 e % allo stop,
+  resistenza prima del target. forte: rr_realistico ≥ 2 senza resistenza prima del target; debole: < 1.5.
+- **titolo** – prezzo nel range del corso, float, volume medio (liquidità: controvalore medio giornaliero in €),
+  ATR % del prezzo. debole: controvalore medio < 1M € o float fuori range; forte: tutto nei range.
+- **costi** – NON in Python: calcolato nella pagina in base all'importo scelto (vedi §2).
+Classe: setup_completo = nessun pilastro debole; setup_con_riserve = 1 debole; solo_osservazione = 2+ deboli.
+Ogni frase deve dire PERCHÉ in linguaggio semplice e con i numeri, es. "Il volume del giorno del gap era 3,2 volte la
+media: interesse reale sul titolo" / "La resistenza a 152,75 è prima del T2: il guadagno realistico è 1,4 volte il rischio".
+Ordinamento nella pagina: classe, poi numero di pilastri forti, poi rr_realistico. Filtro per classe.
+Restano nel JSON score/grade per compatibilità ma la pagina non li mostra come voto.
+
+## 2. Il capitale non è un vincolo: simulatore d'importo
+Rimuovere "capitale" e "rischio max per trade" come limiti. Impostazioni (localStorage):
+- `importo_tipico` € (default 1000) – solo valore iniziale del simulatore;
+- commissioni PER REGIONE (us, europe, asia): fissa €/ordine (default 0 = da compilare, con avviso
+  "imposta le commissioni del tuo broker"), percentuale % sul controvalore (default 0), minimo €/ordine (default 0);
+  commissione ordine = max(minimo, fissa + % × controvalore);
+- `soglia_costi` % (default 10): quota massima del guadagno lordo a T2 che si accetta di lasciare in commissioni.
+Ogni card mostra, indipendenti dall'importo: movimento % a T1/T2, perdita % allo stop, R:R lordo e realistico.
+Simulatore nella card: campo "Importo da investire €" (precompilato con importo_tipico, modificabile per card) →
+azioni = floor(importo / ingresso€); controvalore effettivo; perdita allo stop €; guadagno netto T1 e T2 €;
+commissioni €; R:R netto = guadagno netto T2 / (perdita stop + commissioni).
+Tabella scenari fissa: 1.000 / 2.500 / 5.000 / 10.000 / 25.000 € con azioni, perdita allo stop, guadagno netto T2, R:R netto.
+**Importo minimo di convenienza**: il minimo importo per cui commissioni andata+ritorno ≤ soglia_costi × guadagno
+lordo a T2 (calcolo numerico su azioni intere, gestendo fissa+%+minimo; se la % da sola supera la soglia → "mai
+conveniente con queste commissioni"). Pilastro **costi**: forte se l'importo scelto ≥ 2× minimo, discreto se ≥ minimo,
+debole se sotto, con spiegazione ("Con 1.000 € le commissioni si mangiano il 34% del guadagno; servono almeno 2.900 €").
+Nessuna frase del tipo "non conviene con questo capitale": si spiega, decide l'utente. Se azioni = 0: "l'importo
+non basta per comprare 1 azione (prezzo 1 azione = X €)".
+
+## 3. Guida: legenda della strategia + manuale d'uso
+Nuova pagina `docs/guida.html` (stesso stile, link fisso "Guida" nell'header della pagina principale e ritorno),
+in italiano semplice, con indice cliccabile e ancore. Contenuto:
+1. Cos'è lo strumento e cosa NON è (non dà consigli, non esegue ordini).
+2. Da dove viene la strategia: il corso è day trading intraday USA; cosa è stato preso (filtri di selezione, regole
+   di rischio, 13EMA) e cosa è stato adattato al giornaliero, con le pagine del corso (p.16-17 filtri, p.61 ORB,
+   p.71-104 continuazione trend, p.114-119 stop/target/sizing). Tabella "Corso → Screener".
+3. Gli 8 filtri: per ognuno definizione, soglia attuale, perché conta, come è stato adattato.
+4. I due setup (Retest 13EMA, Rottura massimo): quando scattano, ingresso, tipo di ordine, stop, T1/T2, validità
+   una sola seduta, gestione (a T1 metà posizione e stop a pareggio). Con un piccolo schema SVG inline per ciascuno.
+5. Come leggere una scheda: classe, pilastri e stati, punti di forza/deboli, simulatore, scenari, importo minimo.
+6. Routine operativa consigliata: sera dopo la scansione → leggere le schede → aprire TradingView → verificare la
+   notizia su Investing → decidere importo → inserire l'ordine per la seduta dopo → annotare nel diario.
+   Prima di usare soldi veri: 6–8 settimane di prova (come dice il corso).
+7. Orari delle scansioni (ora italiana, inverno/estate) e cosa fare se una scansione manca.
+8. Impostazioni: commissioni (dove trovarle nel foglio costi del broker), importo tipico, soglia costi.
+9. Glossario: ATR, EMA, SMA, RVOL, gap, float, catalizzatore, R, R:R, T1/T2, stop, ordine limit, stop-limit,
+   resistenza/supporto, long/short, massimo 52 settimane.
+10. Limiti noti (notizie da verificare a mano, tick JP/HK, dati Yahoo con possibili ritardi/errori, adattamento non
+   testato storicamente).
+Le SOGLIE numeriche nella guida non vanno scritte a mano: lo scan scrive `docs/data/settings.json` (le soglie
+effettive di config/settings.yaml) e la guida le inserisce negli elementi con `data-soglia="chiave.percorso"`.
+Nella pagina principale ogni etichetta tecnica (nome filtro, pilastro, setup, R:R, ATR, RVOL…) ha un piccolo link "?"
+alla voce della guida.

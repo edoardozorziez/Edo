@@ -26,12 +26,20 @@ def write_json(path: Path, payload: dict) -> None:
     tmp.replace(path)
 
 
+def write_settings(cfg: dict, out_dir: Path = OUT_DIR) -> Path:
+    """Soglie effettive (config/settings.yaml + default): la guida le legge da qui."""
+    path = out_dir / "settings.json"
+    write_json(path, cfg)
+    return path
+
+
 def scan_region(region: str, cfg: dict, out_dir: Path = OUT_DIR) -> dict:
     from screener.data import download_fx, download_ohlcv, fetch_fundamentals
     from screener.pipeline import run_region
     from screener.report import fx_tables, validate_payload
     from screener.universe import load_universe
 
+    write_settings(cfg, out_dir)
     print(f"[{region}] universo...")
     uni = load_universe(region)
     print(f"[{region}] {len(uni)} ticker; download prezzi...")
@@ -59,6 +67,7 @@ def offline_demo(cfg: dict, out_dir: Path = OUT_DIR) -> Path:
     from screener.demo import build_demo_payloads
     from screener.report import validate_payload
 
+    write_settings(cfg, out_dir)
     payloads = build_demo_payloads(cfg)
     for r, p in payloads.items():
         errs = validate_payload(p)

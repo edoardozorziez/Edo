@@ -38,7 +38,7 @@ def run_region(region: str, universe: pd.DataFrame, data: dict[str, pd.DataFrame
     for t in pre:
         try:
             cur = meta_rows[t]["currency"] or "USD"
-            r = build_result(meta_rows[t], inds[t], cfg, fx_usd.get(cur), funds.get(t), techs[t])
+            r = build_result(meta_rows[t], inds[t], cfg, fx_usd.get(cur), funds.get(t), techs[t], fx_eur.get(cur))
         except Exception as e:
             errors.append(f"{t}: {type(e).__name__}: {e}"[:160])
             continue

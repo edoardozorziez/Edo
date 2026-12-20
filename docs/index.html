@@ -9,8 +9,11 @@
 </head>
 <body>
 <header class="top">
-  <h1>Screener swing</h1>
-  <p class="sub">Candidati serali su dati giornalieri (filtri del corso adattati)</p>
+  <div class="top-row">
+    <h1>Screener swing</h1>
+    <nav><a class="navlink" href="guida.html">Guida</a></nav>
+  </div>
+  <p class="sub">Candidati serali su dati giornalieri (filtri del corso adattati). Non è una raccomandazione: la decisione è tua.</p>
 </header>
 
 <div id="demo-banner" class="banner" hidden>MODALITÀ DEMO – dati sintetici, non reali.</div>
@@ -19,33 +22,35 @@
   <section id="scans" class="panel" aria-label="Ultime scansioni"></section>
 
   <details class="panel" id="settings">
-    <summary>Impostazioni</summary>
+    <summary>Impostazioni <a class="help" href="guida.html#impostazioni" title="Spiegazione nella guida: impostazioni" aria-label="Spiegazione nella guida: impostazioni">?</a></summary>
     <div class="grid-form">
-      <label>Capitale (€)<input id="s-capital" type="number" min="0" step="50" inputmode="decimal"></label>
-      <label>Rischio max per trade (€)<input id="s-risk" type="number" min="0" step="1" inputmode="decimal"></label>
-      <label>Commissione per ordine (€)<input id="s-fee" type="number" min="0" step="0.5" inputmode="decimal"></label>
-      <label>Score minimo
-        <select id="s-minscore"><option>5</option><option>6</option><option>7</option><option>8</option></select>
-      </label>
+      <label>Importo tipico (€)<input id="s-importo" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Soglia costi (%)<input id="s-soglia" type="number" min="0" step="any" inputmode="decimal"></label>
       <label class="check"><input id="s-short" type="checkbox"> Mostra short</label>
     </div>
-    <p class="hint">Salvate nel browser (localStorage). La commissione si applica a ingresso e uscita (2 ordini).</p>
+    <p class="hint">L'importo tipico è solo il valore iniziale del simulatore in ogni scheda (lo puoi cambiare per scheda). La soglia costi è la quota massima del guadagno lordo a T2 che accetti di lasciare in commissioni.
+      <a class="help" href="guida.html#importo-minimo" title="Spiegazione nella guida: importo minimo di convenienza" aria-label="Spiegazione nella guida: importo minimo di convenienza">?</a></p>
+    <h3 class="sub-h">Commissioni del broker, per regione <a class="help" href="guida.html#commissioni" title="Spiegazione nella guida: commissioni" aria-label="Spiegazione nella guida: commissioni">?</a></h3>
+    <p class="hint">Per ordine: il maggiore fra «minimo» e «fissa + perc. % × controvalore». Si paga all'ingresso e all'uscita. Fissa e minimo in € per ordine; perc. in % del controvalore.</p>
+    <div id="fee-groups" class="fee-groups"></div>
   </details>
 
   <section class="panel filters" aria-label="Filtri">
     <label>Regione<select id="f-region"><option value="">Tutte</option><option value="asia">Asia</option><option value="europe">Europa</option><option value="us">USA</option></select></label>
     <label>Setup<select id="f-setup"><option value="">Tutti</option><option value="retest_13ema">Retest 13EMA</option><option value="rottura_massimo">Rottura massimo</option></select></label>
     <label>Direzione<select id="f-dir"><option value="">Tutte</option><option value="long">Long</option><option value="short">Short</option></select></label>
-    <label>Grado<select id="f-grade"><option value="">Tutti</option><option>A+</option><option>A</option><option>A-</option><option>B</option></select></label>
-    <label>Ordina per<select id="f-sort"><option value="score">Score</option><option value="rr">R:R realistico</option><option value="rvol">RVOL</option></select></label>
+    <label>Classe<select id="f-class"><option value="">Tutte</option><option value="setup_completo">Setup completo</option><option value="setup_con_riserve">Setup con riserve</option><option value="solo_osservazione">Solo osservazione</option></select></label>
+    <label>Ordina per<select id="f-sort"><option value="classe">Classe e pilastri</option><option value="rr">R:R realistico</option><option value="rvol">RVOL</option></select></label>
   </section>
 
   <p id="count" class="count" role="status"></p>
+  <p id="feenote" class="count feenote" hidden></p>
   <section id="list" aria-label="Candidati"></section>
   <p id="empty" class="empty" hidden></p>
 </main>
 
-<footer>Strumento di studio personale, non è una raccomandazione di investimento.</footer>
+<footer>Strumento di studio personale, non è una raccomandazione di investimento. · <a href="guida.html">Guida e legenda</a></footer>
+<script src="money.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

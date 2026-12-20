@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Guida – Screener swing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header class="top">
+  <div class="top-row">
+    <h1>Guida e legenda</h1>
+    <nav><a class="navlink" href="index.html">← Scansioni</a></nav>
+  </div>
+  <p class="sub">Cosa fa lo strumento, da dove viene la strategia, come leggere una scheda. Le soglie numeriche sono lette da <code>data/settings.json</code> (cioè da <code>config/settings.yaml</code>): se le cambi, la guida si aggiorna da sola.</p>
+</header>
+
+<main>
+<nav class="panel toc" aria-label="Indice">
+  <strong>Indice</strong>
+  <ol>
+    <li><a href="#cose">Cos'è lo strumento e cosa non è</a></li>
+    <li><a href="#strategia">Da dove viene la strategia</a></li>
+    <li><a href="#filtri">Gli 8 filtri</a></li>
+    <li><a href="#setup">I due setup di ingresso</a></li>
+    <li><a href="#scheda">Come leggere una scheda</a></li>
+    <li><a href="#routine">Routine operativa consigliata</a></li>
+    <li><a href="#orari">Orari delle scansioni</a></li>
+    <li><a href="#impostazioni">Impostazioni</a></li>
+    <li><a href="#glossario">Glossario</a></li>
+    <li><a href="#limiti">Limiti noti</a></li>
+  </ol>
+  <p class="hint" id="settings-status" hidden>Impossibile leggere <code>data/settings.json</code>: le soglie sono mostrate come «…». Apri la guida da un server (anche quello del sito) e non come file locale.</p>
+</nav>
+
+<!-- ============================================================ 1 -->
+<section class="panel" id="cose">
+  <h2>1. Cos'è lo strumento e cosa non è</h2>
+  <p>È uno <b>screener serale</b>: ogni sera, dopo la chiusura dei mercati, scarica i prezzi giornalieri di circa mille titoli (USA, Europa, Asia), applica gli 8 filtri del corso adattati al grafico giornaliero e cerca due tipi di ingresso. Ti mostra i pochi titoli che li soddisfano, con prezzi di ingresso, stop e obiettivi già calcolati, pronti per essere valutati con calma.</p>
+  <p><b>Non</b> è un consulente: non ti dice cosa comprare, non conosce il tuo conto, <b>non invia ordini</b> a nessun broker. Il calcolo con gli importi è un simulatore: la decisione (se entrare, con quanti soldi) è sempre tua. Non è una raccomandazione di investimento: è uno strumento di studio personale.</p>
+  <p>È pensato per operare <b>swing</b> (qualche giorno), non day trading: non serve stare davanti allo schermo durante la seduta, basta inserire un ordine la sera per la seduta successiva.</p>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="panel" id="strategia">
+  <h2>2. Da dove viene la strategia</h2>
+  <p>Il corso <i>«Da zero a Day Trader Professional»</i> insegna day trading <b>intraday</b> sulle azioni USA: guarda il pre-market, apre e chiude le posizioni nello stesso giorno su grafici a 3 e 10 minuti. Lo screener ne prende ciò che si può trasportare sul grafico giornaliero e adatta il resto.</p>
+  <h3>Cosa è stato preso dal corso</h3>
+  <ul>
+    <li><b>I filtri di selezione</b> (watchlist di 8 criteri, pagine 16-17): prezzo, gap, float, notizia, pattern, volume, spazio sul giornaliero, giorni caldi.</li>
+    <li><b>Le regole di rischio</b> (pagine 114-119): stop definito prima di entrare, obiettivi a multipli del rischio (1,5R e 2R) e dimensione della posizione.</li>
+    <li><b>La 13EMA</b> come riferimento del trend (pagine 71-104, continuazione del trend al primo retest della media a 13 periodi).</li>
+  </ul>
+  <h3>Cosa è stato adattato</h3>
+  <p>Il corso usa dati pre-market e minuti; lo screener lavora con <b>una candela al giorno</b>. Per questo i filtri «gap pre-market», «pattern pre-market» e «volume pre-market» sono diventati gap, candela e volume del <b>giorno catalizzatore</b>. Le regole di ingresso sul giornaliero (retest 13EMA e rottura del massimo) sono <b>un adattamento mio e non sono nel corso</b>: si ispirano a idee del corso ma non sono state verificate dall'autore né testate storicamente.</p>
+  <table class="tbl">
+    <thead><tr><th>Nel corso</th><th>Pagina</th><th>Nello screener</th></tr></thead>
+    <tbody>
+      <tr><td>Watchlist con 8 filtri</td><td>16-17</td><td>Gli 8 filtri sul giornaliero (sezione 3); score = quanti ne sono soddisfatti</td></tr>
+      <tr><td>Gap % pre-market</td><td>16</td><td>Giorno catalizzatore: gap o variazione ≥ soglia nelle ultime sedute</td></tr>
+      <tr><td>Pattern e volume pre-market</td><td>17</td><td>Candela e volume relativo (RVOL) del giorno catalizzatore</td></tr>
+      <tr><td>Spazio sul giornaliero, giorni caldi</td><td>17</td><td>Distanza dalla resistenza in ATR; sedute mosse sulle ultime 20</td></tr>
+      <tr><td>Diffidare di healthcare ed energy</td><td>17</td><td>Solo un avviso sulla scheda: il titolo non viene escluso</td></tr>
+      <tr><td>Rottura del massimo pre-market (ORB)</td><td>61</td><td>Setup <a href="#setup-rottura">Rottura massimo</a> (adattamento giornaliero)</td></tr>
+      <tr><td>Continuazione del trend al primo retest della 13EMA</td><td>71-104</td><td>Setup <a href="#setup-retest">Retest 13EMA</a> (adattamento giornaliero)</td></tr>
+      <tr><td>Stop, obiettivi a 1,5R e 2R, dimensione della posizione</td><td>114-119</td><td>Stop e T1/T2 uguali; la dimensione la scegli tu col <a href="#simulatore">simulatore</a> (il capitale non è un limite)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="panel" id="filtri">
+  <h2>3. Gli 8 filtri</h2>
+  <p>Ogni filtro dà tre esiti: <b>✓</b> soddisfatto, <b>✗</b> non soddisfatto, <b>n/d</b> dato non disponibile (non conta come soddisfatto, ma lo vedi). Lo <b>score</b> è il numero di ✓ (0-8). Nel file dati entrano solo i titoli con score di almeno <span data-soglia="output.min_score">…</span> e con almeno un setup valido. Lo score non è più mostrato come voto: la scheda usa i <a href="#pilastri">pilastri</a>.</p>
+  <p>Prima serve capire il <b>giorno catalizzatore</b> (<a href="#g-catalizzatore">glossario</a>): fra le ultime <span data-soglia="catalyst.lookback">…</span> sedute, quella in cui il gap (apertura rispetto alla chiusura precedente) o la variazione di giornata ha raggiunto almeno <span data-soglia="catalyst.threshold_pct">…</span>% in valore assoluto. Se ce n'è più d'una vince quella col gap maggiore. Se il movimento è al rialzo il trade è <b>long</b>, al ribasso <b>short</b>.</p>
+
+  <div class="filtro" id="f-prezzo">
+    <h3>1. Prezzo</h3>
+    <p><b>Cosa controlla:</b> il prezzo di chiusura, convertito in dollari, deve stare fra <span data-soglia="filters.price_usd">…</span> USD.</p>
+    <p><b>Perché conta:</b> sotto il minimo i titoli sono troppo «economici» e volatili; sopra il massimo ogni azione costa troppo per piccoli importi.</p>
+    <p><b>Adattamento:</b> nel corso vale per il prezzo in USA; qui il prezzo dei titoli europei e asiatici è convertito in USD col cambio del giorno. Senza cambio il filtro è n/d.</p>
+  </div>
+  <div class="filtro" id="f-gap">
+    <h3>2. Gap / movimento</h3>
+    <p><b>Cosa controlla:</b> esiste un giorno catalizzatore, cioè un gap o una variazione di almeno <span data-soglia="catalyst.threshold_pct">…</span>% nelle ultime <span data-soglia="catalyst.lookback">…</span> sedute.</p>
+    <p><b>Perché conta:</b> un titolo che si muove forte ha attirato l'attenzione del mercato: è lì che nascono i movimenti da sfruttare.</p>
+    <p><b>Adattamento:</b> il corso guarda il gap pre-market di oggi; qui si guarda indietro di qualche seduta perché lo screener gira la sera, a mercato chiuso.</p>
+  </div>
+  <div class="filtro" id="f-float">
+    <h3>3. Float</h3>
+    <p><b>Cosa controlla:</b> il float (azioni effettivamente scambiabili, <a href="#g-float">glossario</a>) sta fra <span data-soglia="filters.float_m">…</span> milioni di azioni.</p>
+    <p><b>Perché conta:</b> con pochissime azioni in circolazione il prezzo fa salti bruschi e imprevedibili; con moltissime fatica a muoversi.</p>
+    <p><b>Adattamento:</b> se Yahoo non fornisce il float si usano le azioni totali (la scheda lo segnala come «da outstanding»); se manca anche quello il filtro è n/d.</p>
+  </div>
+  <div class="filtro" id="f-notizia">
+    <h3>4. Notizia</h3>
+    <p><b>Cosa controlla:</b> c'è una notizia che spiega il movimento. Lo screener sa riconoscere solo i <b>risultati trimestrali (earnings)</b>: ✓ se ce n'è uno nei <span data-soglia="filters.news_days_before">…</span> giorni di calendario prima del catalizzatore (o lo stesso giorno). Se non risulta e il volume del catalizzatore è almeno <span data-soglia="filters.rvol_min">…</span> volte la media, il filtro è n/d con la nota «verifica notizia su Investing»; negli altri casi ✗.</p>
+    <p><b>Perché conta:</b> un movimento con una causa precisa tende a essere più solido di uno senza motivo.</p>
+    <p><b>Da fare a mano:</b> altre notizie (contratti, upgrade, fusioni) non sono rilevate: controllale tu su Investing.</p>
+  </div>
+  <div class="filtro" id="f-pattern">
+    <h3>5. Pattern</h3>
+    <p><b>Cosa controlla:</b> due condizioni insieme. (a) La candela del catalizzatore chiude nella parte alta del suo range, almeno a <span data-soglia="filters.pattern_top">…</span> (in un trade short: nella parte bassa, al massimo a <span data-soglia-inv="filters.pattern_top">…</span>). (b) Dopo il catalizzatore nessuna chiusura restituisce più del <span data-soglia-pct="filters.retrace_max">…</span>% del corpo della candela.</p>
+    <p><b>Perché conta:</b> chiudere vicino al massimo del giorno significa che i compratori hanno vinto fino alla fine; se poi il prezzo restituisce metà del movimento, l'impulso è stato smentito.</p>
+    <p><b>Adattamento:</b> sostituisce il pattern pre-market del corso con la candela giornaliera.</p>
+  </div>
+  <div class="filtro" id="f-volume">
+    <h3>6. Volume</h3>
+    <p><b>Cosa controlla:</b> il RVOL del giorno catalizzatore (<a href="#g-rvol">glossario</a>) è almeno <span data-soglia="filters.rvol_min">…</span>: quel giorno si è scambiato almeno il doppio del solito (media delle 20 sedute precedenti).</p>
+    <p><b>Perché conta:</b> un movimento senza volumi è poco credibile; con volumi alti ci sono davvero molti partecipanti.</p>
+    <p><b>Adattamento:</b> sostituisce il volume pre-market con il volume dell'intera seduta.</p>
+  </div>
+  <div class="filtro" id="f-spazio">
+    <h3>7. Spazio sul giornaliero</h3>
+    <p><b>Cosa controlla:</b> la distanza fra il prezzo e l'ostacolo più vicino è almeno <span data-soglia="filters.space_atr">…</span> volte l'ATR (<a href="#g-atr">glossario</a>). Gli ostacoli considerati: massimo a 52 settimane, media a 100 sedute (SMA100) e media a 200 sedute (SMA200), solo quelli sopra il prezzo per un long (per uno short: minimo a 52 settimane e le due medie sotto il prezzo). Se non ce n'è nessuno il prezzo è sui massimi/minimi e il filtro è ✓.</p>
+    <p><b>Perché conta:</b> se il prezzo ha subito un muro davanti, il rialzo ha poco spazio per arrivare ai target.</p>
+  </div>
+  <div class="filtro" id="f-giorni-caldi">
+    <h3>8. Giorni caldi</h3>
+    <p><b>Cosa controlla:</b> almeno <span data-soglia="filters.hot_days.min_count">…</span> sedute sulle ultime <span data-soglia="filters.hot_days.lookback">…</span> con una variazione di almeno <span data-soglia="filters.hot_days.threshold_pct">…</span>% in valore assoluto.</p>
+    <p><b>Perché conta:</b> un titolo abituato a muoversi si muove di nuovo; uno «addormentato» spesso torna a dormire.</p>
+  </div>
+  <h3>Extra (non nello score)</h3>
+  <ul>
+    <li>Avviso se l'ATR in dollari è sotto <span data-soglia="extras.atr_usd_min">…</span> USD (soglia del corso): oscillazioni troppo piccole.</li>
+    <li>Etichetta «titolo cult» se il volume medio supera <span data-soglia="extras.cult_avg_volume">…</span> azioni al giorno.</li>
+    <li>Avviso per i settori <span data-soglia="extras.warn_sectors">…</span>: il corso invita a diffidare (p.17). Il titolo non è escluso.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="panel" id="setup">
+  <h2>4. I due setup di ingresso</h2>
+  <p>Un titolo compare solo se ha almeno un setup. Entrambi sono calcolati per il <b>long</b>; lo <b>short</b> è lo specchio (tutto capovolto) e si attiva con «Mostra short» nelle impostazioni. Entrambi producono un ordine <b>valido solo per la seduta successiva</b>: se non si esegue, l'ordine va cancellato, senza inseguire il prezzo.</p>
+
+  <div class="filtro" id="setup-retest">
+    <h3>A. Retest 13EMA</h3>
+    <p><b>Idea:</b> dopo il catalizzatore il titolo riprende fiato e torna a toccare la sua media a 13 periodi (EMA13, <a href="#g-ema">glossario</a>): se la media regge, il trend riparte. Adatta la «continuazione del trend al primo retest della 13EMA» (corso p.71-104) al grafico giornaliero.</p>
+    <p><b>Quando scatta</b> (tutte insieme):</p>
+    <ul>
+      <li>Il catalizzatore non è di oggi (serve almeno una seduta dopo).</li>
+      <li>Trend in ordine: prezzo sopra EMA13, EMA13 sopra EMA20 e prezzo sopra la SMA200 (short: tutto al contrario).</li>
+      <li>Oggi il minimo scende fino alla EMA13 (o a meno di <span data-soglia="setups.retest_13ema.touch_atr">…</span> ATR sopra di essa) ma la chiusura resta sopra la EMA13.</li>
+      <li>È il <b>primo contatto</b>: dalla seduta dopo il catalizzatore a ieri nessuna seduta ha già toccato la EMA13 con lo stesso criterio.</li>
+    </ul>
+    <p><b>Ordine:</b> <b>LIMIT</b> d'acquisto al prezzo della EMA13 di oggi (arrotondato al centesimo). <b>Stop:</b> minimo delle ultime <span data-soglia="setups.retest_13ema.stop_lookback">…</span> sedute meno <span data-soglia="setups.retest_13ema.stop_buffer_atr">…</span> ATR; se il rischio così risulta inferiore a <span data-soglia="setups.retest_13ema.min_risk_atr">…</span> ATR, lo stop viene portato a quella distanza (la scheda lo indica con «stop corretto da regola ATR»).</p>
+    <svg class="schema" viewBox="0 0 320 170" role="img" aria-labelledby="t-retest">
+      <title id="t-retest">Schema del retest della 13EMA: il prezzo sale dopo il catalizzatore, ritorna a toccare la 13EMA, l'ordine limit è sulla media, lo stop sotto il minimo e i target T1 e T2 sopra.</title>
+      <line class="sv-t2" x1="150" y1="22" x2="310" y2="22"/><text class="sv-lab" x="312" y="25" text-anchor="end" dy="-5">T2 (2R)</text>
+      <line class="sv-t1" x1="150" y1="42" x2="310" y2="42"/><text class="sv-lab" x="312" y="45" text-anchor="end" dy="-5">T1 (1,5R)</text>
+      <line class="sv-entry" x1="150" y1="85" x2="310" y2="85"/><text class="sv-lab" x="312" y="88" text-anchor="end" dy="-5">ingresso LIMIT</text>
+      <line class="sv-stop" x1="150" y1="115" x2="310" y2="115"/><text class="sv-lab" x="312" y="118" text-anchor="end" dy="11">stop</text>
+      <path class="sv-ema" d="M10 142 C50 138 80 118 120 100 S 170 88 215 85"/>
+      <g class="sv-up"><line x1="30" y1="150" x2="30" y2="128"/><rect x="26" y="134" width="8" height="12"/>
+        <line x1="50" y1="140" x2="50" y2="120"/><rect x="46" y="124" width="8" height="12"/>
+        <line x1="75" y1="128" x2="75" y2="48"/><rect x="70" y="56" width="10" height="64"/>
+        <line x1="100" y1="66" x2="100" y2="44"/><rect x="96" y="50" width="8" height="12"/>
+        <line x1="120" y1="72" x2="120" y2="52"/><rect x="116" y="56" width="8" height="12" class="sv-down"/>
+        <line x1="140" y1="95" x2="140" y2="60"/><rect x="136" y="66" width="8" height="14" class="sv-down"/>
+        <line x1="160" y1="108" x2="160" y2="80"/><rect x="156" y="86" width="8" height="14" class="sv-down"/>
+      </g>
+      <line class="sv-wick" x1="190" y1="106" x2="190" y2="72"/><rect class="sv-up-r" x="186" y="76" width="8" height="12"/>
+      <text class="sv-lab" x="75" y="40" text-anchor="middle">catalizzatore</text>
+      <text class="sv-lab" x="12" y="160">EMA13</text>
+      <text class="sv-lab" x="196" y="62" text-anchor="middle">oggi: tocca la EMA13</text>
+      <circle class="sv-dot" cx="215" cy="85" r="3.5"/>
+    </svg>
+    <p class="hint">Schema semplificato, non in scala.</p>
+  </div>
+
+  <div class="filtro" id="setup-rottura">
+    <h3>B. Rottura massimo</h3>
+    <p><b>Idea:</b> il titolo ha fatto un movimento forte e ha chiuso vicino al massimo: se il giorno dopo supera quel massimo, c'è continuazione. Adatta la «rottura del massimo pre-market» (corso p.61, ORB) al giornaliero.</p>
+    <p><b>Quando scatta</b> (tutte insieme):</p>
+    <ul>
+      <li>Oggi è il giorno catalizzatore oppure il giorno dopo.</li>
+      <li>La chiusura di oggi è nel quarto alto del range (posizione ≥ <span data-soglia="setups.rottura_massimo.close_pos_min">…</span>) e sopra la EMA13 (short: ≤ <span data-soglia-inv="setups.rottura_massimo.close_pos_min">…</span> e sotto la EMA13).</li>
+      <li>Il volume di oggi è almeno <span data-soglia="setups.rottura_massimo.rvol_min">…</span> volte la media (RVOL).</li>
+    </ul>
+    <p><b>Ordine:</b> <b>STOP-LIMIT</b> d'acquisto: scatta se domani il prezzo supera il massimo di oggi più <span data-soglia="setups.rottura_massimo.trigger_buffer_atr">…</span> ATR (prezzo di ingresso indicato); il limite è <span data-soglia="setups.rottura_massimo.limit_buffer_atr">…</span> ATR sopra il trigger, per non pagare troppo se il prezzo salta. <b>Stop:</b> minimo di oggi meno <span data-soglia="setups.rottura_massimo.stop_buffer_atr">…</span> ATR; se il rischio supera <span data-soglia="setups.rottura_massimo.max_risk_atr">…</span> ATR, lo stop è portato a quella distanza.</p>
+    <svg class="schema" viewBox="0 0 320 170" role="img" aria-labelledby="t-rott">
+      <title id="t-rott">Schema della rottura del massimo: una candela forte chiude vicino al massimo, l'ordine stop-limit è appena sopra il massimo, lo stop sotto il minimo, i target T1 e T2 sopra.</title>
+      <line class="sv-t2" x1="110" y1="22" x2="310" y2="22"/><text class="sv-lab" x="312" y="25" text-anchor="end" dy="-5">T2 (2R)</text>
+      <line class="sv-t1" x1="110" y1="46" x2="310" y2="46"/><text class="sv-lab" x="312" y="49" text-anchor="end" dy="-5">T1 (1,5R)</text>
+      <line class="sv-entry" x1="110" y1="78" x2="310" y2="78"/><text class="sv-lab" x="312" y="81" text-anchor="end" dy="11">ingresso STOP-LIMIT (sopra il massimo)</text>
+      <line class="sv-stop" x1="110" y1="130" x2="310" y2="130"/><text class="sv-lab" x="312" y="133" text-anchor="end" dy="11">stop (sotto il minimo)</text>
+      <g class="sv-up"><line x1="25" y1="140" x2="25" y2="118"/><rect x="21" y="124" width="8" height="12"/>
+        <line x1="45" y1="132" x2="45" y2="112"/><rect x="41" y="116" width="8" height="12" class="sv-down"/>
+        <line x1="65" y1="130" x2="65" y2="108"/><rect x="61" y="114" width="8" height="12"/>
+        <line x1="90" y1="126" x2="90" y2="82"/><rect x="85" y="86" width="10" height="36"/>
+      </g>
+      <text class="sv-lab" x="90" y="148" text-anchor="middle">oggi: chiude</text>
+      <text class="sv-lab" x="90" y="160" text-anchor="middle">vicino al massimo</text>
+      <circle class="sv-dot" cx="130" cy="78" r="3.5"/>
+      <path class="sv-path" d="M96 90 L130 78 L170 56 L215 40 L260 24"/>
+      <text class="sv-lab" x="215" y="108" text-anchor="middle">domani: se supera il massimo</text>
+    </svg>
+    <p class="hint">Schema semplificato, non in scala.</p>
+  </div>
+
+  <div class="filtro" id="obiettivi">
+    <h3>Stop, obiettivi e gestione (valido per entrambi)</h3>
+    <ul>
+      <li><b>R</b> = distanza fra ingresso e stop (il rischio per azione, <a href="#g-r">glossario</a>).</li>
+      <li><b>T1</b> = ingresso + <span data-soglia="setups.targets.t1_r">…</span> R; <b>T2</b> = ingresso + <span data-soglia="setups.targets.t2_r">…</span> R (corso p.114-119). Gestione di riferimento dal corso: a T1 si vende metà posizione e lo stop si porta a pareggio; il resto corre verso T2. <b>Lo screener non gestisce la posizione al tuo posto</b>: queste sono indicazioni da applicare tu.</li>
+      <li><b>R:R realistico</b>: se prima del T2 c'è un ostacolo (massimo a 52 settimane o media a 100/200 sedute), il guadagno realistico si ferma lì: (ostacolo − ingresso) ÷ R. La scheda segnala «resistenza prima del target». Un R:R realistico sotto <span data-soglia="setups.targets.rr_realistico_min">…</span> resta visibile ma con avviso.</li>
+      <li><b>Validità:</b> una sola seduta. Se l'ordine non viene eseguito domani, si cancella; la sera successiva lo screener ricalcola tutto da capo.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="panel" id="scheda">
+  <h2>5. Come leggere una scheda</h2>
+  <p>Al posto di un voto (A+, A, B…) ogni scheda ti dice <b>perché</b> un titolo è più o meno interessante, in pezzi che puoi pesare tu.</p>
+
+  <h3 id="classe">La classe</h3>
+  <p>In alto a destra c'è una delle tre classi, con una frase che spiega il motivo e il numero di filtri del corso soddisfatti (es. «7/8 filtri del corso (1 n/d)»).</p>
+  <ul>
+    <li><b>Setup completo</b>: nessun pilastro debole. Non vuol dire «va bene»: vuol dire che nessuna delle quattro aree ha un problema evidente.</li>
+    <li><b>Setup con riserve</b>: un pilastro debole. Il setup c'è, ma con un punto da pesare prima di decidere (la frase dice quale).</li>
+    <li><b>Solo osservazione</b>: due o più pilastri deboli. Troppe riserve insieme: meglio guardare il titolo senza operare.</li>
+  </ul>
+  <p>Un pilastro «n/d» non conta come debole. Il pilastro <b>costi</b> non entra nella classe (dipende dall'importo e dalle commissioni che inserisci tu) ma lo vedi comunque fra i pilastri. L'elenco è ordinato per classe, poi per numero di pilastri forti, poi per R:R realistico; puoi filtrare per classe e cambiare l'ordinamento.</p>
+
+  <h3 id="pilastri">I pilastri e i loro stati</h3>
+  <p>Ogni pilastro ha uno stato: <b>Forte</b> (punto a favore), <b>Discreto</b> (nella norma o con dati incompleti), <b>Debole</b> (un problema concreto), <b>n/d</b> (dato mancante). Toccando un pilastro si apre la spiegazione con i numeri.</p>
+  <div class="filtro" id="p-catalizzatore">
+    <h4>Catalizzatore</h4>
+    <p>Quanto è stato forte e credibile il movimento che ha fatto partire tutto: ampiezza del gap o della variazione, volume relativo, notizia, giorni trascorsi.</p>
+    <p><b>Forte</b> se il movimento è di almeno <span data-soglia="profile.catalizzatore.forte_mov_pct">…</span>%, il RVOL almeno <span data-soglia="profile.catalizzatore.forte_rvol">…</span> e la notizia (earnings) è confermata. <b>Debole</b> se il RVOL è sotto <span data-soglia="profile.catalizzatore.debole_rvol">…</span> o il catalizzatore è più vecchio di <span data-soglia="profile.catalizzatore.debole_giorni">…</span> sedute. Altrimenti <b>Discreto</b>. <b>n/d</b> se manca il volume medio.</p>
+  </div>
+  <div class="filtro" id="p-struttura">
+    <h4>Struttura</h4>
+    <p>Com'è fatto il grafico: pattern della candela del catalizzatore, allineamento di prezzo, EMA13, EMA20 e SMA200 nella direzione del trade, giorni caldi.</p>
+    <p><b>Forte</b> se il pattern è ✓, il trend è allineato e i giorni caldi sono ✓. <b>Debole</b> se il pattern è ✗ oppure il prezzo è contro la SMA200 (long sotto la media a 200 sedute, short sopra). <b>n/d</b> se il pattern non è valutabile. Altrimenti <b>Discreto</b>.</p>
+  </div>
+  <div class="filtro" id="p-rischio-rendimento">
+    <h4>Rischio/rendimento</h4>
+    <p>Quanto si può guadagnare rispetto a quanto si rischia, sul setup migliore della scheda: R:R realistico, distanza dello stop in ATR, % di guadagno al T2 e di perdita allo stop, ostacolo prima del target.</p>
+    <p><b>Forte</b> se il R:R realistico è almeno <span data-soglia="profile.rischio_rendimento.forte_rr">…</span> e non ci sono ostacoli prima del T2. <b>Debole</b> se è sotto <span data-soglia="profile.rischio_rendimento.debole_rr">…</span>. Altrimenti <b>Discreto</b>.</p>
+  </div>
+  <div class="filtro" id="p-titolo">
+    <h4>Titolo</h4>
+    <p>Le caratteristiche del titolo: prezzo nel range del corso, float, liquidità (controvalore medio scambiato ogni giorno, in euro) e ATR in percentuale del prezzo.</p>
+    <p><b>Forte</b> se prezzo e float sono nel range, la liquidità è sufficiente e l'ATR è fra <span data-soglia="profile.titolo.atr_pct_range">…</span>% del prezzo. <b>Debole</b> se il controvalore medio giornaliero è sotto <span data-soglia="profile.titolo.liquidita_min_eur">…</span> € oppure il float è fuori range. <b>n/d</b> se la liquidità non è calcolabile. Altrimenti <b>Discreto</b> (ad esempio prezzo fuori range o float non disponibile).</p>
+  </div>
+  <div class="filtro" id="p-costi">
+    <h4>Costi</h4>
+    <p>Calcolato nella pagina, non dallo scanner, perché dipende dall'importo e dalle commissioni del tuo broker. Confronta l'importo scelto con l'<a href="#importo-minimo">importo minimo di convenienza</a>: <b>Forte</b> se l'importo è almeno il doppio del minimo, <b>Discreto</b> se almeno uguale, <b>Debole</b> se sotto (o se non basta per comprare un'azione, o se con quelle commissioni non conviene mai). <b>n/d</b> finché non hai impostato le commissioni.</p>
+    <p>La frase spiega in numeri, ad esempio: «Con 1.000 € le commissioni si mangiano il 34% del guadagno; servono almeno 2.900 €». Nessun giudizio sul tuo capitale: decidi tu.</p>
+  </div>
+
+  <h3 id="punti-forza">Punti di forza e punti deboli</h3>
+  <p>Due elenchi che riassumono, in frasi semplici con i numeri, le cose a favore e quelle contro. Ogni frase dice perché (es. «Il volume del giorno del gap era 3,2 volte la media: interesse reale sul titolo»; «La resistenza a 152,75 è prima del T2: il guadagno realistico è 1,4 volte il rischio»).</p>
+
+  <h3 id="setup-scheda">Il setup nella scheda</h3>
+  <p>Per ogni setup vedi tipo di ordine, prezzi di <b>ingresso, stop, T1, T2</b> nella valuta del titolo e in euro, e numeri che non dipendono dall'importo: movimento % a T1 e T2, perdita % allo stop, R:R lordo (verso T2) e R:R realistico (<a href="#obiettivi">sezione 4</a>).</p>
+
+  <h3 id="simulatore">Simulatore d'importo</h3>
+  <p>Il campo <b>Importo da investire (€)</b> parte dal valore «importo tipico» delle impostazioni e si può cambiare per ogni scheda. Il simulatore calcola:</p>
+  <ul>
+    <li><b>Azioni</b> = importo ÷ prezzo d'ingresso in euro, arrotondato per difetto (si comprano azioni intere); <b>controvalore effettivo</b> = azioni × prezzo.</li>
+    <li><b>Perdita allo stop</b>: quanto perdi se scatta lo stop (senza commissioni).</li>
+    <li><b>Commissioni</b>: ingresso + uscita (calcolate sull'uscita a T2).</li>
+    <li><b>Guadagno netto a T1 e a T2</b>: guadagno lordo meno commissioni.</li>
+    <li><b>R:R netto</b> = guadagno netto a T2 ÷ (perdita allo stop + commissioni).</li>
+  </ul>
+  <p>Se l'importo non basta per un'azione, la scheda lo dice con il prezzo di un'azione: non è un errore, è solo informazione.</p>
+
+  <h3 id="scenari">Tabella scenari</h3>
+  <p>In ogni setup, «Scenari d'importo» mostra gli stessi numeri per 1.000, 2.500, 5.000, 10.000 e 25.000 €: azioni, perdita allo stop, guadagno netto a T2, R:R netto. Serve a vedere come cambiano i costi al crescere dell'importo, senza dover riscrivere il campo.</p>
+
+  <h3 id="importo-minimo">Importo minimo di convenienza</h3>
+  <p>È il più piccolo importo (su azioni intere) per cui le commissioni di andata e ritorno restano entro la <b>soglia costi</b> (ora 10% di default, modificabile) del guadagno lordo a T2. Esempio: se a T2 guadagni 4 € per azione, la soglia è 10% e paghi 5 € fissi per ordine (10 € in tutto), servono almeno 25 azioni perché 10 € ≤ 10% × (25 × 4 €) = 10 €; con meno azioni i costi superano la soglia. Se la commissione in percentuale da sola supera la soglia, la scheda scrive «mai conveniente con queste commissioni».</p>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="panel" id="routine">
+  <h2>6. Routine operativa consigliata</h2>
+  <ol>
+    <li><b>Sera, dopo la scansione</b> (vedi <a href="#orari">orari</a>): apri la pagina e controlla in «Ultime scansioni» che i dati siano freschi.</li>
+    <li><b>Leggi le schede</b>, partendo dalle classi migliori: guarda la frase della classe, i pilastri, i punti deboli.</li>
+    <li><b>Apri TradingView</b> (link nella scheda) e guarda il grafico a occhio: il setup ha senso? La candela è come descritta?</li>
+    <li><b>Verifica la notizia su Investing</b> (link nella scheda), soprattutto se il filtro «Notizia» è n/d.</li>
+    <li><b>Decidi l'importo</b> col simulatore, guardando perdita allo stop, costi e R:R netto.</li>
+    <li><b>Inserisci l'ordine</b> per la seduta successiva col tipo, il prezzo e lo stop indicati. Ricorda: l'ordine vale una sola seduta.</li>
+    <li><b>Annota nel diario</b> (titolo, setup, importo, motivo, risultato): è il modo di capire nel tempo se la strategia funziona.</li>
+  </ol>
+  <p><b>Prima di usare soldi veri</b>: il corso consiglia 6-8 settimane di prova (simulazione o importi minimi) per verificare la strategia e il proprio comportamento.</p>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="panel" id="orari">
+  <h2>7. Orari delle scansioni</h2>
+  <p>Lo scan gira automaticamente da lunedì a venerdì (GitHub Actions). Gli orari ufficiali sono in UTC; in ora italiana:</p>
+  <table class="tbl">
+    <thead><tr><th>Regione</th><th>UTC</th><th>Ora italiana, inverno (CET)</th><th>Ora italiana, estate (CEST)</th></tr></thead>
+    <tbody>
+      <tr><td>Asia</td><td>08:30</td><td>09:30</td><td>10:30</td></tr>
+      <tr><td>Europa</td><td>17:15</td><td>18:15</td><td>19:15</td></tr>
+      <tr><td>USA</td><td>21:30</td><td>22:30</td><td>23:30</td></tr>
+    </tbody>
+  </table>
+  <p>GitHub può ritardare l'avvio di qualche minuto (a volte di più nelle ore di punta). I dati usano l'ultima seduta chiusa; la riga della regione mostra la data della sessione e l'ora della scansione.</p>
+  <h3>Se una scansione manca</h3>
+  <ul>
+    <li>Nelle «Ultime scansioni» una regione senza dati dice «nessun dato»; se i dati hanno più di 4 giorni compare «dati vecchi».</li>
+    <li>Può essere un ritardo o un errore momentaneo di Yahoo Finance: aspetta un po' e ricarica la pagina.</li>
+    <li>Per rilanciarla a mano: su GitHub, scheda <b>Actions → scan → Run workflow</b>, scegli la regione (o «all»).</li>
+    <li>Se la scansione arriva dopo l'apertura della seduta successiva, gli ordini calcolati non sono più utilizzabili: aspetta la sera dopo.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="panel" id="impostazioni">
+  <h2>8. Impostazioni</h2>
+  <p>Le impostazioni della pagina (pannello «Impostazioni») si salvano nel browser di quel dispositivo: telefono e PC hanno impostazioni separate. Il capitale e il rischio massimo per trade <b>non esistono più</b> come limiti: scegli tu quanto investire.</p>
+  <h3 id="commissioni">Commissioni</h3>
+  <p>Per ciascuna regione (USA, Europa, Asia) inserisci tre numeri; la commissione di un ordine è <b>il maggiore fra il minimo e (fissa + % × controvalore)</b>, pagata sia all'ingresso sia all'uscita.</p>
+  <ul>
+    <li><b>Fissa</b> (€/ordine): importo fisso per ordine.</li>
+    <li><b>Percentuale</b> (% del controvalore): quota sul valore dell'ordine.</li>
+    <li><b>Minimo</b> (€/ordine): commissione minima per ordine.</li>
+  </ul>
+  <p>Dove trovarli: nel <b>foglio costi / tariffario</b> del tuo broker, alla voce dei mercati esteri o del mercato in questione (di solito per «azioni USA», «azioni Europa», «azioni Asia/altri mercati»), che spesso indica un minimo e una percentuale, oppure una tariffa fissa. Se il broker applica anche un costo di cambio valuta o tasse, qui non sono considerati (<a href="#limiti">limiti</a>). Finché sono tutte a zero la pagina avverte: «imposta le commissioni del tuo broker», e i guadagni netti sono al lordo.</p>
+  <h3>Importo tipico</h3>
+  <p>Valore iniziale del campo «Importo da investire» in ogni scheda (di default 1.000 €). Non è un limite: puoi cambiarlo scheda per scheda. Cambiandolo si azzerano gli importi modificati nelle singole schede.</p>
+  <h3>Soglia costi</h3>
+  <p>Quota massima del guadagno lordo a T2 che accetti di lasciare in commissioni (di default 10%). Determina l'<a href="#importo-minimo">importo minimo di convenienza</a> e il pilastro costi.</p>
+  <h3>Mostra short</h3>
+  <p>Mostra anche i setup in vendita allo scoperto (di default nascosti). Verifica che il tuo broker permetta di operare short su quel titolo.</p>
+  <h3>Soglie dello scanner</h3>
+  <p>Le soglie dei filtri, dei setup e dei pilastri stanno in <code>config/settings.yaml</code> nel repository e si cambiano senza toccare il codice; alla scansione successiva questa guida mostrerà i nuovi valori.</p>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="panel" id="glossario">
+  <h2>9. Glossario</h2>
+  <dl class="gloss">
+    <dt id="g-atr">ATR</dt><dd>Average True Range: di quanto si muove in media il titolo in una seduta (periodo <span data-soglia="indicators.atr_period">…</span>, media di Wilder). Serve come «unità di misura» per stop, distanze e ostacoli, adattandosi alla volatilità di ogni titolo.</dd>
+    <dt id="g-ema">EMA</dt><dd>Media mobile esponenziale: media dei prezzi di chiusura che dà più peso ai giorni recenti. Qui si usano la EMA13 e la EMA20 (periodi <span data-soglia="indicators.ema_fast">…</span> e <span data-soglia="indicators.ema_slow">…</span>).</dd>
+    <dt id="g-sma">SMA</dt><dd>Media mobile semplice: media aritmetica delle ultime chiusure. Qui SMA100 e SMA200 (periodi <span data-soglia="indicators.sma_mid">…</span> e <span data-soglia="indicators.sma_long">…</span>): rappresentano il trend di medio e lungo periodo.</dd>
+    <dt id="g-rvol">RVOL</dt><dd>Volume relativo: volume della seduta diviso la media dei volumi delle <span data-soglia="indicators.vol_avg_period">…</span> sedute <i>precedenti</i>. «3,2» significa 3,2 volte il solito.</dd>
+    <dt id="g-gap">Gap</dt><dd>Differenza fra il prezzo di apertura di oggi e la chiusura di ieri, in percentuale. Un gap al rialzo significa che il titolo ha aperto molto sopra la chiusura precedente.</dd>
+    <dt id="g-float">Float</dt><dd>Numero di azioni effettivamente disponibili sul mercato (escluse quelle bloccate in mano a fondatori e insider). Meno float = prezzo più nervoso.</dd>
+    <dt id="g-catalizzatore">Catalizzatore</dt><dd>La seduta in cui il titolo ha fatto un movimento forte (gap o variazione sopra soglia) che ha dato il via al setup. Vedi <a href="#filtri">sezione 3</a>.</dd>
+    <dt id="g-r">R</dt><dd>Il rischio per azione: distanza fra prezzo d'ingresso e stop. Gli obiettivi sono espressi in multipli di R (1,5R = 1,5 volte il rischio).</dd>
+    <dt id="g-rr">R:R</dt><dd>Rapporto rischio/rendimento: quanto si può guadagnare per ogni euro rischiato. «R:R lordo» è verso T2 senza costi; «R:R realistico» tiene conto degli ostacoli prima del target; «R:R netto» include le commissioni e dipende dall'importo.</dd>
+    <dt id="g-t1-t2">T1 / T2</dt><dd>I due obiettivi di prezzo: T1 a <span data-soglia="setups.targets.t1_r">…</span>R (a T1 il corso suggerisce di vendere metà e portare lo stop a pareggio) e T2 a <span data-soglia="setups.targets.t2_r">…</span>R.</dd>
+    <dt id="g-stop">Stop</dt><dd>Prezzo oltre il quale chiudi la posizione in perdita per limitare il danno. Va deciso prima di entrare. Uno stop non garantisce di uscire esattamente a quel prezzo (ad esempio se il titolo apre con un salto oltre lo stop).</dd>
+    <dt id="g-limit">Ordine limit</dt><dd>Ordine che si esegue solo al prezzo indicato o a uno migliore. Usato nel Retest 13EMA: compri alla EMA13, non più in alto.</dd>
+    <dt id="g-stoplimit">Ordine stop-limit</dt><dd>Ordine che si attiva quando il prezzo raggiunge il trigger e poi si esegue solo entro un prezzo limite. Usato nella Rottura massimo: compri se rompe il massimo, ma non oltre il limite.</dd>
+    <dt id="g-resistenza">Resistenza / supporto</dt><dd>Livello di prezzo dove il titolo tende a fermarsi: la resistenza sta sopra (ostacolo al rialzo), il supporto sotto. Qui: massimo/minimo a 52 settimane, SMA100, SMA200.</dd>
+    <dt id="g-long-short">Long / short</dt><dd>Long = compri sperando che salga. Short = vendi allo scoperto sperando che scenda; richiede un broker che lo consenta e ha rischi maggiori.</dd>
+    <dt id="g-max52">Massimo / minimo a 52 settimane</dt><dd>Il prezzo più alto e più basso dell'ultimo anno (<span data-soglia="indicators.week52_bars">…</span> sedute).</dd>
+  </dl>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="panel" id="limiti">
+  <h2>10. Limiti noti</h2>
+  <ul>
+    <li><b>Notizie da verificare a mano.</b> Lo screener riconosce solo gli earnings; per tutto il resto controlla su Investing.</li>
+    <li><b>Prezzi su titoli asiatici (Giappone, Hong Kong).</b> Gli ordini sono arrotondati al centesimo, ma molti titoli giapponesi e di Hong Kong hanno un passo di prezzo (tick) diverso e dipendente dal prezzo: controlla che il broker accetti il prezzo indicato e correggilo al tick valido.</li>
+    <li><b>Dati Yahoo Finance.</b> Gratuiti e senza garanzie: possono avere ritardi, buchi, errori o titoli mancanti; i titoli senza dati sufficienti vengono scartati e contati in «scartati». Verifica sempre i prezzi sul grafico del tuo broker o di TradingView.</li>
+    <li><b>Liste dei titoli.</b> Gli indici sono ricavati da Wikipedia e possono essere incompleti o non aggiornati.</li>
+    <li><b>Strategia non testata storicamente.</b> I filtri vengono dal corso, ma i due setup giornalieri sono un adattamento mai verificato su dati passati: nulla garantisce che funzionino. Per questo il periodo di prova.</li>
+    <li><b>I costi sono solo le commissioni.</b> Il simulatore non considera spread, tasse, costi di cambio valuta né scivolamenti del prezzo.</li>
+    <li><b>Un solo giorno di validità.</b> Gli ordini valgono per la sola seduta successiva; con un gap in apertura il prezzo può essere già oltre quello calcolato.</li>
+    <li><b>Non è una raccomandazione di investimento.</b> Puoi perdere denaro.</li>
+  </ul>
+</section>
+</main>
+
+<footer><a href="index.html">← Torna alle scansioni</a> · Strumento di studio personale, non è una raccomandazione di investimento.</footer>
+<script src="guida.js"></script>
+</body>
+</html>

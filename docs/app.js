@@ -1,19 +1,32 @@
 "use strict";
-/* Screener swing – pagina statica. Tutti i testi dei dati entrano nel DOM via textContent (mai innerHTML). */
+/* Screener swing – pagina statica. Tutti i testi dei dati entrano nel DOM via textContent (mai innerHTML).
+   I calcoli di denaro stanno in money.js (funzioni pure, testate con node). */
 
 const REGIONS = [["asia", "Asia"], ["europe", "Europa"], ["us", "USA"]];
 const SETUP_LABEL = { retest_13ema: "Retest 13EMA", rottura_massimo: "Rottura massimo" };
+const SETUP_HELP = { retest_13ema: "setup-retest", rottura_massimo: "setup-rottura" };
 const FILTER_LABEL = {
   prezzo: "1. Prezzo", gap: "2. Gap/movimento", float: "3. Float", notizia: "4. Notizia",
   pattern: "5. Pattern", volume: "6. Volume", spazio: "7. Spazio sul giornaliero", giorni_caldi: "8. Giorni caldi",
 };
-const DEFAULT_SETTINGS = { capital: 1500, risk: 20, fee: 5, showShort: false, minScore: 6 };
-const LS_KEY = "screener.settings.v1";
+const FILTER_HELP = {
+  prezzo: "f-prezzo", gap: "f-gap", float: "f-float", notizia: "f-notizia", pattern: "f-pattern",
+  volume: "f-volume", spazio: "f-spazio", giorni_caldi: "f-giorni-caldi",
+};
+const CLASS_LABEL = { setup_completo: "Setup completo", setup_con_riserve: "Setup con riserve", solo_osservazione: "Solo osservazione" };
+const STATE_LABEL = { forte: "Forte", discreto: "Discreto", debole: "Debole", nd: "n/d" };
+const PILLAR_HELP = {
+  catalizzatore: "p-catalizzatore", struttura: "p-struttura", rischio_rendimento: "p-rischio-rendimento",
+  titolo: "p-titolo", costi: "p-costi",
+};
+const SCENARIOS = [1000, 2500, 5000, 10000, 25000];
+const DEFAULT_SETTINGS = { importoTipico: 1000, sogliaCosti: 10, showShort: false };
+const LS_KEY = "screener.settings.v2";
 const IS_DEMO = new URLSearchParams(location.search).get("demo") === "1";
 
-const state = { payloads: {}, missing: [], settings: loadSettings() };
+const state = { payloads: {}, missing: [], settings: loadSettings(), amounts: new Map() };
 
-/* ---------- utilità ---------- */
+/* ---------- utilità DOM ---------- */
 function h(tag, props, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -28,50 +41,44 @@ function h(tag, props, ...kids) {
   }
   return e;
 }
-const nf = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const nf0 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
-const fmt = (x) => (x === null || x === undefined || Number.isNaN(x) ? "n/d" : nf.format(x));
-const fmtEur = (x) => (x === null || x === undefined || Number.isNaN(x) ? "n/d" : nf.format(x) + " €");
+/* piccolo link "?" alla voce della guida */
+function help(anchor, label) {
+  return h("a", { class: "help", href: "guida.html#" + anchor, title: "Spiegazione nella guida: " + label,
+    "aria-label": "Spiegazione nella guida: " + label, text: "?" });
+}
 
+/* ---------- formattazione italiana ---------- */
+const G = { useGrouping: "always" };   // "1.000" anche a 4 cifre
+const nf = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2, ...G });
+const nf0 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0, ...G });
+const nf1 = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1, ...G });
+const isNum = (x) => typeof x === "number" && isFinite(x);
+const fmt = (x) => (isNum(x) ? nf.format(x) : "n/d");
+const fmtSigned = (x, f = nf1) => (isNum(x) ? (x >= 0 ? "+" : "−") + f.format(Math.abs(x)) : "n/d");
+const fmtEur = (x) => (isNum(x) ? nf.format(x) + " €" : "n/d");
+/* importi "tondi" per le frasi: senza decimali da 100 € in su */
+const fmtEurShort = (x) => (isNum(x) ? (Math.abs(x) >= 100 ? nf0.format(x) : nf.format(x)) + " €" : "n/d");
+const fmtPct = (x) => (isNum(x) ? (Math.abs(x) >= 10 ? nf0.format(x) : nf1.format(x)) + "%" : "n/d");
+
+/* ---------- impostazioni (localStorage) ---------- */
 function loadSettings() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (_) { s = {}; }
   const num = (v, d) => (typeof v === "number" && isFinite(v) && v >= 0 ? v : d);
+  const fees = {};
+  for (const [k] of REGIONS) {
+    const f = (s.fees && s.fees[k]) || {};
+    fees[k] = { fixed: num(f.fixed, 0), pct: num(f.pct, 0), min: num(f.min, 0) };
+  }
   return {
-    capital: num(s.capital, DEFAULT_SETTINGS.capital),
-    risk: num(s.risk, DEFAULT_SETTINGS.risk),
-    fee: num(s.fee, DEFAULT_SETTINGS.fee),
+    importoTipico: num(s.importoTipico, DEFAULT_SETTINGS.importoTipico),
+    sogliaCosti: num(s.sogliaCosti, DEFAULT_SETTINGS.sogliaCosti),
     showShort: s.showShort === true,
-    minScore: [5, 6, 7, 8].includes(s.minScore) ? s.minScore : DEFAULT_SETTINGS.minScore,
+    fees,
   };
 }
 function saveSettings() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state.settings)); } catch (_) { /* modalità privata */ }
-}
-
-/* ---------- calcolo posizione (spec) ----------
-   azioni = floor(min(rischio€ / rischio per azione€, capitale€ / ingresso€))
-   tutto convertito in € con fx_to_eur[valuta]; commissione applicata a ingresso e uscita (2 ordini). */
-function computePosition(setup, currency, fxToEur, s) {
-  const fx = fxToEur ? fxToEur[currency] : undefined;
-  if (!fx || !(fx > 0)) return { na: true, reason: "cambio verso EUR non disponibile" };
-  const riskPerShareEur = setup.risk_per_share * fx;
-  const entryEur = setup.entry * fx;
-  if (!(riskPerShareEur > 0) || !(entryEur > 0)) return { na: true, reason: "dati del setup non validi" };
-  const shares = Math.floor(Math.min(s.risk / riskPerShareEur, s.capital / entryEur) + 1e-9);
-  const commissions = 2 * s.fee;
-  const grossT1 = shares * Math.abs(setup.t1 - setup.entry) * fx;
-  const grossT2 = shares * Math.abs(setup.t2 - setup.entry) * fx;
-  const riskEff = shares * riskPerShareEur;
-  const out = {
-    na: false, shares, entryEur, riskPerShareEur, riskEff, commissions,
-    netT1: grossT1 - commissions, netT2: grossT2 - commissions, grossT2,
-    outlay: shares * entryEur,
-    rrNet: shares > 0 && riskEff + commissions > 0 ? (grossT2 - commissions) / (riskEff + commissions) : null,
-    zero: shares === 0,
-    notWorth: shares > 0 && commissions > 0.2 * grossT2,
-  };
-  return out;
 }
 
 /* ---------- caricamento dati ---------- */
@@ -95,7 +102,7 @@ async function loadData() {
   }));
 }
 
-/* ---------- rendering ---------- */
+/* ---------- rendering: scansioni ---------- */
 function fmtDateTime(iso) {
   const d = new Date(iso);
   if (isNaN(d)) return "n/d";
@@ -104,7 +111,7 @@ function fmtDateTime(iso) {
 
 function renderScans() {
   const box = document.getElementById("scans");
-  box.replaceChildren(h("strong", { text: "Ultime scansioni" }));
+  box.replaceChildren(h("strong", { text: "Ultime scansioni " }), help("orari", "orari delle scansioni"));
   for (const [k, label] of REGIONS) {
     const p = state.payloads[k];
     if (!p) {
@@ -123,60 +130,192 @@ function renderScans() {
   }
 }
 
-function gradeClass(g) { return g === "A+" ? "Ap" : g === "A" ? "A" : ""; }
-
-function fxRow(label, price, cur, fx, isRisk) {
+/* ---------- rendering: scheda ---------- */
+function fxRow(label, price, cur, fx) {
   return h("tr", {},
     h("th", { text: label }),
     h("td", { text: fmt(price) + " " + cur }),
-    h("td", { class: "eur", text: fx ? fmtEur(price * fx) : "n/d" }));
+    cur === "EUR" ? null : h("td", { class: "eur", text: fx ? fmtEur(price * fx) : "n/d" }));
 }
 
-function renderSetup(r, s, payload) {
+const pct = (a, b) => (isNum(a) && isNum(b) && b !== 0 ? (Math.abs(a - b) / b) * 100 : null);
+
+function bestSetup(setups) {
+  return setups.reduce((b, s) => (!b || (s.rr_realistico ?? -1) > (b.rr_realistico ?? -1) ? s : b), null);
+}
+
+/* parte statica del setup (prezzi, movimenti %, R:R): non dipende dall'importo */
+function renderSetupStatic(r, s, payload) {
   const cur = r.currency;
   const fx = payload.fx_to_eur ? payload.fx_to_eur[cur] : null;
-  const pos = computePosition(s, cur, payload.fx_to_eur, state.settings);
   const long = s.direction === "long";
   const wrap = h("div", { class: "setup" });
   wrap.append(h("h3", {},
     (SETUP_LABEL[s.type] || s.type) + " · " + (long ? "LONG" : "SHORT") + " ",
+    help(SETUP_HELP[s.type] || "setup", SETUP_LABEL[s.type] || "setup"), " ",
     h("span", { class: "order", text: s.order_type + (s.limit ? " (limite " + fmt(s.limit) + ")" : "") + " · vale solo per la sessione successiva" })));
   wrap.append(h("table", { class: "px" },
-    h("tr", {}, h("th", { text: "" }), h("th", { text: cur }), h("th", { class: "eur", text: "EUR" })),
+    h("tr", {}, h("th", { text: "" }), h("th", { text: cur }), cur === "EUR" ? null : h("th", { class: "eur", text: "EUR" })),
     fxRow("Ingresso", s.entry, cur, fx),
     fxRow("Stop", s.stop, cur, fx),
     fxRow("T1 (1,5R)", s.t1, cur, fx),
     fxRow("T2 (2R)", s.t2, cur, fx)));
-  const rr = s.rr_realistico;
   wrap.append(h("div", { class: "chips" },
-    h("span", { class: "chip", text: "rischio/azione " + fmt(s.risk_per_share) + " " + cur }),
-    h("span", { class: "chip", text: "R:R T2 " + fmt(s.rr_t2) }),
-    h("span", { class: "chip", text: "R:R realistico " + fmt(rr) }),
+    h("span", { class: "chip", text: "a T1 " + fmtSigned(pct(s.t1, s.entry)) + "%" }),
+    h("span", { class: "chip", text: "a T2 " + fmtSigned(pct(s.t2, s.entry)) + "%" }),
+    h("span", { class: "chip", text: "allo stop " + fmtSigned(-pct(s.stop, s.entry)) + "%" }),
+    h("span", { class: "chip" }, "R:R lordo " + fmt(s.rr_t2) + " ", help("g-rr", "R:R")),
+    h("span", { class: "chip" }, "R:R realistico " + fmt(s.rr_realistico) + " ", help("g-rr", "R:R realistico")),
     s.resistance !== null && s.resistance !== undefined
       ? h("span", { class: "chip", text: (long ? "resistenza " : "supporto ") + fmt(s.resistance) }) : null,
     s.stop_clamped ? h("span", { class: "chip", text: "stop corretto da regola ATR" }) : null));
   if (s.warnings && s.warnings.length)
     wrap.append(h("ul", { class: "warns" }, s.warnings.map((w) => h("li", { text: w }))));
-
-  const box = h("div", { class: "pos" });
-  if (pos.na) {
-    box.append(h("div", { class: "alert", text: "Calcolo posizione non disponibile: " + pos.reason }));
-  } else {
-    const dl = h("dl", {});
-    const row = (t, v) => { dl.append(h("dt", { text: t }), h("dd", { text: v })); };
-    row("Azioni", nf0.format(pos.shares));
-    row("Controvalore", fmtEur(pos.outlay));
-    row("Rischio effettivo", fmtEur(pos.riskEff));
-    row("Commissioni (2 ordini)", fmtEur(pos.commissions));
-    row("Guadagno netto a T1", pos.zero ? "n/d" : fmtEur(pos.netT1));
-    row("Guadagno netto a T2", pos.zero ? "n/d" : fmtEur(pos.netT2));
-    row("R:R netto (T2)", pos.rrNet === null ? "n/d" : fmt(pos.rrNet));
-    if (pos.zero) dl.append(h("div", { class: "alert", text: "0 azioni: capitale o rischio massimo insufficienti per questo titolo." }));
-    else if (pos.notWorth) dl.append(h("div", { class: "alert", text: "Con questo capitale il trade non conviene: le commissioni superano il 20% del guadagno a T2." }));
-    box.append(dl);
-  }
-  wrap.append(box);
   return wrap;
+}
+
+function simParams(s, fx, amount, fee) {
+  return { amount, entry: s.entry, stop: s.stop, t1: s.t1, t2: s.t2, fx, fee };
+}
+
+/* parte dinamica: dipende da importo e commissioni della regione */
+function renderSimOut(r, s, payload, region, amount) {
+  const fx = payload.fx_to_eur ? payload.fx_to_eur[r.currency] : null;
+  const fee = state.settings.fees[region];
+  const thr = state.settings.sogliaCosti;
+  const box = h("div", { class: "pos" });
+  if (!(fx > 0)) {
+    box.append(h("div", { class: "alert", text: "Simulazione non disponibile: cambio verso EUR non disponibile." }));
+    return box;
+  }
+  const sim = Money.simulate(simParams(s, fx, amount, fee));
+  const min = Money.minConvenientAmount({ entry: s.entry, t2: s.t2, fx, fee, thresholdPct: thr });
+  const unset = Money.feeIsUnset(fee);
+  const dl = h("dl", {});
+  const row = (t, v) => { dl.append(h("dt", { text: t }), h("dd", { text: v })); };
+  row("Azioni", nf0.format(sim.shares));
+  row("Controvalore effettivo", fmtEur(sim.value));
+  row("Perdita allo stop", sim.zero ? "n/d" : fmtEur(sim.lossStop));
+  row("Commissioni (andata+ritorno)", sim.zero ? "n/d" : fmtEur(sim.commT2));
+  row("Guadagno netto a T1", sim.zero ? "n/d" : fmtEur(sim.netT1));
+  row("Guadagno netto a T2", sim.zero ? "n/d" : fmtEur(sim.netT2));
+  row("R:R netto (T2)", sim.rrNet === null ? "n/d" : fmt(sim.rrNet));
+  box.append(dl);
+  if (sim.zero) box.append(h("div", { class: "alert", text: `L'importo non basta per comprare 1 azione (prezzo 1 azione = ${fmtEur(sim.sharePriceEur)}).` }));
+  if (unset) box.append(h("div", { class: "info", text: "Commissioni non impostate per questa regione: i guadagni netti sono al lordo. Imposta le commissioni del tuo broker nelle Impostazioni." }));
+
+  const minLine = h("div", { class: "minline" }, h("b", { text: "Importo minimo di convenienza " }), help("importo-minimo", "importo minimo di convenienza"), ": ");
+  if (unset) minLine.append("n/d (imposta le commissioni)");
+  else if (min.na) minLine.append("n/d");
+  else if (min.never) minLine.append("mai conveniente con queste commissioni: la parte in percentuale supera da sola la soglia del " + fmtPct(thr) + ".");
+  else minLine.append(`${fmtEurShort(min.amount)} (${min.shares} ${min.shares === 1 ? "azione" : "azioni"}), cioè commissioni ≤ ${fmtPct(thr)} del guadagno lordo a T2.`);
+  box.append(minLine);
+
+  const tbl = h("table", { class: "scen" },
+    h("tr", {}, ["Importo", "Azioni", "Perdita stop", "Netto T2", "R:R netto"].map((t) => h("th", { text: t }))));
+  for (const a of SCENARIOS) {
+    const x = Money.simulate(simParams(s, fx, a, fee));
+    tbl.append(h("tr", { class: x.zero ? "zero" : "" },
+      h("td", { text: nf0.format(a) + " €" }),
+      h("td", { text: nf0.format(x.shares) }),
+      h("td", { text: x.zero ? "n/d" : fmtEur(x.lossStop) }),
+      h("td", { text: x.zero ? "n/d" : fmtEur(x.netT2) }),
+      h("td", { text: x.rrNet === null ? "n/d" : fmt(x.rrNet) })));
+  }
+  box.append(h("details", { class: "scen-box" },
+    h("summary", {}, "Scenari d'importo ", help("scenari", "scenari d'importo")), tbl));
+  return box;
+}
+
+/* pilastro "costi" (calcolato qui: dipende da importo e commissioni) */
+function costsPillar(r, setups, payload, region, amount) {
+  const s = bestSetup(setups);
+  const fx = payload.fx_to_eur ? payload.fx_to_eur[r.currency] : null;
+  const fee = state.settings.fees[region];
+  const thr = state.settings.sogliaCosti;
+  const unset = Money.feeIsUnset(fee);
+  let sim = null, min = null;
+  if (fx > 0) {
+    sim = Money.simulate(simParams(s, fx, amount, fee));
+    min = Money.minConvenientAmount({ entry: s.entry, t2: s.t2, fx, fee, thresholdPct: thr });
+  }
+  const c = Money.costsPillar({ sim, min, amount, feeUnset: unset, thresholdPct: thr, fmtEur: fmtEurShort, fmtPct, sharePriceEur: sim && sim.sharePriceEur });
+  return { id: "costi", titolo: "Costi", stato: c.stato, valore_sintetico: c.valore, spiegazione: c.frase };
+}
+
+function renderPillar(p) {
+  return h("li", { class: "pil st-" + p.stato },
+    h("details", {},
+      h("summary", {},
+        h("span", { class: "badge st-" + p.stato, text: STATE_LABEL[p.stato] || p.stato }),
+        h("span", { class: "pt" }, p.titolo + " ", help(PILLAR_HELP[p.id] || "pilastri", "pilastro " + p.titolo.toLowerCase())),
+        h("span", { class: "pv", text: p.valore_sintetico || "" })),
+      h("p", { class: "pexp", text: p.spiegazione || "" })));
+}
+
+function renderCard(item) {
+  const { r, setups, payload, region } = item;
+  const prof = r.profile;
+  const dir = setups[0].direction;
+  const key = region + ":" + r.ticker;
+  const card = h("article", { class: "card " + dir });
+  const conf = prof && prof.conformita_corso;
+  card.append(h("div", { class: "card-head" },
+    h("div", {}, h("h2", { text: r.name }), h("div", { class: "tk", text: `${r.ticker} · ${r.index} · ${r.exchange || r.tradingview}` })),
+    h("div", { class: "cls-box" },
+      h("span", { class: "cls cls-" + (prof ? prof.classe : "nd"), text: prof ? CLASS_LABEL[prof.classe] || prof.classe : "n/d" }), " ",
+      help("classe", "classe"),
+      conf ? h("div", { class: "tk" }, `${conf.soddisfatti}/${conf.totale} filtri del corso` + (conf.nd ? ` (${conf.nd} n/d)` : "")) : null)));
+  card.append(h("div", { class: "chips" },
+    h("span", { class: "chip dir-" + dir, text: dir === "long" ? "LONG" : "SHORT" }),
+    h("span", { class: "chip", text: "prezzo " + fmt(r.price) + " " + r.currency }),
+    h("span", { class: "chip" }, "RVOL oggi " + fmt(r.rvol) + " ", help("g-rvol", "RVOL")),
+    r.cult ? h("span", { class: "chip", text: "titolo cult" }) : null));
+  if (prof) card.append(h("p", { class: "motivo", text: prof.classe_motivo }));
+  if (r.warnings && r.warnings.length)
+    card.append(h("ul", { class: "warns" }, r.warnings.map((w) => h("li", { text: w }))));
+
+  /* pilastri (4 da Python + costi calcolato qui) */
+  const pillList = h("ul", { class: "pillars" });
+  if (prof) {
+    for (const p of prof.pilastri) pillList.append(renderPillar(p));
+    card.append(h("h3", { class: "blk" }, "Pilastri ", help("pilastri", "pilastri")), pillList);
+    const pf = prof.punti_forza || [], pd = prof.punti_deboli || [];
+    card.append(h("div", { class: "pp" },
+      h("details", { class: "pp-col bad", open: true },
+        h("summary", {}, "Punti deboli (" + pd.length + ")"),
+        pd.length ? h("ul", {}, pd.map((t) => h("li", { text: t }))) : h("p", { class: "none", text: "Nessun punto debole rilevato." })),
+      h("details", { class: "pp-col good" },
+        h("summary", {}, "Punti di forza (" + pf.length + ") ", help("punti-forza", "punti di forza e deboli")),
+        pf.length ? h("ul", {}, pf.map((t) => h("li", { text: t }))) : h("p", { class: "none", text: "Nessuno in particolare." }))));
+  }
+
+  /* simulatore */
+  let amount = state.amounts.has(key) ? state.amounts.get(key) : state.settings.importoTipico;
+  const input = h("input", { id: "amt-" + key.replace(/[^A-Za-z0-9]/g, "_"), type: "number", min: "0", step: "any", inputmode: "decimal", value: String(amount) });
+  card.append(h("div", { class: "amountbox" },
+    h("label", {}, h("span", {}, "Importo da investire (€) ", help("simulatore", "simulatore d'importo")), input)));
+  const setupBoxes = setups.map((s) => ({ s, stat: renderSetupStatic(r, s, payload), out: null }));
+  const costLi = h("li", { class: "pil" });
+  function refresh() {
+    for (const b of setupBoxes) {
+      const out = renderSimOut(r, b.s, payload, region, amount);
+      if (b.out) b.out.replaceWith(out); else b.stat.append(out);
+      b.out = out;
+    }
+    const cp = renderPillar(costsPillar(r, setups, payload, region, amount));
+    costLi.className = cp.className;
+    costLi.replaceChildren(...cp.childNodes);
+  }
+  if (prof) pillList.append(costLi);
+  for (const b of setupBoxes) card.append(b.stat);
+  input.addEventListener("input", () => {
+    const v = parseFloat(String(input.value).replace(",", "."));
+    if (isFinite(v) && v >= 0) { amount = v; state.amounts.set(key, v); refresh(); }
+  });
+  refresh();
+  card.append(renderDetails(r));
+  return card;
 }
 
 function renderChecklist(r) {
@@ -188,7 +327,8 @@ function renderChecklist(r) {
     const val = f.value === null || f.value === undefined ? "" : " · " + (typeof f.value === "number" ? fmt(f.value) : f.value);
     ul.append(h("li", {},
       h("span", { class: "mark " + cls, text: sym }),
-      h("span", {}, FILTER_LABEL[k] + val, h("span", { class: "note", text: f.note || "" }))));
+      h("span", {}, FILTER_LABEL[k] + val + " ", help(FILTER_HELP[k], FILTER_LABEL[k].replace(/^\d+\.\s*/, "filtro ")),
+        h("span", { class: "note", text: f.note || "" }))));
   }
   return ul;
 }
@@ -200,49 +340,35 @@ function linkEl(url, text) {
 function renderDetails(r) {
   const c = r.catalyst || {};
   const lv = r.levels || {};
-  const kv = (pairs) => h("div", { class: "kv" }, pairs.flatMap(([a, b]) => [h("span", { text: a }), h("span", { text: b })]));
+  const kv = (pairs) => h("div", { class: "kv" }, pairs.flatMap(([a, b]) => [h("span", {}, a), h("span", { text: b })]));
+  const lab = (t, anchor, what) => h("span", {}, t + " ", help(anchor, what));
   const tv = "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(r.tradingview).replace("%3A", ":");
   const inv = "https://www.investing.com/search/?q=" + encodeURIComponent(r.ticker);
   return h("details", { class: "more" },
-    h("summary", { text: "Dettagli e checklist" }),
+    h("summary", { text: "Dettagli e checklist degli 8 filtri" }),
     renderChecklist(r),
-    kv([["Catalizzatore", `${c.date} (${c.days_ago} sess. fa) · ${c.direction}`],
-        ["Gap / variazione", `${fmt(c.gap_pct)}% / ${fmt(c.change_pct)}%`],
-        ["RVOL catalizzatore", fmt(c.rvol)],
-        ["ATR", `${fmt(r.atr)} ${r.currency} (${fmt(r.atr_usd)} USD)`],
+    kv([[lab("Catalizzatore", "g-catalizzatore", "catalizzatore"), `${c.date} (${c.days_ago} sess. fa) · ${c.direction}`],
+        [lab("Gap / variazione", "g-gap", "gap"), `${fmt(c.gap_pct)}% / ${fmt(c.change_pct)}%`],
+        [lab("RVOL catalizzatore", "g-rvol", "RVOL"), fmt(c.rvol)],
+        [lab("ATR", "g-atr", "ATR"), `${fmt(r.atr)} ${r.currency} (${fmt(r.atr_usd)} USD)`],
         ["Volume medio 20", r.avg_volume === null ? "n/d" : nf0.format(r.avg_volume)],
         ["Settore", r.sector || "n/d"],
-        ["EMA13 / EMA20", `${fmt(lv.ema13)} / ${fmt(lv.ema20)}`],
-        ["SMA100 / SMA200", `${fmt(lv.sma100)} / ${fmt(lv.sma200)}`],
-        ["Max / min 52 sett.", `${fmt(lv.high52)} / ${fmt(lv.low52)}`]]),
+        [lab("EMA13 / EMA20", "g-ema", "EMA"), `${fmt(lv.ema13)} / ${fmt(lv.ema20)}`],
+        [lab("SMA100 / SMA200", "g-sma", "SMA"), `${fmt(lv.sma100)} / ${fmt(lv.sma200)}`],
+        [lab("Max / min 52 sett.", "g-max52", "massimo 52 settimane"), `${fmt(lv.high52)} / ${fmt(lv.low52)}`]]),
     h("div", { class: "links" }, linkEl(tv, "TradingView"), linkEl(inv, "Investing (notizie)")));
 }
 
-function renderCard(item) {
-  const { r, setups, payload } = item;
-  const dir = setups[0].direction;
-  const card = h("article", { class: "card " + dir });
-  card.append(h("div", { class: "card-head" },
-    h("div", {}, h("h2", { text: r.name }), h("div", { class: "tk", text: `${r.ticker} · ${r.index} · ${r.exchange || r.tradingview}` })),
-    h("div", { style: "text-align:right" }, h("span", { class: "grade " + gradeClass(r.grade), text: r.grade || "–" }),
-      h("div", { class: "tk", text: "score " + r.score + "/8" }))));
-  card.append(h("div", { class: "chips" },
-    h("span", { class: "chip dir-" + dir, text: dir === "long" ? "LONG" : "SHORT" }),
-    h("span", { class: "chip", text: "prezzo " + fmt(r.price) + " " + r.currency }),
-    h("span", { class: "chip", text: "RVOL oggi " + fmt(r.rvol) }),
-    r.cult ? h("span", { class: "chip", text: "titolo cult" }) : null));
-  if (r.warnings && r.warnings.length)
-    card.append(h("ul", { class: "warns" }, r.warnings.map((w) => h("li", { text: w }))));
-  for (const s of setups) card.append(renderSetup(r, s, payload));
-  card.append(renderDetails(r));
-  return card;
+/* ---------- elenco, filtri, ordinamento ---------- */
+function strongCount(r) {
+  return r.profile ? r.profile.pilastri.filter((p) => p.stato === "forte").length : 0;
 }
 
 function currentItems() {
   const fRegion = document.getElementById("f-region").value;
   const fSetup = document.getElementById("f-setup").value;
   const fDir = document.getElementById("f-dir").value;
-  const fGrade = document.getElementById("f-grade").value;
+  const fClass = document.getElementById("f-class").value;
   const s = state.settings;
   const items = [];
   for (const [k] of REGIONS) {
@@ -250,8 +376,7 @@ function currentItems() {
     const p = state.payloads[k];
     if (!p) continue;
     for (const r of p.results || []) {
-      if (r.score < s.minScore) continue;
-      if (fGrade && r.grade !== fGrade) continue;
+      if (fClass && !(r.profile && r.profile.classe === fClass)) continue;
       const setups = (r.setups || []).filter((x) =>
         (!fSetup || x.type === fSetup) && (!fDir || x.direction === fDir) && (s.showShort || x.direction !== "short"));
       if (!setups.length) continue;
@@ -260,10 +385,11 @@ function currentItems() {
   }
   const sort = document.getElementById("f-sort").value;
   const best = (it) => Math.max(...it.setups.map((x) => (x.rr_realistico === null ? -1 : x.rr_realistico)));
+  const cls = (it) => Money.classRank(it.r.profile && it.r.profile.classe);
   items.sort((a, b) => {
-    if (sort === "rr") return best(b) - best(a) || b.r.score - a.r.score;
-    if (sort === "rvol") return ((b.r.catalyst.rvol ?? -1) - (a.r.catalyst.rvol ?? -1)) || b.r.score - a.r.score;
-    return b.r.score - a.r.score || best(b) - best(a);
+    if (sort === "rr") return best(b) - best(a) || cls(a) - cls(b);
+    if (sort === "rvol") return ((b.r.catalyst.rvol ?? -1) - (a.r.catalyst.rvol ?? -1)) || cls(a) - cls(b);
+    return cls(a) - cls(b) || strongCount(b.r) - strongCount(a.r) || best(b) - best(a);
   });
   return items;
 }
@@ -273,34 +399,60 @@ function renderList() {
   const list = document.getElementById("list");
   list.replaceChildren(...items.map(renderCard));
   document.getElementById("count").textContent = items.length + (items.length === 1 ? " candidato" : " candidati");
+  const note = document.getElementById("feenote");
+  const unset = REGIONS.filter(([k]) => items.some((i) => i.region === k) && Money.feeIsUnset(state.settings.fees[k])).map((r) => r[1]);
+  note.hidden = !unset.length;
+  note.textContent = unset.length
+    ? "Commissioni non impostate per: " + unset.join(", ") + ". I guadagni netti sono al lordo: imposta le commissioni del tuo broker nelle Impostazioni."
+    : "";
   const empty = document.getElementById("empty");
   if (!items.length) {
     empty.hidden = false;
     empty.textContent = Object.keys(state.payloads).length
-      ? "Nessun candidato con questi filtri. Prova ad abbassare lo score minimo nelle impostazioni."
+      ? "Nessun candidato con questi filtri. Prova a cambiare classe, direzione o attiva «Mostra short» nelle impostazioni."
       : "Nessun dato disponibile: la prima scansione non è ancora stata eseguita.";
   } else empty.hidden = true;
 }
 
-function renderAll() { renderScans(); renderList(); }
+function renderAll() { renderScans(); renderList(); renderFeeWarnings(); }
 
 /* ---------- impostazioni e filtri ---------- */
+const FEE_FIELDS = [["fixed", "Fissa (€)"], ["pct", "Perc. (%)"], ["min", "Minimo (€)"]];
+
+function renderFeeWarnings() {
+  for (const [k] of REGIONS) {
+    const el = document.getElementById("feewarn-" + k);
+    if (el) el.hidden = !Money.feeIsUnset(state.settings.fees[k]);
+  }
+}
+
 function bindSettings() {
   const s = state.settings;
   const $ = (id) => document.getElementById(id);
-  $("s-capital").value = s.capital;
-  $("s-risk").value = s.risk;
-  $("s-fee").value = s.fee;
-  $("s-minscore").value = String(s.minScore);
-  $("s-short").checked = s.showShort;
-  const readNum = (id, key) => $(id).addEventListener("input", () => {
-    const v = parseFloat($(id).value.replace(",", "."));
-    if (isFinite(v) && v >= 0) { state.settings[key] = v; saveSettings(); renderList(); }
+  const readNum = (el, apply) => el.addEventListener("input", () => {
+    const v = parseFloat(el.value.replace(",", "."));
+    if (isFinite(v) && v >= 0) { apply(v); saveSettings(); }
   });
-  readNum("s-capital", "capital"); readNum("s-risk", "risk"); readNum("s-fee", "fee");
-  $("s-minscore").addEventListener("change", () => { state.settings.minScore = parseInt($("s-minscore").value, 10); saveSettings(); renderList(); });
+  $("s-importo").value = s.importoTipico;
+  $("s-soglia").value = s.sogliaCosti;
+  $("s-short").checked = s.showShort;
+  readNum($("s-importo"), (v) => { state.settings.importoTipico = v; state.amounts.clear(); renderList(); });
+  readNum($("s-soglia"), (v) => { state.settings.sogliaCosti = v; renderList(); });
   $("s-short").addEventListener("change", () => { state.settings.showShort = $("s-short").checked; saveSettings(); renderList(); });
-  for (const id of ["f-region", "f-setup", "f-dir", "f-grade", "f-sort"]) $(id).addEventListener("change", renderList);
+
+  const groups = $("fee-groups");
+  for (const [k, label] of REGIONS) {
+    const g = h("fieldset", { class: "fee-group" }, h("legend", { text: label }));
+    const grid = h("div", { class: "fee-grid" });
+    for (const [field, text] of FEE_FIELDS) {
+      const inp = h("input", { id: `fee-${k}-${field}`, type: "number", min: "0", step: "any", inputmode: "decimal", value: String(s.fees[k][field]) });
+      readNum(inp, (v) => { state.settings.fees[k][field] = v; renderList(); renderFeeWarnings(); });
+      grid.append(h("label", {}, text, inp));
+    }
+    g.append(grid, h("p", { class: "info", id: "feewarn-" + k, hidden: true, text: "Imposta le commissioni del tuo broker per questa regione: finché sono a zero i guadagni netti sono al lordo." }));
+    groups.append(g);
+  }
+  for (const id of ["f-region", "f-setup", "f-dir", "f-class", "f-sort"]) $(id).addEventListener("change", renderList);
 }
 
 (async function init() {
@@ -308,5 +460,5 @@ function bindSettings() {
   bindSettings();
   await loadData();
   renderAll();
-  window.__screener = { computePosition, state }; // utile per verifiche manuali
+  window.__screener = { state }; // utile per verifiche manuali
 })();
