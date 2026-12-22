@@ -1,28 +1,28 @@
 {
  "region": "us",
- "generated_utc": "2026-12-21T22:14:47Z",
+ "generated_utc": "2026-12-22T08:44:03Z",
  "session_date": "2026-12-21",
  "fx_to_usd": {
   "USD": 1.0,
-  "EUR": 1.070549,
-  "AUD": 0.64914,
-  "GBP": 1.277596,
-  "JPY": 0.006189,
-  "HKD": 0.127719,
-  "CHF": 1.155882
+  "EUR": 1.070664,
+  "AUD": 0.649519,
+  "GBP": 1.277041,
+  "JPY": 0.006193,
+  "HKD": 0.127647,
+  "CHF": 1.155575
  },
  "fx_to_eur": {
-  "USD": 0.9341,
+  "USD": 0.934,
   "EUR": 1.0,
-  "AUD": 0.606362,
-  "GBP": 1.193402,
-  "JPY": 0.005781,
-  "HKD": 0.119302,
-  "CHF": 1.07971
+  "AUD": 0.606651,
+  "GBP": 1.192757,
+  "JPY": 0.005785,
+  "HKD": 0.119222,
+  "CHF": 1.079307
  },
  "meta": {
   "universe": 1502,
-  "downloaded": 1501,
+  "downloaded": 1502,
   "skipped": 18,
   "prefiltered": 38,
   "results": 22,
@@ -203,7 +203,7 @@
     "gap": {
      "ok": true,
      "value": 13.87,
-     "note": "catalizzatore del 2026-12-21: gap -1.35%, var +13.87%"
+     "note": "catalizzatore del 2026-12-21: gap -1.00%, var +13.87%"
     },
     "float": {
      "ok": false,
@@ -238,7 +238,7 @@
    },
    "catalyst": {
     "date": "2026-12-21",
-    "gap_pct": -1.35,
+    "gap_pct": -1.0,
     "change_pct": 13.87,
     "rvol": 4.28,
     "direction": "long",
@@ -456,8 +456,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "45,03 USD · float 123 M · 102,3 milioni di €/giorno · ATR 5,7%",
-      "spiegazione": "Il prezzo (45,03 USD) è nel range del corso (15-400 USD). Float di 123 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 102,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 5,7% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "45,03 USD · float 123 M · 102,2 milioni di €/giorno · ATR 5,7%",
+      "spiegazione": "Il prezzo (45,03 USD) è nel range del corso (15-400 USD). Float di 123 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 102,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 5,7% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -468,7 +468,7 @@
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
      "Il prezzo (45,03 USD) è nel range del corso (15-400 USD).",
      "Float di 123 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 102,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Si scambiano in media 102,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": []
    }
@@ -482,8 +482,8 @@
    "sector": "Communication Services",
    "tradingview": "NYSE:CNK",
    "price": 38.66,
-   "atr": 1.4633,
-   "atr_usd": 1.4633,
+   "atr": 1.463,
+   "atr_usd": 1.463,
    "avg_volume": 1943350,
    "rvol": 1.59,
    "cult": false,
@@ -548,14 +548,14 @@
      "order_type": "STOP-LIMIT",
      "entry": 38.76,
      "limit": 38.91,
-     "stop": 37.09,
+     "stop": 37.1,
      "stop_clamped": false,
      "valid": "solo sessione successiva",
-     "risk_per_share": 1.67,
-     "t1": 41.26,
-     "t2": 42.1,
+     "risk_per_share": 1.66,
+     "t1": 41.25,
+     "t2": 42.08,
      "rr_t2": 2.0,
-     "rr_realistico": 1.74,
+     "rr_realistico": 1.75,
      "resistance": 41.67,
      "warnings": [
       "resistenza prima del target"
@@ -597,8 +597,8 @@
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
       "stato": "discreto",
-      "valore_sintetico": "R:R 1,7 · stop 1,1 ATR · T2 +8,6% · stop -4,3%",
-      "spiegazione": "La resistenza a 41,67 è prima del T2: il guadagno realistico è 1,7 volte il rischio (sul T2 sarebbe 2,0). Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 4,3% del prezzo d'ingresso; al T2 si guadagna circa il 8,6%."
+      "valore_sintetico": "R:R 1,8 · stop 1,1 ATR · T2 +8,6% · stop -4,3%",
+      "spiegazione": "La resistenza a 41,67 è prima del T2: il guadagno realistico è 1,8 volte il rischio (sul T2 sarebbe 2,0). Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 4,3% del prezzo d'ingresso; al T2 si guadagna circa il 8,6%."
      },
      {
       "id": "titolo",
@@ -617,7 +617,7 @@
     ],
     "punti_deboli": [
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "La resistenza a 41,67 è prima del T2: il guadagno realistico è 1,7 volte il rischio (sul T2 sarebbe 2,0)."
+     "La resistenza a 41,67 è prima del T2: il guadagno realistico è 1,8 volte il rischio (sul T2 sarebbe 2,0)."
     ]
    }
   },
@@ -630,8 +630,8 @@
    "sector": "Technology",
    "tradingview": "NASDAQ:ENTG",
    "price": 156.83,
-   "atr": 11.2038,
-   "atr_usd": 11.2038,
+   "atr": 11.2034,
+   "atr_usd": 11.2034,
    "avg_volume": 3427890,
    "rvol": 0.72,
    "cult": false,
@@ -749,8 +749,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "156,83 USD · float 152 M · 502,2 milioni di €/giorno · ATR 7,1%",
-      "spiegazione": "Il prezzo (156,83 USD) è nel range del corso (15-400 USD). Float di 152 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 502,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 7,1% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "156,83 USD · float 152 M · 502,1 milioni di €/giorno · ATR 7,1%",
+      "spiegazione": "Il prezzo (156,83 USD) è nel range del corso (15-400 USD). Float di 152 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 502,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 7,1% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -762,7 +762,7 @@
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
      "Il prezzo (156,83 USD) è nel range del corso (15-400 USD).",
      "Float di 152 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 502,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Si scambiano in media 502,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
      "Il volume del giorno del catalizzatore era solo 1,2 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
@@ -779,8 +779,8 @@
    "sector": "Technology",
    "tradingview": "NASDAQ:UPBD",
    "price": 30.48,
-   "atr": 1.5928,
-   "atr_usd": 1.5928,
+   "atr": 1.5936,
+   "atr_usd": 1.5936,
    "avg_volume": 1579220,
    "rvol": 1.53,
    "cult": false,
@@ -845,12 +845,12 @@
      "order_type": "STOP-LIMIT",
      "entry": 30.17,
      "limit": 30.01,
-     "stop": 31.85,
+     "stop": 31.86,
      "stop_clamped": false,
      "valid": "solo sessione successiva",
-     "risk_per_share": 1.68,
-     "t1": 27.65,
-     "t2": 26.81,
+     "risk_per_share": 1.69,
+     "t1": 27.64,
+     "t2": 26.79,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
      "resistance": 21.2,
@@ -892,8 +892,8 @@
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
       "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,1 ATR · T2 +11,1% · stop -5,6%",
-      "spiegazione": "Il supporto più vicina (21,20) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 5,6% del prezzo d'ingresso; al T2 si guadagna circa il 11,1%."
+      "valore_sintetico": "R:R 2,0 · stop 1,1 ATR · T2 +11,2% · stop -5,6%",
+      "spiegazione": "Il supporto più vicina (21,20) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 5,6% del prezzo d'ingresso; al T2 si guadagna circa il 11,2%."
      },
      {
       "id": "titolo",
@@ -929,7 +929,7 @@
    "price": 148.9,
    "atr": 6.4827,
    "atr_usd": 6.4827,
-   "avg_volume": 4866910,
+   "avg_volume": 4868225,
    "rvol": 1.82,
    "cult": false,
    "warnings": [],
@@ -958,8 +958,8 @@
     },
     "pattern": {
      "ok": true,
-     "value": 0.79,
-     "note": "chiusura a 0.79 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+     "value": 0.8,
+     "note": "chiusura a 0.80 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
     },
     "volume": {
      "ok": false,
@@ -993,12 +993,12 @@
      "order_type": "STOP-LIMIT",
      "entry": 150.33,
      "limit": 150.98,
-     "stop": 144.31,
+     "stop": 144.19,
      "stop_clamped": false,
      "valid": "solo sessione successiva",
-     "risk_per_share": 6.02,
-     "t1": 159.36,
-     "t2": 162.37,
+     "risk_per_share": 6.14,
+     "t1": 159.54,
+     "t2": 162.61,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
      "resistance": 182.56,
@@ -1034,33 +1034,33 @@
       "titolo": "Struttura",
       "stato": "forte",
       "valore_sintetico": "pattern ok · trend allineato · 10 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (79%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (80%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
      },
      {
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
       "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,9 ATR · T2 +8,0% · stop -4,0%",
-      "spiegazione": "La resistenza più vicina (182,56) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,9 ATR dall'ingresso. Allo stop si perde circa il 4,0% del prezzo d'ingresso; al T2 si guadagna circa il 8,0%."
+      "valore_sintetico": "R:R 2,0 · stop 0,9 ATR · T2 +8,2% · stop -4,1%",
+      "spiegazione": "La resistenza più vicina (182,56) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,9 ATR dall'ingresso. Allo stop si perde circa il 4,1% del prezzo d'ingresso; al T2 si guadagna circa il 8,2%."
      },
      {
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "148,90 USD · float 318 M · 676,9 milioni di €/giorno · ATR 4,4%",
-      "spiegazione": "Il prezzo (148,90 USD) è nel range del corso (15-400 USD). Float di 318 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 676,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,4% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "148,90 USD · float 318 M · 677,0 milioni di €/giorno · ATR 4,4%",
+      "spiegazione": "Il prezzo (148,90 USD) è nel range del corso (15-400 USD). Float di 318 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 677,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,4% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
      "Il movimento del catalizzatore è stato ampio (+6,5% in rialzo): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (79%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
+     "La candela del catalizzatore ha chiuso nella parte alta del suo range (80%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
      "10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
      "La resistenza più vicina (182,56) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
      "Il prezzo (148,90 USD) è nel range del corso (15-400 USD).",
      "Float di 318 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 676,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Si scambiano in media 677,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile."
@@ -1076,8 +1076,8 @@
    "sector": "Technology",
    "tradingview": "NASDAQ:ADSK",
    "price": 215.97,
-   "atr": 9.1454,
-   "atr_usd": 9.1454,
+   "atr": 9.1504,
+   "atr_usd": 9.1504,
    "avg_volume": 2104410,
    "rvol": 1.36,
    "cult": false,
@@ -1141,12 +1141,12 @@
      "short": true,
      "order_type": "LIMIT",
      "entry": 227.57,
-     "stop": 232.14,
+     "stop": 232.15,
      "stop_clamped": true,
      "valid": "solo sessione successiva",
-     "risk_per_share": 4.57,
-     "t1": 220.72,
-     "t2": 218.43,
+     "risk_per_share": 4.58,
+     "t1": 220.7,
+     "t2": 218.41,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
      "resistance": 185.5,
@@ -1376,8 +1376,8 @@
    "sector": "Industrials",
    "tradingview": "NYSE:BCO",
    "price": 125.16,
-   "atr": 4.134,
-   "atr_usd": 4.134,
+   "atr": 4.1432,
+   "atr_usd": 4.1432,
    "avg_volume": 499470,
    "rvol": 1.59,
    "cult": false,
@@ -1521,9 +1521,9 @@
    "exchange": "NMS",
    "sector": "Consumer Cyclical",
    "tradingview": "NASDAQ:BJRI",
-   "price": 65.815,
-   "atr": 2.6946,
-   "atr_usd": 2.6946,
+   "price": 65.82,
+   "atr": 2.6949,
+   "atr_usd": 2.6949,
    "avg_volume": 404570,
    "rvol": 1.22,
    "cult": false,
@@ -1600,9 +1600,9 @@
     }
    ],
    "levels": {
-    "ema13": 63.3997,
-    "ema20": 62.7881,
-    "sma100": 61.8322,
+    "ema13": 63.4004,
+    "ema20": 62.7885,
+    "sma100": 61.8323,
     "sma200": 54.2428,
     "high52": 74.6,
     "low52": 33.36
@@ -1687,7 +1687,7 @@
     "gap": {
      "ok": true,
      "value": -12.32,
-     "note": "catalizzatore del 2026-12-21: gap -3.23%, var -12.32%"
+     "note": "catalizzatore del 2026-12-21: gap -3.59%, var -12.32%"
     },
     "float": {
      "ok": false,
@@ -1722,7 +1722,7 @@
    },
    "catalyst": {
     "date": "2026-12-21",
-    "gap_pct": -3.23,
+    "gap_pct": -3.59,
     "change_pct": -12.32,
     "rvol": 1.7,
     "direction": "short",
@@ -1820,8 +1820,8 @@
    "sector": "Technology",
    "tradingview": "NASDAQ:EXLS",
    "price": 44.4,
-   "atr": 1.1598,
-   "atr_usd": 1.1598,
+   "atr": 1.177,
+   "atr_usd": 1.177,
    "avg_volume": 1835590,
    "rvol": 0.82,
    "cult": false,
@@ -1861,7 +1861,7 @@
     },
     "spazio": {
      "ok": true,
-     "value": 2.19,
+     "value": 2.16,
      "note": "resistenza piu' vicina: high52 46.94, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
@@ -1942,8 +1942,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "44,40 USD · float 146 M · 76,1 milioni di €/giorno · ATR 2,6%",
-      "spiegazione": "Il prezzo (44,40 USD) è nel range del corso (15-400 USD). Float di 146 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 76,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 2,6% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "44,40 USD · float 146 M · 76,1 milioni di €/giorno · ATR 2,7%",
+      "spiegazione": "Il prezzo (44,40 USD) è nel range del corso (15-400 USD). Float di 146 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 76,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 2,7% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -2118,10 +2118,10 @@
    "sector": "Industrials",
    "tradingview": "NYSE:GEO",
    "price": 33.93,
-   "atr": 1.3307,
-   "atr_usd": 1.3307,
+   "atr": 1.3336,
+   "atr_usd": 1.3336,
    "avg_volume": 2687120,
-   "rvol": 0.84,
+   "rvol": 0.92,
    "cult": false,
    "warnings": [],
    "score": 5,
@@ -2420,8 +2420,8 @@
    "sector": "Healthcare",
    "tradingview": "NYSE:MOH",
    "price": 220.09,
-   "atr": 9.9046,
-   "atr_usd": 9.9046,
+   "atr": 9.906,
+   "atr_usd": 9.906,
    "avg_volume": 707195,
    "rvol": 0.76,
    "cult": false,
@@ -2570,8 +2570,8 @@
    "sector": "Technology",
    "tradingview": "NYSE:NABL",
    "price": 5.48,
-   "atr": 0.2722,
-   "atr_usd": 0.2722,
+   "atr": 0.2729,
+   "atr_usd": 0.2729,
    "avg_volume": 1645245,
    "rvol": 0.86,
    "cult": false,
@@ -2613,7 +2613,7 @@
     },
     "spazio": {
      "ok": true,
-     "value": 8.28,
+     "value": 8.26,
      "note": "resistenza piu' vicina: high52 7.74, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
@@ -3286,8 +3286,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "debole",
-      "valore_sintetico": "206,54 USD · float 20 M · 83,7 milioni di €/giorno · ATR 4,9%",
-      "spiegazione": "Il prezzo (206,54 USD) è nel range del corso (15-400 USD). Float di 20 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 83,7 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,9% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "206,54 USD · float 20 M · 83,6 milioni di €/giorno · ATR 4,9%",
+      "spiegazione": "Il prezzo (206,54 USD) è nel range del corso (15-400 USD). Float di 20 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 83,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,9% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -3298,7 +3298,7 @@
      "La resistenza più vicina (247,85) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
      "Il prezzo (206,54 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 83,7 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Si scambiano in media 83,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
