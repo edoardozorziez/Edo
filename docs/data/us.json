@@ -1,491 +1,48 @@
 {
  "region": "us",
- "generated_utc": "2026-12-22T08:44:03Z",
- "session_date": "2026-12-21",
+ "generated_utc": "2026-12-22T22:11:44Z",
+ "session_date": "2026-12-22",
  "fx_to_usd": {
   "USD": 1.0,
-  "EUR": 1.070664,
-  "AUD": 0.649519,
-  "GBP": 1.277041,
-  "JPY": 0.006193,
-  "HKD": 0.127647,
-  "CHF": 1.155575
+  "EUR": 1.070205,
+  "AUD": 0.650491,
+  "GBP": 1.280082,
+  "JPY": 0.006187,
+  "HKD": 0.127636,
+  "CHF": 1.158131
  },
  "fx_to_eur": {
-  "USD": 0.934,
+  "USD": 0.9344,
   "EUR": 1.0,
-  "AUD": 0.606651,
-  "GBP": 1.192757,
-  "JPY": 0.005785,
-  "HKD": 0.119222,
-  "CHF": 1.079307
+  "AUD": 0.607819,
+  "GBP": 1.196109,
+  "JPY": 0.005781,
+  "HKD": 0.119263,
+  "CHF": 1.082158
  },
  "meta": {
   "universe": 1502,
-  "downloaded": 1502,
+  "downloaded": 1501,
   "skipped": 18,
-  "prefiltered": 38,
-  "results": 22,
+  "prefiltered": 14,
+  "results": 8,
   "errors": []
  },
  "results": [
   {
-   "ticker": "ACAD",
-   "name": "Acadia Pharmaceuticals Inc.",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Healthcare",
-   "tradingview": "NASDAQ:ACAD",
-   "price": 18.37,
-   "atr": 0.7818,
-   "atr_usd": 0.7818,
-   "avg_volume": 2113230,
-   "rvol": 0.82,
-   "cult": false,
-   "warnings": [
-    "settore Healthcare: il corso invita a diffidare (p.17)"
-   ],
-   "score": 7,
-   "grade": "A",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 18.37,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": -4.05,
-     "note": "catalizzatore del 2026-12-18: gap -1.77%, var -4.05%"
-    },
-    "float": {
-     "ok": true,
-     "value": 129.3,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": null,
-     "value": null,
-     "note": "verifica notizia su Investing"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.05,
-     "note": "chiusura a 0.05 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": true,
-     "value": 3.43,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 3.21,
-     "note": "supporto piu' vicina: low52 15.86, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 7,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-18",
-    "gap_pct": -1.77,
-    "change_pct": -4.05,
-    "rvol": 3.43,
-    "direction": "short",
-    "days_ago": 1
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "short",
-     "short": true,
-     "order_type": "LIMIT",
-     "entry": 18.48,
-     "stop": 19.47,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 0.99,
-     "t1": 17.0,
-     "t2": 16.5,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 15.86,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 18.4768,
-    "ema20": 18.4829,
-    "sma100": 22.6506,
-    "sma200": 22.6552,
-    "high52": 30.96,
-    "low52": 15.86
-   },
-   "profile": {
-    "classe": "setup_completo",
-    "classe_motivo": "Nessun pilastro debole: 3 pilastri su 4 sono forti, gli altri sono discreti.",
-    "conformita_corso": {
-     "soddisfatti": 7,
-     "totale": 8,
-     "nd": 1
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "-4,0% · volume 3,4× · ieri",
-      "spiegazione": "Il movimento del catalizzatore è stato di -4,0% in ribasso: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era 3,4 volte la media: interesse reale sul titolo. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di ieri: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 7 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte bassa del suo range (95%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 7 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,3 ATR · T2 +10,7% · stop -5,4%",
-      "spiegazione": "Il supporto più vicina (15,86) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,3 ATR dall'ingresso. Stop ampio: ogni azione rischia di più, quindi a parità di euro comprerai meno azioni. Allo stop si perde circa il 5,4% del prezzo d'ingresso; al T2 si guadagna circa il 10,7%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "18,37 USD · float 129 M · 36,3 milioni di €/giorno · ATR 4,3%",
-      "spiegazione": "Il prezzo (18,37 USD) è nel range del corso (15-400 USD). Float di 129 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 36,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,3% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il volume del giorno del catalizzatore era 3,4 volte la media: interesse reale sul titolo.",
-     "La candela del catalizzatore ha chiuso nella parte bassa del suo range (95%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
-     "7 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il supporto più vicina (15,86) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (18,37 USD) è nel range del corso (15-400 USD).",
-     "Float di 129 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 36,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": []
-   }
-  },
-  {
-   "ticker": "AMSF",
-   "name": "AMERISAFE, Inc.",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Financial Services",
-   "tradingview": "NASDAQ:AMSF",
-   "price": 19.38,
-   "atr": 0.8294,
-   "atr_usd": 0.8294,
-   "avg_volume": 449890,
-   "rvol": 4.28,
-   "cult": false,
-   "warnings": [],
-   "score": 6,
-   "grade": "A-",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 19.38,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 13.87,
-     "note": "catalizzatore del 2026-12-21: gap -1.00%, var +13.87%"
-    },
-    "float": {
-     "ok": false,
-     "value": 17.2,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": null,
-     "value": null,
-     "note": "verifica notizia su Investing"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.82,
-     "note": "chiusura a 0.82 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": true,
-     "value": 4.28,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 4.51,
-     "note": "resistenza piu' vicina: sma100 23.12, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 4,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-21",
-    "gap_pct": -1.0,
-    "change_pct": 13.87,
-    "rvol": 4.28,
-    "direction": "long",
-    "days_ago": 0
-   },
-   "setups": [
-    {
-     "type": "rottura_massimo",
-     "direction": "long",
-     "short": false,
-     "order_type": "STOP-LIMIT",
-     "entry": 20.0,
-     "limit": 20.08,
-     "stop": 18.76,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 1.24,
-     "t1": 21.86,
-     "t2": 22.48,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 23.12,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 17.3522,
-    "ema20": 17.7274,
-    "sma100": 23.1182,
-    "sma200": 27.6352,
-    "high52": 40.27,
-    "low52": 15.57
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (struttura, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 6,
-     "totale": 8,
-     "nd": 1
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+13,9% · volume 4,3× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (+13,9% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 4,3 volte la media: interesse reale sul titolo. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di oggi: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "debole",
-      "valore_sintetico": "pattern ok · contro SMA200 · 4 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (82%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Il prezzo è sotto la media a 200 sedute (27,64): si opera contro il trend di fondo. 4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,5 ATR · T2 +12,4% · stop -6,2%",
-      "spiegazione": "La resistenza più vicina (23,12) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,5 ATR dall'ingresso. Stop ampio: ogni azione rischia di più, quindi a parità di euro comprerai meno azioni. Allo stop si perde circa il 6,2% del prezzo d'ingresso; al T2 si guadagna circa il 12,4%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "19,38 USD · float 17 M · 8,1 milioni di €/giorno · ATR 4,3%",
-      "spiegazione": "Il prezzo (19,38 USD) è nel range del corso (15-400 USD). Float di 17 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 8,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,3% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (+13,9% in rialzo): il mercato ha reagito con decisione.",
-     "Il volume del giorno del catalizzatore era 4,3 volte la media: interesse reale sul titolo.",
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (82%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
-     "4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (23,12) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (19,38 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 8,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Il prezzo è sotto la media a 200 sedute (27,64): si opera contro il trend di fondo.",
-     "Float di 17 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "ARWR",
-   "name": "Arrowhead Pharmaceuticals, Inc.",
+   "ticker": "KBR",
+   "name": "KBR, Inc.",
    "index": "S&P MidCap 400",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Healthcare",
-   "tradingview": "NASDAQ:ARWR",
-   "price": 45.03,
-   "atr": 2.5749,
-   "atr_usd": 2.5749,
-   "avg_volume": 2431150,
-   "rvol": 1.01,
-   "cult": false,
-   "warnings": [
-    "settore Healthcare: il corso invita a diffidare (p.17)"
-   ],
-   "score": 6,
-   "grade": "A-",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 45.03,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": -3.62,
-     "note": "catalizzatore del 2026-12-18: gap +0.06%, var -3.62%"
-    },
-    "float": {
-     "ok": true,
-     "value": 122.6,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": null,
-     "value": null,
-     "note": "verifica notizia su Investing"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.04,
-     "note": "chiusura a 0.04 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": true,
-     "value": 2.73,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": false,
-     "value": 1.5,
-     "note": "supporto piu' vicina: low52 41.17, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 9,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-18",
-    "gap_pct": 0.06,
-    "change_pct": -3.62,
-    "rvol": 2.73,
-    "direction": "short",
-    "days_ago": 1
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "short",
-     "short": true,
-     "order_type": "LIMIT",
-     "entry": 46.97,
-     "stop": 48.26,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 1.29,
-     "t1": 45.04,
-     "t2": 44.39,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 41.17,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 46.9714,
-    "ema20": 47.8906,
-    "sma100": 65.2512,
-    "sma200": 68.95,
-    "high52": 95.49,
-    "low52": 41.17
-   },
-   "profile": {
-    "classe": "setup_completo",
-    "classe_motivo": "Nessun pilastro debole: 3 pilastri su 4 sono forti, gli altri sono discreti.",
-    "conformita_corso": {
-     "soddisfatti": 6,
-     "totale": 8,
-     "nd": 1
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "-3,6% · volume 2,7× · ieri",
-      "spiegazione": "Il movimento del catalizzatore è stato di -3,6% in ribasso: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era 2,7 volte la media: interesse discreto, non eccezionale. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di ieri: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 9 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte bassa del suo range (96%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,5 ATR · T2 +5,5% · stop -2,7%",
-      "spiegazione": "Il supporto più vicina (41,17) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,7% del prezzo d'ingresso; al T2 si guadagna circa il 5,5%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "45,03 USD · float 123 M · 102,2 milioni di €/giorno · ATR 5,7%",
-      "spiegazione": "Il prezzo (45,03 USD) è nel range del corso (15-400 USD). Float di 123 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 102,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 5,7% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "La candela del catalizzatore ha chiuso nella parte bassa del suo range (96%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
-     "9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il supporto più vicina (41,17) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (45,03 USD) è nel range del corso (15-400 USD).",
-     "Float di 123 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 102,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": []
-   }
-  },
-  {
-   "ticker": "CNK",
-   "name": "Cinemark Holdings, Inc.",
-   "index": "S&P SmallCap 600",
    "currency": "USD",
    "exchange": "NYQ",
-   "sector": "Communication Services",
-   "tradingview": "NYSE:CNK",
-   "price": 38.66,
-   "atr": 1.463,
-   "atr_usd": 1.463,
-   "avg_volume": 1943350,
-   "rvol": 1.59,
+   "sector": "Industrials",
+   "tradingview": "NYSE:KBR",
+   "bar_date": "2026-12-22",
+   "price": 37.88,
+   "atr": 1.278,
+   "atr_usd": 1.278,
+   "avg_volume": 2514315,
+   "rvol": 1.5,
    "cult": false,
    "warnings": [],
    "score": 6,
@@ -493,165 +50,17 @@
    "filters": {
     "prezzo": {
      "ok": true,
-     "value": 38.66,
+     "value": 37.88,
      "note": "prezzo in USD, range 15-400"
     },
     "gap": {
      "ok": true,
-     "value": 3.84,
-     "note": "catalizzatore del 2026-12-21: gap +1.07%, var +3.84%"
+     "value": 5.87,
+     "note": "catalizzatore del 2026-12-22: gap +1.31%, var +5.87%"
     },
     "float": {
      "ok": true,
-     "value": 102.3,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.98,
-     "note": "chiusura a 0.98 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.59,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 2.06,
-     "note": "resistenza piu' vicina: high52 41.67, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 3,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-21",
-    "gap_pct": 1.07,
-    "change_pct": 3.84,
-    "rvol": 1.59,
-    "direction": "long",
-    "days_ago": 0
-   },
-   "setups": [
-    {
-     "type": "rottura_massimo",
-     "direction": "long",
-     "short": false,
-     "order_type": "STOP-LIMIT",
-     "entry": 38.76,
-     "limit": 38.91,
-     "stop": 37.1,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 1.66,
-     "t1": 41.25,
-     "t2": 42.08,
-     "rr_t2": 2.0,
-     "rr_realistico": 1.75,
-     "resistance": 41.67,
-     "warnings": [
-      "resistenza prima del target"
-     ]
-    }
-   ],
-   "levels": {
-    "ema13": 38.3893,
-    "ema20": 38.5891,
-    "sma100": 37.7996,
-    "sma200": 33.7016,
-    "high52": 41.67,
-    "low52": 21.65
-   },
-   "profile": {
-    "classe": "setup_completo",
-    "classe_motivo": "Nessun pilastro debole: 1 pilastro su 4 è forte, gli altri sono discreti.",
-    "conformita_corso": {
-     "soddisfatti": 6,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+3,8% · volume 1,6× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato di +3,8% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era 1,6 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "discreto",
-      "valore_sintetico": "pattern ok · trend parziale · 3 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (98%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Le medie (EMA13, EMA20, SMA200) non sono tutte in ordine nella direzione del trade: il trend è meno pulito. 3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "discreto",
-      "valore_sintetico": "R:R 1,8 · stop 1,1 ATR · T2 +8,6% · stop -4,3%",
-      "spiegazione": "La resistenza a 41,67 è prima del T2: il guadagno realistico è 1,8 volte il rischio (sul T2 sarebbe 2,0). Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 4,3% del prezzo d'ingresso; al T2 si guadagna circa il 8,6%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "38,66 USD · float 102 M · 70,2 milioni di €/giorno · ATR 3,8%",
-      "spiegazione": "Il prezzo (38,66 USD) è nel range del corso (15-400 USD). Float di 102 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 70,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,8% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (98%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
-     "3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il prezzo (38,66 USD) è nel range del corso (15-400 USD).",
-     "Float di 102 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 70,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "La resistenza a 41,67 è prima del T2: il guadagno realistico è 1,8 volte il rischio (sul T2 sarebbe 2,0)."
-    ]
-   }
-  },
-  {
-   "ticker": "ENTG",
-   "name": "Entegris, Inc.",
-   "index": "S&P MidCap 400",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Technology",
-   "tradingview": "NASDAQ:ENTG",
-   "price": 156.83,
-   "atr": 11.2034,
-   "atr_usd": 11.2034,
-   "avg_volume": 3427890,
-   "rvol": 0.72,
-   "cult": false,
-   "warnings": [],
-   "score": 6,
-   "grade": "A-",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 156.83,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 12.2,
-     "note": "catalizzatore del 2026-12-16: gap +6.27%, var +12.20%"
-    },
-    "float": {
-     "ok": true,
-     "value": 152.1,
+     "value": 124.5,
      "note": "milioni di azioni, range 60-400"
     },
     "notizia": {
@@ -666,58 +75,59 @@
     },
     "volume": {
      "ok": false,
-     "value": 1.16,
+     "value": 1.5,
      "note": "RVOL del catalizzatore (soglia 2.0)"
     },
     "spazio": {
      "ok": true,
-     "value": 2.69,
-     "note": "resistenza piu' vicina: high52 186.94, distanza in ATR (soglia 2.0)"
+     "value": 5.86,
+     "note": "resistenza piu' vicina: high52 45.37, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
      "ok": true,
-     "value": 14,
+     "value": 3,
      "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
     }
    },
    "catalyst": {
-    "date": "2026-12-16",
-    "gap_pct": 6.27,
-    "change_pct": 12.2,
-    "rvol": 1.16,
+    "date": "2026-12-22",
+    "gap_pct": 1.31,
+    "change_pct": 5.87,
+    "rvol": 1.5,
     "direction": "long",
-    "days_ago": 3
+    "days_ago": 0
    },
    "setups": [
     {
-     "type": "retest_13ema",
+     "type": "rottura_massimo",
      "direction": "long",
      "short": false,
-     "order_type": "LIMIT",
-     "entry": 149.57,
-     "stop": 143.97,
+     "order_type": "STOP-LIMIT",
+     "entry": 38.23,
+     "limit": 38.36,
+     "stop": 36.31,
      "stop_clamped": true,
      "valid": "solo sessione successiva",
-     "risk_per_share": 5.6,
-     "t1": 157.97,
-     "t2": 160.77,
+     "risk_per_share": 1.92,
+     "t1": 41.11,
+     "t2": 42.07,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
-     "resistance": 186.94,
+     "resistance": 45.37,
      "warnings": []
     }
    ],
    "levels": {
-    "ema13": 149.5714,
-    "ema20": 148.1271,
-    "sma100": 145.8928,
-    "sma200": 141.7186,
-    "high52": 186.94,
-    "low52": 83.43
+    "ema13": 36.2347,
+    "ema20": 36.1591,
+    "sma100": 36.5921,
+    "sma200": 36.0263,
+    "high52": 45.37,
+    "low52": 29.94
    },
    "profile": {
-    "classe": "setup_con_riserve",
-    "classe_motivo": "Un pilastro debole (catalizzatore): il setup c'è ma con una riserva da pesare prima di decidere.",
+    "classe": "setup_completo",
+    "classe_motivo": "Nessun pilastro debole: 3 pilastri su 4 sono forti, gli altri sono discreti.",
     "conformita_corso": {
      "soddisfatti": 6,
      "totale": 8,
@@ -727,62 +137,62 @@
      {
       "id": "catalizzatore",
       "titolo": "Catalizzatore",
-      "stato": "debole",
-      "valore_sintetico": "+12,2% · volume 1,2× · 3 sedute fa",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (+12,2% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era solo 1,2 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 3 sedute fa: impulso ancora fresco."
+      "stato": "discreto",
+      "valore_sintetico": "+5,9% · volume 1,5× · oggi",
+      "spiegazione": "Il movimento del catalizzatore è stato ampio (+5,9% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,5 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
      },
      {
       "id": "struttura",
       "titolo": "Struttura",
       "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 14 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (85%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 14 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+      "valore_sintetico": "pattern ok · trend allineato · 3 giorni caldi",
+      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (85%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
      },
      {
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
       "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,5 ATR · T2 +7,5% · stop -3,7%",
-      "spiegazione": "La resistenza più vicina (186,94) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 3,7% del prezzo d'ingresso; al T2 si guadagna circa il 7,5%."
+      "valore_sintetico": "R:R 2,0 · stop 1,5 ATR · T2 +10,0% · stop -5,0%",
+      "spiegazione": "La resistenza più vicina (45,37) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,5 ATR dall'ingresso. Stop ampio: ogni azione rischia di più, quindi a parità di euro comprerai meno azioni. Allo stop si perde circa il 5,0% del prezzo d'ingresso; al T2 si guadagna circa il 10,0%."
      },
      {
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "156,83 USD · float 152 M · 502,1 milioni di €/giorno · ATR 7,1%",
-      "spiegazione": "Il prezzo (156,83 USD) è nel range del corso (15-400 USD). Float di 152 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 502,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 7,1% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "37,88 USD · float 124 M · 89,0 milioni di €/giorno · ATR 3,4%",
+      "spiegazione": "Il prezzo (37,88 USD) è nel range del corso (15-400 USD). Float di 124 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 89,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,4% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (+12,2% in rialzo): il mercato ha reagito con decisione.",
+     "Il movimento del catalizzatore è stato ampio (+5,9% in rialzo): il mercato ha reagito con decisione.",
      "La candela del catalizzatore ha chiuso nella parte alta del suo range (85%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "14 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (186,94) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
+     "3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "La resistenza più vicina (45,37) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (156,83 USD) è nel range del corso (15-400 USD).",
-     "Float di 152 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 502,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Il prezzo (37,88 USD) è nel range del corso (15-400 USD).",
+     "Float di 124 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 89,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
-     "Il volume del giorno del catalizzatore era solo 1,2 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile."
     ]
    }
   },
   {
-   "ticker": "UPBD",
-   "name": "Upbound Group, Inc.",
+   "ticker": "VSNT",
+   "name": "Versant Media Group, Inc.",
    "index": "S&P SmallCap 600",
    "currency": "USD",
    "exchange": "NMS",
-   "sector": "Technology",
-   "tradingview": "NASDAQ:UPBD",
-   "price": 30.48,
-   "atr": 1.5936,
-   "atr_usd": 1.5936,
-   "avg_volume": 1579220,
-   "rvol": 1.53,
+   "sector": "Communication Services",
+   "tradingview": "NASDAQ:VSNT",
+   "bar_date": "2026-12-22",
+   "price": 41.52,
+   "atr": 1.3957,
+   "atr_usd": 1.3957,
+   "avg_volume": 1955660,
+   "rvol": 1.94,
    "cult": false,
    "warnings": [],
    "score": 6,
@@ -790,38 +200,188 @@
    "filters": {
     "prezzo": {
      "ok": true,
-     "value": 30.48,
+     "value": 41.52,
      "note": "prezzo in USD, range 15-400"
     },
     "gap": {
      "ok": true,
-     "value": -7.5,
-     "note": "catalizzatore del 2026-12-18: gap -2.76%, var -7.50%"
+     "value": 5.57,
+     "note": "catalizzatore del 2026-12-22: gap +1.86%, var +5.57%"
     },
     "float": {
-     "ok": false,
-     "value": 55.8,
+     "ok": true,
+     "value": 135.2,
      "note": "milioni di azioni, range 60-400"
     },
     "notizia": {
-     "ok": null,
+     "ok": false,
      "value": null,
-     "note": "verifica notizia su Investing"
+     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
     },
     "pattern": {
      "ok": true,
-     "value": 0.25,
-     "note": "chiusura a 0.25 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+     "value": 0.99,
+     "note": "chiusura a 0.99 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
     },
     "volume": {
-     "ok": true,
-     "value": 2.38,
+     "ok": false,
+     "value": 1.94,
      "note": "RVOL del catalizzatore (soglia 2.0)"
     },
     "spazio": {
      "ok": true,
-     "value": 5.83,
-     "note": "supporto piu' vicina: sma100 21.20, distanza in ATR (soglia 2.0)"
+     "value": 4.71,
+     "note": "resistenza piu' vicina: high52 48.09, distanza in ATR (soglia 2.0)"
+    },
+    "giorni_caldi": {
+     "ok": true,
+     "value": 4,
+     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+    }
+   },
+   "catalyst": {
+    "date": "2026-12-22",
+    "gap_pct": 1.86,
+    "change_pct": 5.57,
+    "rvol": 1.94,
+    "direction": "long",
+    "days_ago": 0
+   },
+   "setups": [
+    {
+     "type": "rottura_massimo",
+     "direction": "long",
+     "short": false,
+     "order_type": "STOP-LIMIT",
+     "entry": 41.6,
+     "limit": 41.74,
+     "stop": 39.93,
+     "stop_clamped": false,
+     "valid": "solo sessione successiva",
+     "risk_per_share": 1.67,
+     "t1": 44.1,
+     "t2": 44.94,
+     "rr_t2": 2.0,
+     "rr_realistico": 2.0,
+     "resistance": 48.09,
+     "warnings": []
+    }
+   ],
+   "levels": {
+    "ema13": 37.4028,
+    "ema20": 36.7693,
+    "sma100": 35.4335,
+    "sma200": 37.0834,
+    "high52": 48.09,
+    "low52": 27.17
+   },
+   "profile": {
+    "classe": "setup_completo",
+    "classe_motivo": "Nessun pilastro debole: 3 pilastri su 4 sono forti, gli altri sono discreti.",
+    "conformita_corso": {
+     "soddisfatti": 6,
+     "totale": 8,
+     "nd": 0
+    },
+    "pilastri": [
+     {
+      "id": "catalizzatore",
+      "titolo": "Catalizzatore",
+      "stato": "discreto",
+      "valore_sintetico": "+5,6% · volume 1,9× · oggi",
+      "spiegazione": "Il movimento del catalizzatore è stato ampio (+5,6% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,9 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
+     },
+     {
+      "id": "struttura",
+      "titolo": "Struttura",
+      "stato": "forte",
+      "valore_sintetico": "pattern ok · trend allineato · 4 giorni caldi",
+      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (99%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+     },
+     {
+      "id": "rischio_rendimento",
+      "titolo": "Rischio/rendimento",
+      "stato": "forte",
+      "valore_sintetico": "R:R 2,0 · stop 1,2 ATR · T2 +8,0% · stop -4,0%",
+      "spiegazione": "La resistenza più vicina (48,09) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,2 ATR dall'ingresso. Allo stop si perde circa il 4,0% del prezzo d'ingresso; al T2 si guadagna circa il 8,0%."
+     },
+     {
+      "id": "titolo",
+      "titolo": "Titolo",
+      "stato": "forte",
+      "valore_sintetico": "41,52 USD · float 135 M · 75,9 milioni di €/giorno · ATR 3,4%",
+      "spiegazione": "Il prezzo (41,52 USD) è nel range del corso (15-400 USD). Float di 135 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 75,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,4% del prezzo: oscillazioni giornaliere nella norma."
+     }
+    ],
+    "punti_forza": [
+     "Il movimento del catalizzatore è stato ampio (+5,6% in rialzo): il mercato ha reagito con decisione.",
+     "La candela del catalizzatore ha chiuso nella parte alta del suo range (99%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
+     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
+     "4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "La resistenza più vicina (48,09) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
+     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
+     "Il prezzo (41,52 USD) è nel range del corso (15-400 USD).",
+     "Float di 135 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 75,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+    ],
+    "punti_deboli": [
+     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile."
+    ]
+   }
+  },
+  {
+   "ticker": "CHTR",
+   "name": "Charter Communications, Inc.",
+   "index": "S&P 500",
+   "currency": "USD",
+   "exchange": "NMS",
+   "sector": "Communication Services",
+   "tradingview": "NASDAQ:CHTR",
+   "bar_date": "2026-12-22",
+   "price": 175.69,
+   "atr": 8.6368,
+   "atr_usd": 8.6368,
+   "avg_volume": 3506190,
+   "rvol": 0.44,
+   "cult": false,
+   "warnings": [],
+   "score": 5,
+   "grade": "B",
+   "filters": {
+    "prezzo": {
+     "ok": true,
+     "value": 175.69,
+     "note": "prezzo in USD, range 15-400"
+    },
+    "gap": {
+     "ok": true,
+     "value": 6.22,
+     "note": "catalizzatore del 2026-12-18: gap +0.99%, var +6.22%"
+    },
+    "float": {
+     "ok": true,
+     "value": 110.6,
+     "note": "milioni di azioni, range 60-400"
+    },
+    "notizia": {
+     "ok": false,
+     "value": null,
+     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
+    },
+    "pattern": {
+     "ok": false,
+     "value": 0.8,
+     "note": "chiusura a 0.80 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: si"
+    },
+    "volume": {
+     "ok": false,
+     "value": 1.5,
+     "note": "RVOL del catalizzatore (soglia 2.0)"
+    },
+    "spazio": {
+     "ok": true,
+     "value": 9.08,
+     "note": "resistenza piu' vicina: high52 254.11, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
      "ok": true,
@@ -831,1348 +391,9 @@
    },
    "catalyst": {
     "date": "2026-12-18",
-    "gap_pct": -2.76,
-    "change_pct": -7.5,
-    "rvol": 2.38,
-    "direction": "short",
-    "days_ago": 1
-   },
-   "setups": [
-    {
-     "type": "rottura_massimo",
-     "direction": "short",
-     "short": true,
-     "order_type": "STOP-LIMIT",
-     "entry": 30.17,
-     "limit": 30.01,
-     "stop": 31.86,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 1.69,
-     "t1": 27.64,
-     "t2": 26.79,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 21.2,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 30.5321,
-    "ema20": 29.5581,
-    "sma100": 21.1961,
-    "sma200": 20.1464,
-    "high52": 34.05,
-    "low52": 14.98
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (struttura, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 6,
-     "totale": 8,
-     "nd": 1
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "-7,5% · volume 2,4× · ieri",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (-7,5% in ribasso): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 2,4 volte la media: interesse discreto, non eccezionale. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di ieri: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "debole",
-      "valore_sintetico": "pattern ok · contro SMA200 · 9 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte bassa del suo range (75%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo. Il prezzo è sopra la media a 200 sedute (20,15): si opera contro il trend di fondo. 9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,1 ATR · T2 +11,2% · stop -5,6%",
-      "spiegazione": "Il supporto più vicina (21,20) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 5,6% del prezzo d'ingresso; al T2 si guadagna circa il 11,2%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "30,48 USD · float 56 M · 45,0 milioni di €/giorno · ATR 5,2%",
-      "spiegazione": "Il prezzo (30,48 USD) è nel range del corso (15-400 USD). Float di 56 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 45,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 5,2% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (-7,5% in ribasso): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte bassa del suo range (75%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo.",
-     "9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il supporto più vicina (21,20) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (30,48 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 45,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Il prezzo è sopra la media a 200 sedute (20,15): si opera contro il trend di fondo.",
-     "Float di 56 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "VST",
-   "name": "Vistra Corp.",
-   "index": "S&P 500",
-   "currency": "USD",
-   "exchange": "NYQ",
-   "sector": "Utilities",
-   "tradingview": "NYSE:VST",
-   "price": 148.9,
-   "atr": 6.4827,
-   "atr_usd": 6.4827,
-   "avg_volume": 4868225,
-   "rvol": 1.82,
-   "cult": false,
-   "warnings": [],
-   "score": 6,
-   "grade": "A-",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 148.9,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 6.46,
-     "note": "catalizzatore del 2026-12-21: gap +4.74%, var +6.46%"
-    },
-    "float": {
-     "ok": true,
-     "value": 317.8,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.8,
-     "note": "chiusura a 0.80 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.82,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 5.19,
-     "note": "resistenza piu' vicina: high52 182.56, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 10,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-21",
-    "gap_pct": 4.74,
-    "change_pct": 6.46,
-    "rvol": 1.82,
-    "direction": "long",
-    "days_ago": 0
-   },
-   "setups": [
-    {
-     "type": "rottura_massimo",
-     "direction": "long",
-     "short": false,
-     "order_type": "STOP-LIMIT",
-     "entry": 150.33,
-     "limit": 150.98,
-     "stop": 144.19,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 6.14,
-     "t1": 159.54,
-     "t2": 162.61,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 182.56,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 134.1534,
-    "ema20": 132.8689,
-    "sma100": 139.5069,
-    "sma200": 147.6822,
-    "high52": 182.56,
-    "low52": 110.89
-   },
-   "profile": {
-    "classe": "setup_completo",
-    "classe_motivo": "Nessun pilastro debole: 3 pilastri su 4 sono forti, gli altri sono discreti.",
-    "conformita_corso": {
-     "soddisfatti": 6,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+6,5% · volume 1,8× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (+6,5% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,8 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 10 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (80%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,9 ATR · T2 +8,2% · stop -4,1%",
-      "spiegazione": "La resistenza più vicina (182,56) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,9 ATR dall'ingresso. Allo stop si perde circa il 4,1% del prezzo d'ingresso; al T2 si guadagna circa il 8,2%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "148,90 USD · float 318 M · 677,0 milioni di €/giorno · ATR 4,4%",
-      "spiegazione": "Il prezzo (148,90 USD) è nel range del corso (15-400 USD). Float di 318 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 677,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,4% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (+6,5% in rialzo): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (80%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (182,56) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (148,90 USD) è nel range del corso (15-400 USD).",
-     "Float di 318 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 677,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile."
-    ]
-   }
-  },
-  {
-   "ticker": "ADSK",
-   "name": "Autodesk, Inc.",
-   "index": "S&P 500",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Technology",
-   "tradingview": "NASDAQ:ADSK",
-   "price": 215.97,
-   "atr": 9.1504,
-   "atr_usd": 9.1504,
-   "avg_volume": 2104410,
-   "rvol": 1.36,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 215.97,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": -3.95,
-     "note": "catalizzatore del 2026-12-15: gap +0.94%, var -3.95%"
-    },
-    "float": {
-     "ok": true,
-     "value": 207.5,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": false,
-     "value": 0.06,
-     "note": "chiusura a 0.06 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: si"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.04,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 3.33,
-     "note": "supporto piu' vicina: low52 185.50, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 6,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-15",
-    "gap_pct": 0.94,
-    "change_pct": -3.95,
-    "rvol": 1.04,
-    "direction": "short",
-    "days_ago": 4
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "short",
-     "short": true,
-     "order_type": "LIMIT",
-     "entry": 227.57,
-     "stop": 232.15,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 4.58,
-     "t1": 220.7,
-     "t2": 218.41,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 185.5,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 227.568,
-    "ema20": 232.3682,
-    "sma100": 239.1534,
-    "sma200": 233.8019,
-    "high52": 303.79,
-    "low52": 185.5
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (catalizzatore, struttura): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "debole",
-      "valore_sintetico": "-4,0% · volume 1,0× · 4 sedute fa",
-      "spiegazione": "Il movimento del catalizzatore è stato di -4,0% in ribasso: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,0 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "debole",
-      "valore_sintetico": "pattern no · trend allineato · 6 giorni caldi",
-      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 6 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,5 ATR · T2 +4,0% · stop -2,0%",
-      "spiegazione": "Il supporto più vicina (185,50) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,0% del prezzo d'ingresso; al T2 si guadagna circa il 4,0%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "215,97 USD · float 208 M · 424,5 milioni di €/giorno · ATR 4,2%",
-      "spiegazione": "Il prezzo (215,97 USD) è nel range del corso (15-400 USD). Float di 208 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 424,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,2% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
-     "6 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il supporto più vicina (185,50) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (215,97 USD) è nel range del corso (15-400 USD).",
-     "Float di 208 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 424,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Il volume del giorno del catalizzatore era solo 1,0 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo.",
-     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito."
-    ]
-   }
-  },
-  {
-   "ticker": "AIN",
-   "name": "Albany Innovative Materials, Inc.",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NYQ",
-   "sector": "Consumer Cyclical",
-   "tradingview": "NYSE:AIN",
-   "price": 62.16,
-   "atr": 2.398,
-   "atr_usd": 2.398,
-   "avg_volume": 233860,
-   "rvol": 0.91,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 62.16,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": -6.18,
-     "note": "catalizzatore del 2026-12-15: gap +0.08%, var -6.18%"
-    },
-    "float": {
-     "ok": false,
-     "value": 28.2,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": null,
-     "value": null,
-     "note": "verifica notizia su Investing"
-    },
-    "pattern": {
-     "ok": false,
-     "value": 0.15,
-     "note": "chiusura a 0.15 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: si"
-    },
-    "volume": {
-     "ok": true,
-     "value": 2.49,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 5.67,
-     "note": "supporto piu' vicina: low52 48.56, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 4,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-15",
-    "gap_pct": 0.08,
-    "change_pct": -6.18,
-    "rvol": 2.49,
-    "direction": "short",
-    "days_ago": 4
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "short",
-     "short": true,
-     "order_type": "LIMIT",
-     "entry": 63.34,
-     "stop": 64.54,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 1.2,
-     "t1": 61.54,
-     "t2": 60.94,
-     "rr_t2": 2.0,
-     "rr_realistico": 0.06,
-     "resistance": 63.26,
-     "warnings": [
-      "supporto prima del target",
-      "rr realistico < 1.5"
-     ]
-    }
-   ],
-   "levels": {
-    "ema13": 63.3367,
-    "ema20": 64.0717,
-    "sma100": 63.1075,
-    "sma200": 63.263,
-    "high52": 77.0,
-    "low52": 48.56
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "4 pilastri deboli (catalizzatore, struttura, rischio/rendimento, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 1
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "debole",
-      "valore_sintetico": "-6,2% · volume 2,5× · 4 sedute fa",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (-6,2% in ribasso): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 2,5 volte la media: interesse discreto, non eccezionale. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "debole",
-      "valore_sintetico": "pattern no · trend allineato · 4 giorni caldi",
-      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "debole",
-      "valore_sintetico": "R:R 0,1 · stop 0,5 ATR · T2 +3,8% · stop -1,9%",
-      "spiegazione": "Il supporto a 63,26 è prima del T2: il guadagno realistico è 0,1 volte il rischio (sul T2 sarebbe 2,0). Il rendimento realistico (0,1 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 1,9% del prezzo d'ingresso; al T2 si guadagna circa il 3,8%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "62,16 USD · float 28 M · 13,6 milioni di €/giorno · ATR 3,9%",
-      "spiegazione": "Il prezzo (62,16 USD) è nel range del corso (15-400 USD). Float di 28 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 13,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,9% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (-6,2% in ribasso): il mercato ha reagito con decisione.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
-     "4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il prezzo (62,16 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 13,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo.",
-     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito.",
-     "Il supporto a 63,26 è prima del T2: il guadagno realistico è 0,1 volte il rischio (sul T2 sarebbe 2,0).",
-     "Il rendimento realistico (0,1 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5.",
-     "Float di 28 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "BCO",
-   "name": "The Brink's Company",
-   "index": "S&P MidCap 400",
-   "currency": "USD",
-   "exchange": "NYQ",
-   "sector": "Industrials",
-   "tradingview": "NYSE:BCO",
-   "price": 125.16,
-   "atr": 4.1432,
-   "atr_usd": 4.1432,
-   "avg_volume": 499470,
-   "rvol": 1.59,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 125.16,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 4.07,
-     "note": "catalizzatore del 2026-12-18: gap -0.39%, var +4.07%"
-    },
-    "float": {
-     "ok": false,
-     "value": 40.8,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": null,
-     "value": null,
-     "note": "verifica notizia su Investing"
-    },
-    "pattern": {
-     "ok": false,
-     "value": 0.76,
-     "note": "chiusura a 0.76 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: si"
-    },
-    "volume": {
-     "ok": true,
-     "value": 2.37,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 2.71,
-     "note": "resistenza piu' vicina: high52 136.37, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 3,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-18",
-    "gap_pct": -0.39,
-    "change_pct": 4.07,
-    "rvol": 2.37,
-    "direction": "long",
-    "days_ago": 1
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "long",
-     "short": false,
-     "order_type": "LIMIT",
-     "entry": 124.59,
-     "stop": 120.13,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 4.46,
-     "t1": 131.28,
-     "t2": 133.51,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 136.37,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 124.5855,
-    "ema20": 123.2731,
-    "sma100": 112.2,
-    "sma200": 109.1065,
-    "high52": 136.37,
-    "low52": 91.05
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (struttura, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 1
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+4,1% · volume 2,4× · ieri",
-      "spiegazione": "Il movimento del catalizzatore è stato di +4,1% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era 2,4 volte la media: interesse discreto, non eccezionale. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di ieri: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "debole",
-      "valore_sintetico": "pattern no · trend allineato · 3 giorni caldi",
-      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,1 ATR · T2 +7,2% · stop -3,6%",
-      "spiegazione": "La resistenza più vicina (136,37) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 3,6% del prezzo d'ingresso; al T2 si guadagna circa il 7,2%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "125,16 USD · float 41 M · 58,4 milioni di €/giorno · ATR 3,3%",
-      "spiegazione": "Il prezzo (125,16 USD) è nel range del corso (15-400 USD). Float di 41 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 58,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,3% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (136,37) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (125,16 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 58,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito.",
-     "Float di 41 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "BJRI",
-   "name": "BJ's Restaurants, Inc.",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Consumer Cyclical",
-   "tradingview": "NASDAQ:BJRI",
-   "price": 65.82,
-   "atr": 2.6949,
-   "atr_usd": 2.6949,
-   "avg_volume": 404570,
-   "rvol": 1.22,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 65.82,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 3.6,
-     "note": "catalizzatore del 2026-12-18: gap -0.21%, var +3.60%"
-    },
-    "float": {
-     "ok": false,
-     "value": 21.1,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.68,
-     "note": "chiusura a 0.68 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.32,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 3.26,
-     "note": "resistenza piu' vicina: high52 74.60, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 8,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-18",
-    "gap_pct": -0.21,
-    "change_pct": 3.6,
-    "rvol": 1.32,
-    "direction": "long",
-    "days_ago": 1
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "long",
-     "short": false,
-     "order_type": "LIMIT",
-     "entry": 63.4,
-     "stop": 61.25,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 2.15,
-     "t1": 66.62,
-     "t2": 67.7,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 74.6,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 63.4004,
-    "ema20": 62.7885,
-    "sma100": 61.8323,
-    "sma200": 54.2428,
-    "high52": 74.6,
-    "low52": 33.36
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (catalizzatore, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "debole",
-      "valore_sintetico": "+3,6% · volume 1,3× · ieri",
-      "spiegazione": "Il movimento del catalizzatore è stato di +3,6% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,3 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di ieri: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 8 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (68%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 8 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,8 ATR · T2 +6,8% · stop -3,4%",
-      "spiegazione": "La resistenza più vicina (74,60) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,8 ATR dall'ingresso. Allo stop si perde circa il 3,4% del prezzo d'ingresso; al T2 si guadagna circa il 6,8%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "65,82 USD · float 21 M · 24,9 milioni di €/giorno · ATR 4,1%",
-      "spiegazione": "Il prezzo (65,82 USD) è nel range del corso (15-400 USD). Float di 21 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 24,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,1% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (68%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "8 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (74,60) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (65,82 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 24,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Il volume del giorno del catalizzatore era solo 1,3 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Float di 21 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "COCO",
-   "name": "The Vita Coco Company, Inc.",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Consumer Defensive",
-   "tradingview": "NASDAQ:COCO",
-   "price": 55.22,
-   "atr": 3.946,
-   "atr_usd": 3.946,
-   "avg_volume": 1296570,
-   "rvol": 1.7,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 55.22,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": -12.32,
-     "note": "catalizzatore del 2026-12-21: gap -3.59%, var -12.32%"
-    },
-    "float": {
-     "ok": false,
-     "value": 51.4,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.07,
-     "note": "chiusura a 0.07 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.7,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 2.58,
-     "note": "supporto piu' vicina: low52 45.02, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 10,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-21",
-    "gap_pct": -3.59,
-    "change_pct": -12.32,
-    "rvol": 1.7,
-    "direction": "short",
-    "days_ago": 0
-   },
-   "setups": [
-    {
-     "type": "rottura_massimo",
-     "direction": "short",
-     "short": true,
-     "order_type": "STOP-LIMIT",
-     "entry": 54.61,
-     "limit": 54.21,
-     "stop": 60.53,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 5.92,
-     "t1": 45.73,
-     "t2": 42.77,
-     "rr_t2": 2.0,
-     "rr_realistico": 1.62,
-     "resistance": 45.02,
-     "warnings": [
-      "supporto prima del target"
-     ]
-    }
-   ],
-   "levels": {
-    "ema13": 58.9567,
-    "ema20": 59.4109,
-    "sma100": 59.8771,
-    "sma200": 62.8575,
-    "high52": 85.83,
-    "low52": 45.02
-   },
-   "profile": {
-    "classe": "setup_con_riserve",
-    "classe_motivo": "Un pilastro debole (titolo): il setup c'è ma con una riserva da pesare prima di decidere.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "-12,3% · volume 1,7× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (-12,3% in ribasso): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,7 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 10 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte bassa del suo range (93%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "discreto",
-      "valore_sintetico": "R:R 1,6 · stop 1,5 ATR · T2 +21,7% · stop -10,8%",
-      "spiegazione": "Il supporto a 45,02 è prima del T2: il guadagno realistico è 1,6 volte il rischio (sul T2 sarebbe 2,0). Lo stop è a 1,5 ATR dall'ingresso. Stop ampio: ogni azione rischia di più, quindi a parità di euro comprerai meno azioni. Allo stop si perde circa il 10,8% del prezzo d'ingresso; al T2 si guadagna circa il 21,7%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "55,22 USD · float 51 M · 66,9 milioni di €/giorno · ATR 7,1%",
-      "spiegazione": "Il prezzo (55,22 USD) è nel range del corso (15-400 USD). Float di 51 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 66,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 7,1% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (-12,3% in ribasso): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte bassa del suo range (93%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
-     "10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il prezzo (55,22 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 66,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Il supporto a 45,02 è prima del T2: il guadagno realistico è 1,6 volte il rischio (sul T2 sarebbe 2,0).",
-     "Float di 51 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "EXLS",
-   "name": "ExlService Holdings, Inc.",
-   "index": "S&P MidCap 400",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Technology",
-   "tradingview": "NASDAQ:EXLS",
-   "price": 44.4,
-   "atr": 1.177,
-   "atr_usd": 1.177,
-   "avg_volume": 1835590,
-   "rvol": 0.82,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 44.4,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 3.63,
-     "note": "catalizzatore del 2026-12-18: gap +1.14%, var +3.63%"
-    },
-    "float": {
-     "ok": true,
-     "value": 145.9,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.74,
-     "note": "chiusura a 0.74 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.97,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 2.16,
-     "note": "resistenza piu' vicina: high52 46.94, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": false,
-     "value": 2,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-18",
-    "gap_pct": 1.14,
-    "change_pct": 3.63,
-    "rvol": 1.97,
-    "direction": "long",
-    "days_ago": 1
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "long",
-     "short": false,
-     "order_type": "LIMIT",
-     "entry": 44.06,
-     "stop": 42.07,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 1.99,
-     "t1": 47.04,
-     "t2": 48.04,
-     "rr_t2": 2.0,
-     "rr_realistico": 1.45,
-     "resistance": 46.94,
-     "warnings": [
-      "resistenza prima del target",
-      "rr realistico < 1.5"
-     ]
-    }
-   ],
-   "levels": {
-    "ema13": 44.0586,
-    "ema20": 43.9548,
-    "sma100": 39.243,
-    "sma200": 34.3328,
-    "high52": 46.94,
-    "low52": 24.85
-   },
-   "profile": {
-    "classe": "setup_con_riserve",
-    "classe_motivo": "Un pilastro debole (rischio/rendimento): il setup c'è ma con una riserva da pesare prima di decidere.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+3,6% · volume 2,0× · ieri",
-      "spiegazione": "Il movimento del catalizzatore è stato di +3,6% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era 2,0 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di ieri: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "discreto",
-      "valore_sintetico": "pattern ok · trend allineato · 2 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (74%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. Solo 2 sedute su 20 con variazione di almeno 3% (ne servono 3): titolo poco mosso, i target potrebbero richiedere tempo."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "debole",
-      "valore_sintetico": "R:R 1,4 · stop 1,7 ATR · T2 +9,0% · stop -4,5%",
-      "spiegazione": "La resistenza a 46,94 è prima del T2: il guadagno realistico è 1,4 volte il rischio (sul T2 sarebbe 2,0). Il rendimento realistico (1,4 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5. Lo stop è a 1,7 ATR dall'ingresso. Stop ampio: ogni azione rischia di più, quindi a parità di euro comprerai meno azioni. Allo stop si perde circa il 4,5% del prezzo d'ingresso; al T2 si guadagna circa il 9,0%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "44,40 USD · float 146 M · 76,1 milioni di €/giorno · ATR 2,7%",
-      "spiegazione": "Il prezzo (44,40 USD) è nel range del corso (15-400 USD). Float di 146 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 76,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 2,7% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (74%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "Il prezzo (44,40 USD) è nel range del corso (15-400 USD).",
-     "Float di 146 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 76,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "La resistenza a 46,94 è prima del T2: il guadagno realistico è 1,4 volte il rischio (sul T2 sarebbe 2,0).",
-     "Il rendimento realistico (1,4 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5."
-    ]
-   }
-  },
-  {
-   "ticker": "EXPE",
-   "name": "Expedia Group, Inc.",
-   "index": "S&P 500",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Consumer Cyclical",
-   "tradingview": "NASDAQ:EXPE",
-   "price": 236.78,
-   "atr": 10.9629,
-   "atr_usd": 10.9629,
-   "avg_volume": 1420695,
-   "rvol": 0.83,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 236.78,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": -4.93,
-     "note": "catalizzatore del 2026-12-15: gap +1.20%, var -4.93%"
-    },
-    "float": {
-     "ok": true,
-     "value": 112.1,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": false,
-     "value": 0.05,
-     "note": "chiusura a 0.05 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: si"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.45,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 4.69,
-     "note": "supporto piu' vicina: low52 185.34, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 5,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-15",
-    "gap_pct": 1.2,
-    "change_pct": -4.93,
-    "rvol": 1.45,
-    "direction": "short",
-    "days_ago": 4
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "short",
-     "short": true,
-     "order_type": "LIMIT",
-     "entry": 241.61,
-     "stop": 247.09,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 5.48,
-     "t1": 233.39,
-     "t2": 230.65,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 185.34,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 241.612,
-    "ema20": 245.1174,
-    "sma100": 279.0721,
-    "sma200": 261.4659,
-    "high52": 342.0,
-    "low52": 185.34
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (catalizzatore, struttura): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "debole",
-      "valore_sintetico": "-4,9% · volume 1,4× · 4 sedute fa",
-      "spiegazione": "Il movimento del catalizzatore è stato di -4,9% in ribasso: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,4 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "debole",
-      "valore_sintetico": "pattern no · trend allineato · 5 giorni caldi",
-      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,5 ATR · T2 +4,5% · stop -2,3%",
-      "spiegazione": "Il supporto più vicina (185,34) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,3% del prezzo d'ingresso; al T2 si guadagna circa il 4,5%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "236,78 USD · float 112 M · 314,2 milioni di €/giorno · ATR 4,6%",
-      "spiegazione": "Il prezzo (236,78 USD) è nel range del corso (15-400 USD). Float di 112 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 314,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,6% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
-     "5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il supporto più vicina (185,34) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (236,78 USD) è nel range del corso (15-400 USD).",
-     "Float di 112 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 314,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Il volume del giorno del catalizzatore era solo 1,4 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo.",
-     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito."
-    ]
-   }
-  },
-  {
-   "ticker": "GEO",
-   "name": "The GEO Group, Inc.",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NYQ",
-   "sector": "Industrials",
-   "tradingview": "NYSE:GEO",
-   "price": 33.93,
-   "atr": 1.3336,
-   "atr_usd": 1.3336,
-   "avg_volume": 2687120,
-   "rvol": 0.92,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 33.93,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 4.92,
-     "note": "catalizzatore del 2026-12-17: gap -0.46%, var +4.92%"
-    },
-    "float": {
-     "ok": true,
-     "value": 106.5,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.75,
-     "note": "chiusura a 0.75 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.21,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": false,
-     "value": 0.94,
-     "note": "resistenza piu' vicina: high52 35.18, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 4,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-17",
-    "gap_pct": -0.46,
-    "change_pct": 4.92,
-    "rvol": 1.21,
+    "gap_pct": 0.99,
+    "change_pct": 6.22,
+    "rvol": 1.5,
     "direction": "long",
     "days_ago": 2
    },
@@ -2182,32 +403,30 @@
      "direction": "long",
      "short": false,
      "order_type": "LIMIT",
-     "entry": 33.54,
-     "stop": 32.48,
-     "stop_clamped": false,
+     "entry": 170.58,
+     "stop": 166.26,
+     "stop_clamped": true,
      "valid": "solo sessione successiva",
-     "risk_per_share": 1.06,
-     "t1": 35.13,
-     "t2": 35.66,
+     "risk_per_share": 4.32,
+     "t1": 177.06,
+     "t2": 179.22,
      "rr_t2": 2.0,
-     "rr_realistico": 1.55,
-     "resistance": 35.18,
-     "warnings": [
-      "resistenza prima del target"
-     ]
+     "rr_realistico": 2.0,
+     "resistance": 254.11,
+     "warnings": []
     }
    ],
    "levels": {
-    "ema13": 33.537,
-    "ema20": 33.0846,
-    "sma100": 31.0679,
-    "sma200": 27.0915,
-    "high52": 35.18,
-    "low52": 12.51
+    "ema13": 170.5794,
+    "ema20": 164.4739,
+    "sma100": 136.8515,
+    "sma200": 152.274,
+    "high52": 254.11,
+    "low52": 101.11
    },
    "profile": {
     "classe": "setup_con_riserve",
-    "classe_motivo": "Un pilastro debole (catalizzatore): il setup c'è ma con una riserva da pesare prima di decidere.",
+    "classe_motivo": "Un pilastro debole (struttura): il setup c'è ma con una riserva da pesare prima di decidere.",
     "conformita_corso": {
      "soddisfatti": 5,
      "totale": 8,
@@ -2217,233 +436,80 @@
      {
       "id": "catalizzatore",
       "titolo": "Catalizzatore",
-      "stato": "debole",
-      "valore_sintetico": "+4,9% · volume 1,2× · 2 sedute fa",
-      "spiegazione": "Il movimento del catalizzatore è stato di +4,9% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,2 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 2 sedute fa: impulso ancora fresco."
+      "stato": "discreto",
+      "valore_sintetico": "+6,2% · volume 1,5× · 2 sedute fa",
+      "spiegazione": "Il movimento del catalizzatore è stato ampio (+6,2% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,5 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 2 sedute fa: impulso ancora fresco."
      },
      {
       "id": "struttura",
       "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 4 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (75%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+      "stato": "debole",
+      "valore_sintetico": "pattern no · trend allineato · 9 giorni caldi",
+      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
      },
      {
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
-      "stato": "discreto",
-      "valore_sintetico": "R:R 1,6 · stop 0,8 ATR · T2 +6,3% · stop -3,2%",
-      "spiegazione": "La resistenza a 35,18 è prima del T2: il guadagno realistico è 1,6 volte il rischio (sul T2 sarebbe 2,0). Lo stop è a 0,8 ATR dall'ingresso. Allo stop si perde circa il 3,2% del prezzo d'ingresso; al T2 si guadagna circa il 6,3%."
+      "stato": "forte",
+      "valore_sintetico": "R:R 2,0 · stop 0,5 ATR · T2 +5,1% · stop -2,5%",
+      "spiegazione": "La resistenza più vicina (254,11) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,5% del prezzo d'ingresso; al T2 si guadagna circa il 5,1%."
      },
      {
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "33,93 USD · float 106 M · 85,2 milioni di €/giorno · ATR 3,9%",
-      "spiegazione": "Il prezzo (33,93 USD) è nel range del corso (15-400 USD). Float di 106 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 85,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,9% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "175,69 USD · float 111 M · 575,6 milioni di €/giorno · ATR 4,9%",
+      "spiegazione": "Il prezzo (175,69 USD) è nel range del corso (15-400 USD). Float di 111 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 575,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,9% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (75%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
+     "Il movimento del catalizzatore è stato ampio (+6,2% in rialzo): il mercato ha reagito con decisione.",
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il prezzo (33,93 USD) è nel range del corso (15-400 USD).",
-     "Float di 106 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 85,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "La resistenza più vicina (254,11) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
+     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
+     "Il prezzo (175,69 USD) è nel range del corso (15-400 USD).",
+     "Float di 111 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 575,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
-     "Il volume del giorno del catalizzatore era solo 1,2 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "La resistenza a 35,18 è prima del T2: il guadagno realistico è 1,6 volte il rischio (sul T2 sarebbe 2,0)."
+     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito."
     ]
    }
   },
   {
-   "ticker": "LYFT",
-   "name": "Lyft, Inc.",
-   "index": "S&P SmallCap 600",
+   "ticker": "GNRC",
+   "name": "Generac Holdings Inc.",
+   "index": "S&P 500",
    "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Technology",
-   "tradingview": "NASDAQ:LYFT",
-   "price": 15.11,
-   "atr": 0.7376,
-   "atr_usd": 0.7376,
-   "avg_volume": 11393520,
-   "rvol": 1.08,
-   "cult": true,
+   "exchange": "NYQ",
+   "sector": "Industrials",
+   "tradingview": "NYSE:GNRC",
+   "bar_date": "2026-12-22",
+   "price": 221.53,
+   "atr": 11.201,
+   "atr_usd": 11.201,
+   "avg_volume": 934340,
+   "rvol": 0.6,
+   "cult": false,
    "warnings": [],
    "score": 5,
    "grade": "B",
    "filters": {
     "prezzo": {
      "ok": true,
-     "value": 15.11,
+     "value": 221.53,
      "note": "prezzo in USD, range 15-400"
     },
     "gap": {
      "ok": true,
-     "value": -5.05,
-     "note": "catalizzatore del 2026-12-15: gap +0.00%, var -5.05%"
-    },
-    "float": {
-     "ok": true,
-     "value": 362.0,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": false,
-     "value": 0.14,
-     "note": "chiusura a 0.14 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: si"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.12,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 3.59,
-     "note": "supporto piu' vicina: low52 12.46, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 5,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-15",
-    "gap_pct": 0.0,
-    "change_pct": -5.05,
-    "rvol": 1.12,
-    "direction": "short",
-    "days_ago": 4
-   },
-   "setups": [
-    {
-     "type": "retest_13ema",
-     "direction": "short",
-     "short": true,
-     "order_type": "LIMIT",
-     "entry": 15.31,
-     "stop": 15.68,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 0.37,
-     "t1": 14.76,
-     "t2": 14.57,
-     "rr_t2": 2.0,
-     "rr_realistico": 0.11,
-     "resistance": 15.27,
-     "warnings": [
-      "supporto prima del target",
-      "rr realistico < 1.5"
-     ]
-    }
-   ],
-   "levels": {
-    "ema13": 15.3112,
-    "ema20": 15.6408,
-    "sma100": 16.3981,
-    "sma200": 15.2707,
-    "high52": 20.515,
-    "low52": 12.46
-   },
-   "profile": {
-    "classe": "solo_osservazione",
-    "classe_motivo": "3 pilastri deboli (catalizzatore, struttura, rischio/rendimento): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "debole",
-      "valore_sintetico": "-5,0% · volume 1,1× · 4 sedute fa",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (-5,0% in ribasso): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era solo 1,1 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "debole",
-      "valore_sintetico": "pattern no · trend allineato · 5 giorni caldi",
-      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "debole",
-      "valore_sintetico": "R:R 0,1 · stop 0,5 ATR · T2 +4,8% · stop -2,4%",
-      "spiegazione": "Il supporto a 15,27 è prima del T2: il guadagno realistico è 0,1 volte il rischio (sul T2 sarebbe 2,0). Il rendimento realistico (0,1 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,4% del prezzo d'ingresso; al T2 si guadagna circa il 4,8%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "forte",
-      "valore_sintetico": "15,11 USD · float 362 M · 160,8 milioni di €/giorno · ATR 4,9%",
-      "spiegazione": "Il prezzo (15,11 USD) è nel range del corso (15-400 USD). Float di 362 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 160,8 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,9% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (-5,0% in ribasso): il mercato ha reagito con decisione.",
-     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
-     "5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Il prezzo (15,11 USD) è nel range del corso (15-400 USD).",
-     "Float di 362 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 160,8 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Il volume del giorno del catalizzatore era solo 1,1 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo.",
-     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito.",
-     "Il supporto a 15,27 è prima del T2: il guadagno realistico è 0,1 volte il rischio (sul T2 sarebbe 2,0).",
-     "Il rendimento realistico (0,1 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5."
-    ]
-   }
-  },
-  {
-   "ticker": "MOH",
-   "name": "Molina Healthcare, Inc.",
-   "index": "S&P MidCap 400",
-   "currency": "USD",
-   "exchange": "NYQ",
-   "sector": "Healthcare",
-   "tradingview": "NYSE:MOH",
-   "price": 220.09,
-   "atr": 9.906,
-   "atr_usd": 9.906,
-   "avg_volume": 707195,
-   "rvol": 0.76,
-   "cult": false,
-   "warnings": [
-    "settore Healthcare: il corso invita a diffidare (p.17)"
-   ],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 220.09,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 3.51,
-     "note": "catalizzatore del 2026-12-16: gap -0.94%, var +3.51%"
+     "value": 6.52,
+     "note": "catalizzatore del 2026-12-16: gap +3.13%, var +6.52%"
     },
     "float": {
      "ok": false,
-     "value": 48.0,
+     "value": 57.9,
      "note": "milioni di azioni, range 60-400"
     },
     "notizia": {
@@ -2458,27 +524,27 @@
     },
     "volume": {
      "ok": false,
-     "value": 1.29,
+     "value": 0.92,
      "note": "RVOL del catalizzatore (soglia 2.0)"
     },
     "spazio": {
      "ok": true,
-     "value": 2.5,
-     "note": "resistenza piu' vicina: high52 244.89, distanza in ATR (soglia 2.0)"
+     "value": 6.69,
+     "note": "resistenza piu' vicina: high52 296.44, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
      "ok": true,
-     "value": 4,
+     "value": 10,
      "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
     }
    },
    "catalyst": {
     "date": "2026-12-16",
-    "gap_pct": -0.94,
-    "change_pct": 3.51,
-    "rvol": 1.29,
+    "gap_pct": 3.13,
+    "change_pct": 6.52,
+    "rvol": 0.92,
     "direction": "long",
-    "days_ago": 3
+    "days_ago": 4
    },
    "setups": [
     {
@@ -2486,30 +552,33 @@
      "direction": "long",
      "short": false,
      "order_type": "LIMIT",
-     "entry": 214.42,
-     "stop": 209.47,
+     "entry": 218.89,
+     "stop": 213.29,
      "stop_clamped": true,
      "valid": "solo sessione successiva",
-     "risk_per_share": 4.95,
-     "t1": 221.84,
-     "t2": 224.32,
+     "risk_per_share": 5.6,
+     "t1": 227.29,
+     "t2": 230.09,
      "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 244.89,
-     "warnings": []
+     "rr_realistico": 0.2,
+     "resistance": 220.0,
+     "warnings": [
+      "resistenza prima del target",
+      "rr realistico < 1.5"
+     ]
     }
    ],
    "levels": {
-    "ema13": 214.4189,
-    "ema20": 212.8298,
-    "sma100": 203.9672,
-    "sma200": 193.4897,
-    "high52": 244.89,
-    "low52": 121.06
+    "ema13": 218.886,
+    "ema20": 215.9918,
+    "sma100": 203.8262,
+    "sma200": 220.0048,
+    "high52": 296.44,
+    "low52": 136.25
    },
    "profile": {
     "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (catalizzatore, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
+    "classe_motivo": "3 pilastri deboli (catalizzatore, rischio/rendimento, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
     "conformita_corso": {
      "soddisfatti": 5,
      "totale": 8,
@@ -2520,80 +589,81 @@
       "id": "catalizzatore",
       "titolo": "Catalizzatore",
       "stato": "debole",
-      "valore_sintetico": "+3,5% · volume 1,3× · 3 sedute fa",
-      "spiegazione": "Il movimento del catalizzatore è stato di +3,5% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,3 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 3 sedute fa: impulso ancora fresco."
+      "valore_sintetico": "+6,5% · volume 0,9× · 4 sedute fa",
+      "spiegazione": "Il movimento del catalizzatore è stato ampio (+6,5% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era solo 0,9 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo."
      },
      {
       "id": "struttura",
       "titolo": "Struttura",
       "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 4 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (90%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+      "valore_sintetico": "pattern ok · trend allineato · 10 giorni caldi",
+      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (90%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
      },
      {
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,5 ATR · T2 +4,6% · stop -2,3%",
-      "spiegazione": "La resistenza più vicina (244,89) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,3% del prezzo d'ingresso; al T2 si guadagna circa il 4,6%."
+      "stato": "debole",
+      "valore_sintetico": "R:R 0,2 · stop 0,5 ATR · T2 +5,1% · stop -2,6%",
+      "spiegazione": "La resistenza a 220,00 è prima del T2: il guadagno realistico è 0,2 volte il rischio (sul T2 sarebbe 2,0). Il rendimento realistico (0,2 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,6% del prezzo d'ingresso; al T2 si guadagna circa il 5,1%."
      },
      {
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "debole",
-      "valore_sintetico": "220,09 USD · float 48 M · 145,4 milioni di €/giorno · ATR 4,5%",
-      "spiegazione": "Il prezzo (220,09 USD) è nel range del corso (15-400 USD). Float di 48 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 145,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,5% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "221,53 USD · float 58 M · 193,4 milioni di €/giorno · ATR 5,1%",
+      "spiegazione": "Il prezzo (221,53 USD) è nel range del corso (15-400 USD). Float di 58 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 193,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 5,1% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
+     "Il movimento del catalizzatore è stato ampio (+6,5% in rialzo): il mercato ha reagito con decisione.",
      "La candela del catalizzatore ha chiuso nella parte alta del suo range (90%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (244,89) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (220,09 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 145,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "10 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "Il prezzo (221,53 USD) è nel range del corso (15-400 USD).",
+     "Si scambiano in media 193,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
-     "Il volume del giorno del catalizzatore era solo 1,3 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
+     "Il volume del giorno del catalizzatore era solo 0,9 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Float di 48 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
+     "Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo.",
+     "La resistenza a 220,00 è prima del T2: il guadagno realistico è 0,2 volte il rischio (sul T2 sarebbe 2,0).",
+     "Il rendimento realistico (0,2 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5.",
+     "Float di 58 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
     ]
    }
   },
   {
-   "ticker": "NABL",
-   "name": "N-able, Inc.",
+   "ticker": "KN",
+   "name": "Knowles Corporation",
    "index": "S&P SmallCap 600",
    "currency": "USD",
    "exchange": "NYQ",
    "sector": "Technology",
-   "tradingview": "NYSE:NABL",
-   "price": 5.48,
-   "atr": 0.2729,
-   "atr_usd": 0.2729,
-   "avg_volume": 1645245,
-   "rvol": 0.86,
+   "tradingview": "NYSE:KN",
+   "bar_date": "2026-12-22",
+   "price": 34.53,
+   "atr": 1.4888,
+   "atr_usd": 1.4888,
+   "avg_volume": 698550,
+   "rvol": 0.92,
    "cult": false,
-   "warnings": [
-    "ATR in USD sotto 0.48 (soglia del corso)"
-   ],
+   "warnings": [],
    "score": 5,
    "grade": "B",
    "filters": {
     "prezzo": {
-     "ok": false,
-     "value": 5.48,
+     "ok": true,
+     "value": 34.53,
      "note": "prezzo in USD, range 15-400"
     },
     "gap": {
      "ok": true,
-     "value": 4.76,
-     "note": "catalizzatore del 2026-12-18: gap +0.19%, var +4.76%"
+     "value": 4.93,
+     "note": "catalizzatore del 2026-12-16: gap +3.42%, var +4.93%"
     },
     "float": {
      "ok": true,
-     "value": 61.4,
+     "value": 83.5,
      "note": "milioni di azioni, range 60-400"
     },
     "notizia": {
@@ -2603,30 +673,183 @@
     },
     "pattern": {
      "ok": true,
-     "value": 0.76,
-     "note": "chiusura a 0.76 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+     "value": 0.85,
+     "note": "chiusura a 0.85 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
     },
     "volume": {
      "ok": false,
-     "value": 1.94,
+     "value": 1.37,
      "note": "RVOL del catalizzatore (soglia 2.0)"
     },
     "spazio": {
-     "ok": true,
-     "value": 8.26,
-     "note": "resistenza piu' vicina: high52 7.74, distanza in ATR (soglia 2.0)"
+     "ok": false,
+     "value": 0.29,
+     "note": "resistenza piu' vicina: sma100 34.96, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
      "ok": true,
-     "value": 5,
+     "value": 9,
      "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
     }
    },
    "catalyst": {
-    "date": "2026-12-18",
-    "gap_pct": 0.19,
-    "change_pct": 4.76,
-    "rvol": 1.94,
+    "date": "2026-12-16",
+    "gap_pct": 3.42,
+    "change_pct": 4.93,
+    "rvol": 1.37,
+    "direction": "long",
+    "days_ago": 4
+   },
+   "setups": [
+    {
+     "type": "retest_13ema",
+     "direction": "long",
+     "short": false,
+     "order_type": "LIMIT",
+     "entry": 33.79,
+     "stop": 33.05,
+     "stop_clamped": true,
+     "valid": "solo sessione successiva",
+     "risk_per_share": 0.74,
+     "t1": 34.9,
+     "t2": 35.27,
+     "rr_t2": 2.0,
+     "rr_realistico": 0.65,
+     "resistance": 34.27,
+     "warnings": [
+      "resistenza prima del target",
+      "rr realistico < 1.5"
+     ]
+    }
+   ],
+   "levels": {
+    "ema13": 33.7875,
+    "ema20": 33.5476,
+    "sma100": 34.9583,
+    "sma200": 34.2732,
+    "high52": 42.93,
+    "low52": 21.38
+   },
+   "profile": {
+    "classe": "solo_osservazione",
+    "classe_motivo": "2 pilastri deboli (catalizzatore, rischio/rendimento): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
+    "conformita_corso": {
+     "soddisfatti": 5,
+     "totale": 8,
+     "nd": 0
+    },
+    "pilastri": [
+     {
+      "id": "catalizzatore",
+      "titolo": "Catalizzatore",
+      "stato": "debole",
+      "valore_sintetico": "+4,9% · volume 1,4× · 4 sedute fa",
+      "spiegazione": "Il movimento del catalizzatore è stato di +4,9% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,4 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo."
+     },
+     {
+      "id": "struttura",
+      "titolo": "Struttura",
+      "stato": "forte",
+      "valore_sintetico": "pattern ok · trend allineato · 9 giorni caldi",
+      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (85%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+     },
+     {
+      "id": "rischio_rendimento",
+      "titolo": "Rischio/rendimento",
+      "stato": "debole",
+      "valore_sintetico": "R:R 0,7 · stop 0,5 ATR · T2 +4,4% · stop -2,2%",
+      "spiegazione": "La resistenza a 34,27 è prima del T2: il guadagno realistico è 0,7 volte il rischio (sul T2 sarebbe 2,0). Il rendimento realistico (0,7 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,2% del prezzo d'ingresso; al T2 si guadagna circa il 4,4%."
+     },
+     {
+      "id": "titolo",
+      "titolo": "Titolo",
+      "stato": "forte",
+      "valore_sintetico": "34,53 USD · float 84 M · 22,5 milioni di €/giorno · ATR 4,3%",
+      "spiegazione": "Il prezzo (34,53 USD) è nel range del corso (15-400 USD). Float di 84 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 22,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,3% del prezzo: oscillazioni giornaliere nella norma."
+     }
+    ],
+    "punti_forza": [
+     "La candela del catalizzatore ha chiuso nella parte alta del suo range (85%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
+     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
+     "9 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "Il prezzo (34,53 USD) è nel range del corso (15-400 USD).",
+     "Float di 84 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 22,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+    ],
+    "punti_deboli": [
+     "Il volume del giorno del catalizzatore era solo 1,4 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
+     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
+     "Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo.",
+     "La resistenza a 34,27 è prima del T2: il guadagno realistico è 0,7 volte il rischio (sul T2 sarebbe 2,0).",
+     "Il rendimento realistico (0,7 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5."
+    ]
+   }
+  },
+  {
+   "ticker": "MTCH",
+   "name": "Match Group, Inc.",
+   "index": "S&P SmallCap 600",
+   "currency": "USD",
+   "exchange": "NMS",
+   "sector": "Communication Services",
+   "tradingview": "NASDAQ:MTCH",
+   "bar_date": "2026-12-22",
+   "price": 42.37,
+   "atr": 1.3519,
+   "atr_usd": 1.3519,
+   "avg_volume": 3542465,
+   "rvol": 1.09,
+   "cult": false,
+   "warnings": [],
+   "score": 5,
+   "grade": "B",
+   "filters": {
+    "prezzo": {
+     "ok": true,
+     "value": 42.37,
+     "note": "prezzo in USD, range 15-400"
+    },
+    "gap": {
+     "ok": true,
+     "value": 3.63,
+     "note": "catalizzatore del 2026-12-21: gap +0.78%, var +3.63%"
+    },
+    "float": {
+     "ok": true,
+     "value": 225.8,
+     "note": "milioni di azioni, range 60-400"
+    },
+    "notizia": {
+     "ok": false,
+     "value": null,
+     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
+    },
+    "pattern": {
+     "ok": false,
+     "value": 0.88,
+     "note": "chiusura a 0.88 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: si"
+    },
+    "volume": {
+     "ok": false,
+     "value": 1.23,
+     "note": "RVOL del catalizzatore (soglia 2.0)"
+    },
+    "spazio": {
+     "ok": true,
+     "value": 3.18,
+     "note": "resistenza piu' vicina: high52 46.67, distanza in ATR (soglia 2.0)"
+    },
+    "giorni_caldi": {
+     "ok": true,
+     "value": 4,
+     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+    }
+   },
+   "catalyst": {
+    "date": "2026-12-21",
+    "gap_pct": 0.78,
+    "change_pct": 3.63,
+    "rvol": 1.23,
     "direction": "long",
     "days_ago": 1
    },
@@ -2636,30 +859,30 @@
      "direction": "long",
      "short": false,
      "order_type": "LIMIT",
-     "entry": 5.34,
-     "stop": 5.16,
+     "entry": 42.31,
+     "stop": 41.41,
      "stop_clamped": false,
      "valid": "solo sessione successiva",
-     "risk_per_share": 0.18,
-     "t1": 5.61,
-     "t2": 5.7,
+     "risk_per_share": 0.9,
+     "t1": 43.66,
+     "t2": 44.11,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
-     "resistance": 7.74,
+     "resistance": 46.67,
      "warnings": []
     }
    ],
    "levels": {
-    "ema13": 5.3374,
-    "ema20": 5.282,
-    "sma100": 4.538,
-    "sma200": 4.4297,
-    "high52": 7.735,
-    "low52": 2.92
+    "ema13": 42.3051,
+    "ema20": 42.1055,
+    "sma100": 41.3283,
+    "sma200": 38.3699,
+    "high52": 46.67,
+    "low52": 28.81
    },
    "profile": {
-    "classe": "setup_completo",
-    "classe_motivo": "Nessun pilastro debole: 2 pilastri su 4 sono forti, gli altri sono discreti.",
+    "classe": "solo_osservazione",
+    "classe_motivo": "2 pilastri deboli (catalizzatore, struttura): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
     "conformita_corso": {
      "soddisfatti": 5,
      "totale": 8,
@@ -2669,59 +892,62 @@
      {
       "id": "catalizzatore",
       "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+4,8% · volume 1,9× · ieri",
-      "spiegazione": "Il movimento del catalizzatore è stato di +4,8% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era 1,9 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di ieri: impulso ancora fresco."
+      "stato": "debole",
+      "valore_sintetico": "+3,6% · volume 1,2× · ieri",
+      "spiegazione": "Il movimento del catalizzatore è stato di +3,6% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,2 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di ieri: impulso ancora fresco."
      },
      {
       "id": "struttura",
       "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 5 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (76%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+      "stato": "debole",
+      "valore_sintetico": "pattern no · trend allineato · 4 giorni caldi",
+      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
      },
      {
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
       "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,7 ATR · T2 +6,7% · stop -3,4%",
-      "spiegazione": "La resistenza più vicina (7,74) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,7 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 3,4% del prezzo d'ingresso; al T2 si guadagna circa il 6,7%."
+      "valore_sintetico": "R:R 2,0 · stop 0,7 ATR · T2 +4,3% · stop -2,1%",
+      "spiegazione": "La resistenza più vicina (46,67) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,7 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,1% del prezzo d'ingresso; al T2 si guadagna circa il 4,3%."
      },
      {
       "id": "titolo",
       "titolo": "Titolo",
-      "stato": "discreto",
-      "valore_sintetico": "5,48 USD · float 61 M · 8,4 milioni di €/giorno · ATR 5,0%",
-      "spiegazione": "Il prezzo (5,48 USD) è fuori dal range del corso (15-400 USD): il corso lo considera meno adatto. Float di 61 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 8,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 5,0% del prezzo: oscillazioni giornaliere nella norma."
+      "stato": "forte",
+      "valore_sintetico": "42,37 USD · float 226 M · 140,2 milioni di €/giorno · ATR 3,2%",
+      "spiegazione": "Il prezzo (42,37 USD) è nel range del corso (15-400 USD). Float di 226 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 140,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,2% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (76%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (7,74) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
+     "4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "La resistenza più vicina (46,67) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Float di 61 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 8,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Il prezzo (42,37 USD) è nel range del corso (15-400 USD).",
+     "Float di 226 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 140,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile."
+     "Il volume del giorno del catalizzatore era solo 1,2 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
+     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
+     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito."
     ]
    }
   },
   {
-   "ticker": "SONO",
-   "name": "Sonos, Inc.",
+   "ticker": "TENB",
+   "name": "Tenable Holdings, Inc.",
    "index": "S&P SmallCap 600",
    "currency": "USD",
    "exchange": "NMS",
    "sector": "Technology",
-   "tradingview": "NASDAQ:SONO",
-   "price": 20.88,
-   "atr": 0.9442,
-   "atr_usd": 0.9442,
-   "avg_volume": 1881480,
-   "rvol": 1.62,
+   "tradingview": "NASDAQ:TENB",
+   "bar_date": "2026-12-22",
+   "price": 54.62,
+   "atr": 3.2591,
+   "atr_usd": 3.2591,
+   "avg_volume": 3454465,
+   "rvol": 0.56,
    "cult": false,
    "warnings": [],
    "score": 5,
@@ -2729,148 +955,147 @@
    "filters": {
     "prezzo": {
      "ok": true,
-     "value": 20.88,
+     "value": 54.62,
      "note": "prezzo in USD, range 15-400"
     },
     "gap": {
      "ok": true,
-     "value": 5.35,
-     "note": "catalizzatore del 2026-12-21: gap +1.66%, var +5.35%"
+     "value": 7.83,
+     "note": "catalizzatore del 2026-12-18: gap +4.58%, var +7.83%"
     },
     "float": {
      "ok": true,
-     "value": 97.3,
+     "value": 102.9,
      "note": "milioni di azioni, range 60-400"
     },
     "notizia": {
-     "ok": false,
+     "ok": null,
      "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
+     "note": "verifica notizia su Investing"
     },
     "pattern": {
-     "ok": true,
-     "value": 0.97,
-     "note": "chiusura a 0.97 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+     "ok": false,
+     "value": 0.62,
+     "note": "chiusura a 0.62 del range (>= 0.66: no); ritracciamento oltre 50% del corpo: si"
     },
     "volume": {
-     "ok": false,
-     "value": 1.62,
+     "ok": true,
+     "value": 2.8,
      "note": "RVOL del catalizzatore (soglia 2.0)"
     },
     "spazio": {
      "ok": false,
-     "value": 0.03,
-     "note": "resistenza piu' vicina: high52 20.91, distanza in ATR (soglia 2.0)"
+     "value": 1.26,
+     "note": "resistenza piu' vicina: high52 58.72, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
      "ok": true,
-     "value": 6,
+     "value": 8,
      "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
     }
    },
    "catalyst": {
-    "date": "2026-12-21",
-    "gap_pct": 1.66,
-    "change_pct": 5.35,
-    "rvol": 1.62,
+    "date": "2026-12-18",
+    "gap_pct": 4.58,
+    "change_pct": 7.83,
+    "rvol": 2.8,
     "direction": "long",
-    "days_ago": 0
+    "days_ago": 2
    },
    "setups": [
     {
-     "type": "rottura_massimo",
+     "type": "retest_13ema",
      "direction": "long",
      "short": false,
-     "order_type": "STOP-LIMIT",
-     "entry": 20.96,
-     "limit": 21.05,
-     "stop": 19.96,
-     "stop_clamped": false,
+     "order_type": "LIMIT",
+     "entry": 53.43,
+     "stop": 51.8,
+     "stop_clamped": true,
      "valid": "solo sessione successiva",
-     "risk_per_share": 1.0,
-     "t1": 22.46,
-     "t2": 22.96,
+     "risk_per_share": 1.63,
+     "t1": 55.88,
+     "t2": 56.69,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
-     "resistance": null,
+     "resistance": 58.72,
      "warnings": []
     }
    ],
    "levels": {
-    "ema13": 19.1353,
-    "ema20": 18.8187,
-    "sma100": 16.9895,
-    "sma200": 15.7174,
-    "high52": 20.91,
-    "low52": 12.44
+    "ema13": 53.4328,
+    "ema20": 52.1321,
+    "sma100": 41.5421,
+    "sma200": 33.6549,
+    "high52": 58.72,
+    "low52": 15.73
    },
    "profile": {
-    "classe": "setup_completo",
-    "classe_motivo": "Nessun pilastro debole: 3 pilastri su 4 sono forti, gli altri sono discreti.",
+    "classe": "setup_con_riserve",
+    "classe_motivo": "Un pilastro debole (struttura): il setup c'è ma con una riserva da pesare prima di decidere.",
     "conformita_corso": {
      "soddisfatti": 5,
      "totale": 8,
-     "nd": 0
+     "nd": 1
     },
     "pilastri": [
      {
       "id": "catalizzatore",
       "titolo": "Catalizzatore",
       "stato": "discreto",
-      "valore_sintetico": "+5,3% · volume 1,6× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (+5,3% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,6 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
+      "valore_sintetico": "+7,8% · volume 2,8× · 2 sedute fa",
+      "spiegazione": "Il movimento del catalizzatore è stato ampio (+7,8% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 2,8 volte la media: interesse discreto, non eccezionale. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di 2 sedute fa: impulso ancora fresco."
      },
      {
       "id": "struttura",
       "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 6 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (97%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 6 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+      "stato": "debole",
+      "valore_sintetico": "pattern no · trend allineato · 8 giorni caldi",
+      "spiegazione": "La candela del catalizzatore ha chiuso solo al 62% del range dal lato giusto (serve almeno 66%): la forza non è stata mantenuta fino alla chiusura. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 8 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
      },
      {
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
       "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,1 ATR · T2 +9,5% · stop -4,8%",
-      "spiegazione": "Nessuna resistenza tra l'ingresso e il target: spazio libero verso T2 (2,0 volte il rischio). Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,1 ATR dall'ingresso. Allo stop si perde circa il 4,8% del prezzo d'ingresso; al T2 si guadagna circa il 9,5%."
+      "valore_sintetico": "R:R 2,0 · stop 0,5 ATR · T2 +6,1% · stop -3,1%",
+      "spiegazione": "La resistenza più vicina (58,72) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,5 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 3,1% del prezzo d'ingresso; al T2 si guadagna circa il 6,1%."
      },
      {
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "20,88 USD · float 97 M · 36,7 milioni di €/giorno · ATR 4,5%",
-      "spiegazione": "Il prezzo (20,88 USD) è nel range del corso (15-400 USD). Float di 97 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 36,7 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,5% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "54,62 USD · float 103 M · 176,3 milioni di €/giorno · ATR 6,0%",
+      "spiegazione": "Il prezzo (54,62 USD) è nel range del corso (15-400 USD). Float di 103 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 176,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 6,0% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (+5,3% in rialzo): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (97%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
+     "Il movimento del catalizzatore è stato ampio (+7,8% in rialzo): il mercato ha reagito con decisione.",
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "6 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "Nessuna resistenza tra l'ingresso e il target: spazio libero verso T2 (2,0 volte il rischio).",
+     "8 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "La resistenza più vicina (58,72) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (20,88 USD) è nel range del corso (15-400 USD).",
-     "Float di 97 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 36,7 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Il prezzo (54,62 USD) è nel range del corso (15-400 USD).",
+     "Float di 103 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 176,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile."
+     "La candela del catalizzatore ha chiuso solo al 62% del range dal lato giusto (serve almeno 66%): la forza non è stata mantenuta fino alla chiusura."
     ]
    }
   },
   {
-   "ticker": "SPXC",
-   "name": "SPX Technologies, Inc.",
-   "index": "S&P MidCap 400",
+   "ticker": "YOU",
+   "name": "Clear Secure, Inc.",
+   "index": "S&P SmallCap 600",
    "currency": "USD",
    "exchange": "NYQ",
-   "sector": "Industrials",
-   "tradingview": "NYSE:SPXC",
-   "price": 159.58,
-   "atr": 6.161,
-   "atr_usd": 6.161,
-   "avg_volume": 597085,
-   "rvol": 1.85,
+   "sector": "Technology",
+   "tradingview": "NYSE:YOU",
+   "bar_date": "2026-12-22",
+   "price": 56.28,
+   "atr": 3.1253,
+   "atr_usd": 3.1253,
+   "avg_volume": 1853765,
+   "rvol": 1.47,
    "cult": false,
    "warnings": [],
    "score": 5,
@@ -2878,17 +1103,17 @@
    "filters": {
     "prezzo": {
      "ok": true,
-     "value": 159.58,
+     "value": 56.28,
      "note": "prezzo in USD, range 15-400"
     },
     "gap": {
      "ok": true,
-     "value": 5.17,
-     "note": "catalizzatore del 2026-12-21: gap +2.45%, var +5.17%"
+     "value": 4.14,
+     "note": "catalizzatore del 2026-12-21: gap +2.70%, var +4.14%"
     },
     "float": {
-     "ok": false,
-     "value": 49.0,
+     "ok": true,
+     "value": 89.3,
      "note": "milioni di azioni, range 60-400"
     },
     "notizia": {
@@ -2897,65 +1122,64 @@
      "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
     },
     "pattern": {
-     "ok": true,
-     "value": 0.86,
-     "note": "chiusura a 0.86 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+     "ok": false,
+     "value": 0.99,
+     "note": "chiusura a 0.99 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: si"
     },
     "volume": {
      "ok": false,
-     "value": 1.85,
+     "value": 0.97,
      "note": "RVOL del catalizzatore (soglia 2.0)"
     },
     "spazio": {
      "ok": true,
-     "value": 2.19,
-     "note": "resistenza piu' vicina: sma100 173.06, distanza in ATR (soglia 2.0)"
+     "value": 4.09,
+     "note": "resistenza piu' vicina: high52 69.07, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
      "ok": true,
-     "value": 5,
+     "value": 11,
      "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
     }
    },
    "catalyst": {
     "date": "2026-12-21",
-    "gap_pct": 2.45,
-    "change_pct": 5.17,
-    "rvol": 1.85,
+    "gap_pct": 2.7,
+    "change_pct": 4.14,
+    "rvol": 0.97,
     "direction": "long",
-    "days_ago": 0
+    "days_ago": 1
    },
    "setups": [
     {
-     "type": "rottura_massimo",
+     "type": "retest_13ema",
      "direction": "long",
      "short": false,
-     "order_type": "STOP-LIMIT",
-     "entry": 160.56,
-     "limit": 161.17,
-     "stop": 155.14,
+     "order_type": "LIMIT",
+     "entry": 54.65,
+     "stop": 51.68,
      "stop_clamped": false,
      "valid": "solo sessione successiva",
-     "risk_per_share": 5.42,
-     "t1": 168.69,
-     "t2": 171.4,
+     "risk_per_share": 2.97,
+     "t1": 59.1,
+     "t2": 60.59,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
-     "resistance": 173.06,
+     "resistance": 69.07,
      "warnings": []
     }
    ],
    "levels": {
-    "ema13": 148.23,
-    "ema20": 147.9985,
-    "sma100": 173.0603,
-    "sma200": 194.1423,
-    "high52": 251.08,
-    "low52": 135.55
+    "ema13": 54.6458,
+    "ema20": 54.4017,
+    "sma100": 48.016,
+    "sma200": 50.8995,
+    "high52": 69.07,
+    "low52": 30.98
    },
    "profile": {
     "classe": "solo_osservazione",
-    "classe_motivo": "2 pilastri deboli (struttura, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
+    "classe_motivo": "2 pilastri deboli (catalizzatore, struttura): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
     "conformita_corso": {
      "soddisfatti": 5,
      "totale": 8,
@@ -2965,344 +1189,45 @@
      {
       "id": "catalizzatore",
       "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+5,2% · volume 1,9× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (+5,2% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,9 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
+      "stato": "debole",
+      "valore_sintetico": "+4,1% · volume 1,0× · ieri",
+      "spiegazione": "Il movimento del catalizzatore è stato di +4,1% in rialzo: sufficiente a qualificarlo, ma sotto il 5% che lo renderebbe forte. Il volume del giorno del catalizzatore era solo 1,0 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di ieri: impulso ancora fresco."
      },
      {
       "id": "struttura",
       "titolo": "Struttura",
       "stato": "debole",
-      "valore_sintetico": "pattern ok · contro SMA200 · 5 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (86%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Il prezzo è sotto la media a 200 sedute (194,14): si opera contro il trend di fondo. 5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+      "valore_sintetico": "pattern no · trend allineato · 11 giorni caldi",
+      "spiegazione": "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 11 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
      },
      {
       "id": "rischio_rendimento",
       "titolo": "Rischio/rendimento",
       "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 0,9 ATR · T2 +6,8% · stop -3,4%",
-      "spiegazione": "La resistenza più vicina (173,06) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 0,9 ATR dall'ingresso. Allo stop si perde circa il 3,4% del prezzo d'ingresso; al T2 si guadagna circa il 6,8%."
+      "valore_sintetico": "R:R 2,0 · stop 1,0 ATR · T2 +10,9% · stop -5,4%",
+      "spiegazione": "La resistenza più vicina (69,07) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,0 ATR dall'ingresso. Allo stop si perde circa il 5,4% del prezzo d'ingresso; al T2 si guadagna circa il 10,9%."
      },
      {
       "id": "titolo",
       "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "159,58 USD · float 49 M · 89,0 milioni di €/giorno · ATR 3,9%",
-      "spiegazione": "Il prezzo (159,58 USD) è nel range del corso (15-400 USD). Float di 49 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 89,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,9% del prezzo: oscillazioni giornaliere nella norma."
+      "stato": "forte",
+      "valore_sintetico": "56,28 USD · float 89 M · 97,5 milioni di €/giorno · ATR 5,6%",
+      "spiegazione": "Il prezzo (56,28 USD) è nel range del corso (15-400 USD). Float di 89 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 97,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 5,6% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (+5,2% in rialzo): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (86%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
-     "5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (173,06) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (159,58 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 89,0 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Il prezzo è sotto la media a 200 sedute (194,14): si opera contro il trend di fondo.",
-     "Float di 49 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "STAA",
-   "name": "STAAR Surgical Company",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NGM",
-   "sector": "Healthcare",
-   "tradingview": "NASDAQ:STAA",
-   "price": 25.64,
-   "atr": 1.0529,
-   "atr_usd": 1.0529,
-   "avg_volume": 448800,
-   "rvol": 1.61,
-   "cult": false,
-   "warnings": [
-    "settore Healthcare: il corso invita a diffidare (p.17)"
-   ],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 25.64,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 7.28,
-     "note": "catalizzatore del 2026-12-21: gap +0.13%, var +7.28%"
-    },
-    "float": {
-     "ok": false,
-     "value": 25.5,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.79,
-     "note": "chiusura a 0.79 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.61,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 9.72,
-     "note": "resistenza piu' vicina: high52 35.87, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 3,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-21",
-    "gap_pct": 0.13,
-    "change_pct": 7.28,
-    "rvol": 1.61,
-    "direction": "long",
-    "days_ago": 0
-   },
-   "setups": [
-    {
-     "type": "rottura_massimo",
-     "direction": "long",
-     "short": false,
-     "order_type": "STOP-LIMIT",
-     "entry": 26.15,
-     "limit": 26.26,
-     "stop": 24.57,
-     "stop_clamped": true,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 1.58,
-     "t1": 28.52,
-     "t2": 29.31,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 35.87,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 24.6014,
-    "ema20": 24.6573,
-    "sma100": 23.6479,
-    "sma200": 24.7282,
-    "high52": 35.87,
-    "low52": 15.59
-   },
-   "profile": {
-    "classe": "setup_con_riserve",
-    "classe_motivo": "Un pilastro debole (titolo): il setup c'è ma con una riserva da pesare prima di decidere.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+7,3% · volume 1,6× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (+7,3% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,6 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "discreto",
-      "valore_sintetico": "pattern ok · trend parziale · 3 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (79%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Le medie (EMA13, EMA20, SMA200) non sono tutte in ordine nella direzione del trade: il trend è meno pulito. 3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,5 ATR · T2 +12,1% · stop -6,0%",
-      "spiegazione": "La resistenza più vicina (35,87) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,5 ATR dall'ingresso. Stop ampio: ogni azione rischia di più, quindi a parità di euro comprerai meno azioni. Allo stop si perde circa il 6,0% del prezzo d'ingresso; al T2 si guadagna circa il 12,1%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "25,64 USD · float 26 M · 10,7 milioni di €/giorno · ATR 4,1%",
-      "spiegazione": "Il prezzo (25,64 USD) è nel range del corso (15-400 USD). Float di 26 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 10,7 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,1% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (+7,3% in rialzo): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (79%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
-     "3 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (35,87) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
-     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (25,64 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 10,7 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
-    ],
-    "punti_deboli": [
-     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Float di 26 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
-    ]
-   }
-  },
-  {
-   "ticker": "VSEC",
-   "name": "VSE Corporation",
-   "index": "S&P SmallCap 600",
-   "currency": "USD",
-   "exchange": "NMS",
-   "sector": "Industrials",
-   "tradingview": "NASDAQ:VSEC",
-   "price": 206.54,
-   "atr": 10.0752,
-   "atr_usd": 10.0752,
-   "avg_volume": 433595,
-   "rvol": 1.57,
-   "cult": false,
-   "warnings": [],
-   "score": 5,
-   "grade": "B",
-   "filters": {
-    "prezzo": {
-     "ok": true,
-     "value": 206.54,
-     "note": "prezzo in USD, range 15-400"
-    },
-    "gap": {
-     "ok": true,
-     "value": 5.58,
-     "note": "catalizzatore del 2026-12-21: gap +1.21%, var +5.58%"
-    },
-    "float": {
-     "ok": false,
-     "value": 20.4,
-     "note": "milioni di azioni, range 60-400"
-    },
-    "notizia": {
-     "ok": false,
-     "value": null,
-     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
-    },
-    "pattern": {
-     "ok": true,
-     "value": 0.9,
-     "note": "chiusura a 0.90 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
-    },
-    "volume": {
-     "ok": false,
-     "value": 1.57,
-     "note": "RVOL del catalizzatore (soglia 2.0)"
-    },
-    "spazio": {
-     "ok": true,
-     "value": 4.1,
-     "note": "resistenza piu' vicina: high52 247.85, distanza in ATR (soglia 2.0)"
-    },
-    "giorni_caldi": {
-     "ok": true,
-     "value": 7,
-     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
-    }
-   },
-   "catalyst": {
-    "date": "2026-12-21",
-    "gap_pct": 1.21,
-    "change_pct": 5.58,
-    "rvol": 1.57,
-    "direction": "long",
-    "days_ago": 0
-   },
-   "setups": [
-    {
-     "type": "rottura_massimo",
-     "direction": "long",
-     "short": false,
-     "order_type": "STOP-LIMIT",
-     "entry": 208.19,
-     "limit": 209.2,
-     "stop": 196.0,
-     "stop_clamped": false,
-     "valid": "solo sessione successiva",
-     "risk_per_share": 12.19,
-     "t1": 226.48,
-     "t2": 232.57,
-     "rr_t2": 2.0,
-     "rr_realistico": 2.0,
-     "resistance": 247.85,
-     "warnings": []
-    }
-   ],
-   "levels": {
-    "ema13": 189.5307,
-    "ema20": 186.942,
-    "sma100": 186.9466,
-    "sma200": 190.6838,
-    "high52": 247.85,
-    "low52": 138.85
-   },
-   "profile": {
-    "classe": "setup_con_riserve",
-    "classe_motivo": "Un pilastro debole (titolo): il setup c'è ma con una riserva da pesare prima di decidere.",
-    "conformita_corso": {
-     "soddisfatti": 5,
-     "totale": 8,
-     "nd": 0
-    },
-    "pilastri": [
-     {
-      "id": "catalizzatore",
-      "titolo": "Catalizzatore",
-      "stato": "discreto",
-      "valore_sintetico": "+5,6% · volume 1,6× · oggi",
-      "spiegazione": "Il movimento del catalizzatore è stato ampio (+5,6% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 1,6 volte la media: interesse discreto, non eccezionale. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di oggi: impulso ancora fresco."
-     },
-     {
-      "id": "struttura",
-      "titolo": "Struttura",
-      "stato": "forte",
-      "valore_sintetico": "pattern ok · trend allineato · 7 giorni caldi",
-      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (90%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade. 7 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
-     },
-     {
-      "id": "rischio_rendimento",
-      "titolo": "Rischio/rendimento",
-      "stato": "forte",
-      "valore_sintetico": "R:R 2,0 · stop 1,2 ATR · T2 +11,7% · stop -5,9%",
-      "spiegazione": "La resistenza più vicina (247,85) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,2 ATR dall'ingresso. Allo stop si perde circa il 5,9% del prezzo d'ingresso; al T2 si guadagna circa il 11,7%."
-     },
-     {
-      "id": "titolo",
-      "titolo": "Titolo",
-      "stato": "debole",
-      "valore_sintetico": "206,54 USD · float 20 M · 83,6 milioni di €/giorno · ATR 4,9%",
-      "spiegazione": "Il prezzo (206,54 USD) è nel range del corso (15-400 USD). Float di 20 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 83,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,9% del prezzo: oscillazioni giornaliere nella norma."
-     }
-    ],
-    "punti_forza": [
-     "Il movimento del catalizzatore è stato ampio (+5,6% in rialzo): il mercato ha reagito con decisione.",
-     "La candela del catalizzatore ha chiuso nella parte alta del suo range (90%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da rialzo: il trend di fondo aiuta il trade.",
-     "7 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
-     "La resistenza più vicina (247,85) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
+     "11 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "La resistenza più vicina (69,07) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (206,54 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 83,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Il prezzo (56,28 USD) è nel range del corso (15-400 USD).",
+     "Float di 89 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 97,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
+     "Il volume del giorno del catalizzatore era solo 1,0 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
-     "Float di 20 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
+     "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito."
     ]
    }
   }
