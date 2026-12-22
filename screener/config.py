@@ -31,6 +31,7 @@ DEFAULTS: dict = {
         "rischio_rendimento": {"forte_rr": 2.0, "debole_rr": 1.5},
         "titolo": {"liquidita_min_eur": 1_000_000, "atr_pct_range": [1.0, 8.0]},
     },
+    "simulator": {"max_sedute": 10},
     "output": {"min_score": 5, "min_prefilter_score": 3, "grades": {8: "A+", 7: "A", 6: "A-", 5: "B"}},
 }
 

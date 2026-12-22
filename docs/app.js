@@ -458,6 +458,7 @@ function bindSettings() {
 (async function init() {
   document.getElementById("demo-banner").hidden = !IS_DEMO;
   bindSettings();
+  if (location.hash === "#impostazioni") document.getElementById("settings").open = true;
   await loadData();
   renderAll();
   window.__screener = { state }; // utile per verifiche manuali

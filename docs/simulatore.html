@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Simulatore – Screener swing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sim">
+<header class="top">
+  <div class="top-row">
+    <h1>Simulatore</h1>
+    <nav class="nav"><a class="navlink" href="index.html">Scansioni</a><a class="navlink" href="guida.html#simulatore-storico">Guida</a></nav>
+  </div>
+  <p class="sub">Le stesse regole delle scansioni, messe alla prova: sul passato e sui segnali di ogni giorno. Non è una raccomandazione.</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist" aria-label="Tipo di prova">
+    <button type="button" role="tab" id="tab-backtest" aria-controls="view" aria-selected="true">Backtest storico</button>
+    <button type="button" role="tab" id="tab-diario" aria-controls="view" aria-selected="false" tabindex="-1">Prova in tempo reale</button>
+  </div>
+
+  <section class="panel filters" aria-label="Filtri">
+    <label>Regione<select id="f-region"><option value="">Tutte</option><option value="asia">Asia</option><option value="europe">Europa</option><option value="us">USA</option></select></label>
+    <label>Setup<select id="f-setup"><option value="">Tutti</option><option value="retest_13ema">Retest 13EMA</option><option value="rottura_massimo">Rottura massimo</option></select></label>
+    <label>Direzione<select id="f-dir"><option value="">Long e short</option><option value="long">Solo long</option><option value="short">Solo short</option></select></label>
+    <label>Classe<select id="f-class"><option value="">Tutte</option><option value="setup_completo">Setup completo</option><option value="setup_con_riserve">Setup con riserve</option><option value="solo_osservazione">Solo osservazione</option></select></label>
+    <label>Periodo (data del segnale)<select id="f-period"><option value="">Tutto</option></select></label>
+    <label>Importo per trade (€)<input id="f-amount" type="number" min="0" step="any" inputmode="decimal"></label>
+  </section>
+  <p id="feeline" class="hint"></p>
+
+  <div id="view" role="tabpanel" aria-labelledby="tab-backtest">
+    <p id="meta" class="count"></p>
+    <p id="status" class="empty" role="status">Caricamento dei dati…</p>
+    <div id="content" hidden>
+      <section class="panel" aria-labelledby="h-sum">
+        <h2 id="h-sum">In sintesi</h2>
+        <p id="summary" class="summary"></p>
+        <p id="verdict" class="verdict"></p>
+        <p id="smallwarn" class="info" hidden></p>
+        <dl id="tiles" class="tiles"></dl>
+        <p id="outcomes" class="hint"></p>
+      </section>
+      <section class="panel" aria-labelledby="h-curve">
+        <h2 id="h-curve">Risultati cumulati in R <a class="help" href="guida.html#g-drawdown" title="Spiegazione nella guida: R e drawdown" aria-label="Spiegazione nella guida: R e drawdown">?</a></h2>
+        <p class="hint">Somma dei risultati di tutti i trade chiusi, in ordine di uscita, come se avessi preso ogni segnale rischiando sempre la stessa cifra. Sotto: la discesa dal massimo precedente (drawdown).</p>
+        <div id="chart" class="chart"></div>
+        <details class="scen-box"><summary>Mostra i dati in tabella (per mese)</summary><div id="curve-table" class="scroll"></div></details>
+      </section>
+      <section class="panel" aria-labelledby="h-class">
+        <h2 id="h-class">La classificazione funziona? <a class="help" href="guida.html#classe" title="Spiegazione nella guida: classe e pilastri" aria-label="Spiegazione nella guida: classe e pilastri">?</a></h2>
+        <p id="classverdict" class="verdict"></p>
+        <p class="hint">R medio = aspettativa per trade. L'intervallo 95% dice quanto il numero è incerto: se due intervalli si sovrappongono, la differenza può essere dovuta al caso.</p>
+        <div id="breakdowns"></div>
+      </section>
+      <section class="panel" aria-labelledby="h-list">
+        <h2 id="h-list">Elenco dei trade</h2>
+        <p id="listnote" class="hint"></p>
+        <ul id="trades" class="trades"></ul>
+      </section>
+    </div>
+    <section class="panel">
+      <details id="limits" open>
+        <summary>Come leggere questi numeri e i limiti del backtest</summary>
+        <ul>
+          <li><b>R</b> è il risultato in multipli del rischio iniziale: +1 R = hai guadagnato quanto rischiavi, −1 R = hai perso quanto rischiavi. Non dipende da quanto investi.</li>
+          <li><b>Liste di oggi.</b> Il passato è simulato sui titoli che sono negli indici <em>adesso</em>: chi è fallito, è stato tolto o è crollato non c'è. I risultati storici sono quindi probabilmente più belli del vero (bias di sopravvivenza).</li>
+          <li><b>Float attuale.</b> Del float e dei frazionamenti si conosce solo il valore di oggi; la notizia è approssimata con le date degli earnings, quando Yahoo le fornisce.</li>
+          <li><b>Barre giornaliere.</b> Se in un giorno vengono toccati sia stop sia target si assume prima lo stop (prudente). Nel giorno d'ingresso l'ordine reale dei prezzi non è noto: in qualche caso il risultato può risultare migliore o peggiore del vero.</li>
+          <li><b>Costi.</b> Nessuno scivolamento oltre a quello modellato (gap), niente spread, tasse, cambio valuta, costi di prestito per gli short. In Giappone e Hong Kong molti titoli si comprano solo a lotti (es. 100 azioni): qui il limite è ignorato.</li>
+          <li><b>Segnali indipendenti.</b> Si contano tutti i segnali, senza limiti di capitale né di posizioni aperte: con pochi soldi ne avresti presi solo alcuni, con risultati diversi. Segnali dello stesso periodo si assomigliano, quindi l'incertezza vera è <em>maggiore</em> dell'intervallo mostrato.</li>
+          <li><b>Prova in tempo reale.</b> Non può essere influenzata dal futuro, ma è partita da poco: servono almeno 30 trade chiusi prima di trarre conclusioni, meglio molti di più.</li>
+          <li><b>I risultati passati non garantiscono quelli futuri.</b></li>
+        </ul>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer>Strumento di studio personale, non è una raccomandazione di investimento. · <a href="guida.html#simulatore-storico">Come funziona il simulatore</a></footer>
+<script src="money.js"></script>
+<script src="simstats.js"></script>
+<script src="simulatore.js"></script>
+</body>
+</html>

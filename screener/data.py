@@ -59,8 +59,9 @@ def split_download(raw: pd.DataFrame, tickers: list[str]) -> dict[str, pd.DataFr
     return out
 
 
-def download_ohlcv(tickers: list[str], cfg: dict, log=print) -> tuple[dict[str, pd.DataFrame], list[str]]:
-    """Scarica 2 anni di dati giornalieri a lotti. Ritorna (dati per ticker, errori)."""
+def download_ohlcv(tickers: list[str], cfg: dict, log=print, period: str | None = "2y",
+                   start: str | None = None) -> tuple[dict[str, pd.DataFrame], list[str]]:
+    """Scarica dati giornalieri a lotti (default 2 anni; con `start` da quella data). Ritorna (dati, errori)."""
     import yfinance as yf
 
     dc = cfg["data"]
@@ -72,7 +73,8 @@ def download_ohlcv(tickers: list[str], cfg: dict, log=print) -> tuple[dict[str, 
         got = None
         for attempt in range(dc["retries"]):
             try:
-                raw = yf.download(batch, period="2y", interval="1d", auto_adjust=False, group_by="ticker",
+                span = {"start": start} if start else {"period": period}
+                raw = yf.download(batch, **span, interval="1d", auto_adjust=False, group_by="ticker",
                                   threads=True, progress=False, timeout=30)
                 got = split_download(raw, batch)
                 if got:
@@ -123,7 +125,7 @@ def download_fx(log=print) -> dict[str, float]:
     return rates
 
 
-def _fetch_one(ticker: str) -> dict:
+def _fetch_one(ticker: str, earnings_limit: int = 16) -> dict:
     import yfinance as yf
 
     t = yf.Ticker(ticker)
@@ -138,7 +140,7 @@ def _fetch_one(ticker: str) -> dict:
         pass
     dates: list[str] | None = None
     try:
-        ed = t.get_earnings_dates(limit=16)
+        ed = t.get_earnings_dates(limit=earnings_limit)
         if ed is not None and len(ed):
             dates = sorted({pd.Timestamp(i).tz_localize(None).strftime("%Y-%m-%d") if pd.Timestamp(i).tzinfo
                             else pd.Timestamp(i).strftime("%Y-%m-%d") for i in ed.index})
@@ -169,3 +171,22 @@ def fetch_fundamentals(tickers: list[str], cfg: dict, log=print) -> dict[str, di
             log(f"  fondamentali non disponibili: {t}")
     ex.shutdown(wait=False, cancel_futures=True)
     return res
+
+
+def drop_incomplete(data: dict[str, pd.DataFrame], last_complete) -> tuple[dict[str, pd.DataFrame], int]:
+    """Toglie le barre successive a `last_complete` (seduta ancora in corso, es. scansione lanciata a mano
+    durante il giorno). Restituisce i dati e quanti ticker avevano una barra parziale."""
+    out, n = {}, 0
+    cutoff = pd.Timestamp(last_complete)
+    for t, df in data.items():
+        if df is None or df.empty:
+            out[t] = df
+            continue
+        idx = pd.DatetimeIndex(df.index)
+        if idx.tz is not None:
+            idx = idx.tz_localize(None)
+        keep = idx.normalize() <= cutoff
+        if not keep.all():
+            n += 1
+        out[t] = df[keep]
+    return out, n

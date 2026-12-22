@@ -90,6 +90,9 @@
    ]
   }
  },
+ "simulator": {
+  "max_sedute": 10
+ },
  "output": {
   "min_score": 5,
   "min_prefilter_score": 3,

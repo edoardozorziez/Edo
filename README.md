@@ -47,6 +47,17 @@ Mostra azioni (intere), perdita allo stop, commissioni, guadagni netti a T1/T2 e
 *Rottura massimo* (STOP-LIMIT sopra il massimo di oggi, p.61). Target a 1,5R e 2R (p.114-119). L'ordine vale per la sola
 sessione successiva. Specifica completa: [`SPEC.md`](SPEC.md).
 
+## Simulatore (v3)
+
+Pagina `docs/simulatore.html`: **backtest storico** e **prova in tempo reale** (diario), stesse regole dello scan e stesso
+motore di esecuzione (`screener/simulator.py`). Il workflow `backtest.yml` gira a mano o il 1° del mese; il diario si
+aggiorna a ogni scansione (`docs/data/journal.json`). Formati e regole in [`SPEC.md`](SPEC.md).
+
+```bash
+python backtest.py --region europe --anni 3      # asia | europe | us | all; --max-ticker 30 per una prova
+python -m screener.journal --region europe       # aggiorna il diario dall'ultimo JSON di scansione
+```
+
 ## Attivare GitHub Pages
 
 1. Pubblica il repository su GitHub.
@@ -64,7 +75,7 @@ python scan.py --region us            # asia | europe | us | all
 python scan.py --offline-demo         # dati sintetici -> docs/data/demo.json, nessuna rete
 python update_universe.py             # rigenera config/universe/*.csv da Wikipedia
 pytest                                # test Python (dati sintetici, nessuna rete)
-node --test tests/js/                 # test dei calcoli di denaro (docs/money.js), nessuna dipendenza
+node --test tests/js/                 # test di docs/money.js e docs/simstats.js, nessuna dipendenza
 cd docs && python -m http.server      # poi apri http://localhost:8000/?demo=1
 ```
 

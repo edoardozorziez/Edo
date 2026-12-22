@@ -58,6 +58,10 @@ setups:
     t2_r: 2.0
     rr_realistico_min: 1.5
 
+# Simulatore (v3): backtest e diario della prova in tempo reale
+simulator:
+  max_sedute: 10             # dopo N sedute di detenzione si esce alla chiusura ("tempo scaduto")
+
 output:
   min_score: 5               # nel JSON solo titoli con score >= min_score e almeno un setup
   min_prefilter_score: 3     # score tecnico minimo per scaricare i fondamentali

@@ -75,6 +75,14 @@ def _ok(x) -> bool:
     return x is not None and not (isinstance(x, float) and np.isnan(x))
 
 
+def catalyst_mask(gap: np.ndarray, chg: np.ndarray, cfg: dict) -> np.ndarray:
+    """Sedute che qualificano come catalizzatore: |gap%| o |var%| >= soglia (NaN -> False)."""
+    thr = cfg["catalyst"]["threshold_pct"] - 1e-9   # tolleranza per l'arrotondamento in virgola mobile
+    with np.errstate(invalid="ignore"):
+        m = (np.abs(gap) >= thr) | (np.abs(chg) >= thr)
+    return m & ~np.isnan(gap) & ~np.isnan(chg)
+
+
 def find_catalyst(ind: pd.DataFrame, cfg: dict) -> dict | None:
     """Fra le ultime `lookback` sessioni: quelle con |gap%| o |var%| >= soglia; se piu' d'una vince
     |gap| maggiore (a parita' la piu' recente). Direzione = segno del gap se supera la soglia, altrimenti
@@ -84,9 +92,7 @@ def find_catalyst(ind: pd.DataFrame, cfg: dict) -> dict | None:
     start = max(1, n - cfg["catalyst"]["lookback"])
     gap = ind["gap_pct"].to_numpy()
     chg = ind["chg_pct"].to_numpy()
-    cand = [i for i in range(start, n)
-            if (abs(gap[i]) >= thr) or (abs(chg[i]) >= thr)]
-    cand = [i for i in cand if not (np.isnan(gap[i]) or np.isnan(chg[i]))]
+    cand = [start + int(i) for i in np.flatnonzero(catalyst_mask(gap[start:n], chg[start:n], cfg))]
     if not cand:
         return None
     i = cand[0] if len(cand) == 1 else max(cand, key=lambda j: (abs(gap[j]), j))

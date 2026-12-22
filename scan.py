@@ -33,7 +33,7 @@ def write_settings(cfg: dict, out_dir: Path = OUT_DIR) -> Path:
     return path
 
 
-def scan_region(region: str, cfg: dict, out_dir: Path = OUT_DIR) -> dict:
+def scan_region(region: str, cfg: dict, out_dir: Path = OUT_DIR, journal: bool = True) -> dict:
     from screener.data import download_fx, download_ohlcv, fetch_fundamentals
     from screener.pipeline import run_region
     from screener.report import fx_tables, validate_payload
@@ -44,6 +44,12 @@ def scan_region(region: str, cfg: dict, out_dir: Path = OUT_DIR) -> dict:
     uni = load_universe(region)
     print(f"[{region}] {len(uni)} ticker; download prezzi...")
     data, errors = download_ohlcv(uni["ticker"].tolist(), cfg)
+    from datetime import datetime, timezone
+    from screener.data import drop_incomplete
+    from screener.journal import last_complete_date
+    data, partial = drop_incomplete(data, last_complete_date(region, datetime.now(timezone.utc)))
+    if partial:
+        print(f"[{region}] seduta ancora aperta: ignorata la barra di oggi per {partial} ticker")
     rates = download_fx()
     fx_usd, fx_eur = fx_tables(rates)
     if "EUR" not in fx_usd:
@@ -60,6 +66,13 @@ def scan_region(region: str, cfg: dict, out_dir: Path = OUT_DIR) -> dict:
     m = payload["meta"]
     print(f"[{region}] scritto {region}.json: universo {m['universe']}, scaricati {m['downloaded']}, "
           f"scartati {m['skipped']}, pre-candidati {m['prefiltered']}, risultati {m['results']}")
+    if journal:
+        from screener.journal import run as update_journal
+
+        try:        # il diario non deve mai far fallire la scansione
+            update_journal(region, cfg, data=data, out_dir=out_dir)
+        except Exception as e:
+            print(f"[{region}] diario non aggiornato: {type(e).__name__}: {e}", file=sys.stderr)
     return payload
 
 
@@ -84,6 +97,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--region", choices=["asia", "europe", "us", "all"])
     ap.add_argument("--offline-demo", action="store_true", help="genera docs/data/demo.json con dati sintetici")
+    ap.add_argument("--no-journal", action="store_true", help="non aggiornare il diario della prova in tempo reale")
     ap.add_argument("--config", help="percorso di un settings.yaml alternativo")
     a = ap.parse_args(argv)
     cfg = load_settings(a.config)
@@ -96,7 +110,7 @@ def main(argv=None) -> int:
     failures = 0
     for r in regions:
         try:
-            p = scan_region(r, cfg)
+            p = scan_region(r, cfg, journal=not a.no_journal)
             if not p["meta"]["downloaded"]:
                 failures += 1
         except Exception as e:

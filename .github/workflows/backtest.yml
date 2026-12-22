@@ -1,0 +1,70 @@
+name: backtest
+
+on:
+  schedule:
+    - cron: "17 0 1 * *"      # il 1° del mese, lontano dagli orari delle scansioni
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Regione da simulare"
+        type: choice
+        default: all
+        options: [all, asia, europe, us]
+      anni:
+        description: "Anni di storia"
+        type: string
+        default: "3"
+
+# stesso gruppo della scansione: i commit di docs/data non si accavallano
+concurrency:
+  group: scan-commit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Backtest
+        env:
+          REGION: ${{ inputs.region || 'all' }}
+          ANNI: ${{ inputs.anni || '3' }}
+        run: python backtest.py --region "$REGION" --anni "$ANNI"
+
+      - name: Commit dei risultati (con retry su conflitti)
+        env:
+          REGION: ${{ inputs.region || 'all' }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/backtest
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare"
+            exit 0
+          fi
+          git commit -m "data: backtest ${REGION} $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              exit 0
+            fi
+            echo "Tentativo $i fallito, riprovo..."
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "Push non riuscito dopo 5 tentativi" >&2
+          exit 1

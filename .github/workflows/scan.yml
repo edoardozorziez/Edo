@@ -27,6 +27,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # punta del ramo al momento dell'esecuzione (non del momento in cui e' stato messo in coda):
+          # il diario va aggiornato sull'ultima versione committata
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -51,7 +55,11 @@ jobs:
           echo "Regione: $r"
 
       - name: Scansione
-        run: python scan.py --region "${{ steps.region.outputs.region }}"
+        run: python scan.py --region "${{ steps.region.outputs.region }}" --no-journal
+
+      - name: Diario della prova in tempo reale
+        continue-on-error: true      # un errore qui non deve impedire il commit della scansione
+        run: python -m screener.journal --region "${{ steps.region.outputs.region }}"
 
       - name: Commit dei dati (con retry su conflitti)
         env:

@@ -175,3 +175,109 @@ Le SOGLIE numeriche nella guida non vanno scritte a mano: lo scan scrive `docs/d
 effettive di config/settings.yaml) e la guida le inserisce negli elementi con `data-soglia="chiave.percorso"`.
 Nella pagina principale ogni etichetta tecnica (nome filtro, pilastro, setup, R:R, ATR, RVOL…) ha un piccolo link "?"
 alla voce della guida.
+
+---
+
+# v3 – Simulatore: dare credito alla strategia (dic 2026)
+
+Due strumenti complementari, stesso motore di esecuzione (`screener/simulator.py`, funzioni pure, testate):
+1. **Backtest storico** – applica OGGI le stesse regole (stessi `filters.py`, `setups.py`, `profile.py`, nessuna copia
+   della logica) a ogni seduta degli ultimi anni, giorno per giorno, usando solo i dati disponibili fino a quel giorno.
+2. **Prova in tempo reale (paper trading)** – ogni segnale pubblicato dallo scan viene registrato in un diario e,
+   seduta dopo seduta, il motore registra cosa sarebbe successo. Nessun dato futuro può influenzarlo: è la prova più onesta.
+
+## Motore di esecuzione su barre giornaliere (long; short simmetrico)
+Il segnale nasce alla chiusura del giorno S; l'ordine vale solo per la seduta S+1 (come nella pagina).
+- **LIMIT** (retest 13EMA): eseguito se Low(S+1) ≤ ingresso; prezzo = min(ingresso, Open(S+1)).
+- **STOP-LIMIT** (rottura massimo): attivato se High(S+1) ≥ trigger; se Open(S+1) > limite → NON eseguito
+  ("gap oltre il limite"); altrimenti prezzo = max(trigger, Open(S+1)) se ≤ limite.
+- Non eseguito → esito "non eseguito" (conta nel tasso di esecuzione, non nei risultati).
+- Dopo l'ingresso, ogni seduta (incluso il giorno di ingresso):
+  - se Open oltre lo stop → uscita all'Open (gap);
+  - se nella stessa barra sono toccati sia lo stop sia un target → si assume PRIMA LO STOP (ipotesi prudente);
+  - T1 toccato → esce metà posizione a T1, stop della metà restante spostato al prezzo di ingresso (pareggio);
+  - T2 toccato → esce il resto a T2;
+  - dopo `max_sedute` (default 10, config `simulator.max_sedute`) → uscita alla chiusura ("tempo scaduto").
+  Nel giorno di ingresso con LIMIT, T1/T2 contano solo se l'Open non li aveva già superati (prudente).
+- Risultato in **R** (multipli del rischio iniziale, indipendente dal capitale) per la posizione intera:
+  R = 0,5·R_metà1 + 0,5·R_metà2. Più: sedute di detenzione, motivo uscita, MFE/MAE in R.
+- Simulazione in € (solo nella pagina, con money.js): importo per trade + commissioni per regione dalle impostazioni
+  (3 ordini se T1 è toccato: ingresso, metà a T1, resto).
+
+## Backtest storico (`backtest.py --region … --anni 3`)
+- Dati: 5 anni di OHLCV (servono 200+ barre di riscaldamento), stesse liste titoli attuali.
+- Per efficienza: indicatori calcolati una volta sulla serie intera (sono causali); per ogni giorno con un
+  catalizzatore negli ultimi 5 si chiamano filtri/setup/profilo su `ind.iloc[:t+1]`. Verifica con un test che il
+  risultato del giorno t sia identico a quello ottenuto troncando i dati grezzi a t (nessuna informazione futura).
+- Float: solo il valore attuale (limite dichiarato). Notizia: date earnings storiche da yfinance se disponibili
+  (cache su disco in `.cache/`, non committata), altrimenti n/d.
+- Cambi: serie storiche dei cambi per il prezzo in USD del giorno.
+- Si simulano tutti i segnali con conformità ≥ 5/8 (come lo scan), senza limiti di capitale né di numero di posizioni,
+  così ogni segnale è valutato in modo indipendente.
+- Output `docs/data/backtest/<region>.json`: parametri, periodo, conteggi, lista trade compatta (data, ticker, setup,
+  direzione, classe, stati pilastri, conformità, R, esito, sedute, ingresso/stop/T1/T2/prezzi uscita) e statistiche.
+- Workflow `.github/workflows/backtest.yml` solo manuale (workflow_dispatch: regione, anni) + mensile il 1° del mese.
+
+## Statistiche (calcolate in Python e ricalcolabili nella pagina coi filtri)
+numero segnali, tasso di esecuzione, % vincenti (R>0), R medio (aspettativa), R mediano, profit factor,
+massimo drawdown in R (sequenza cronologica), serie peggiore di perdite, sedute medie, distribuzione esiti
+(stop, pareggio dopo T1, T2, tempo scaduto). Ripartizioni per: setup, direzione, **classe** (setup_completo /
+con_riserve / solo_osservazione), stato di ciascun pilastro, conformità al corso, regione, anno.
+Intervallo di confidenza 95% dell'R medio (bootstrap, 2000 ricampionamenti, seme fisso) e un avviso
+"campione troppo piccolo per conclusioni" sotto 30 trade. Messaggio chiave da evidenziare: la classe è predittiva?
+(R medio per classe affiancato).
+
+## Diario della prova in tempo reale
+- `docs/data/journal.json`: ogni scan aggiunge i suoi segnali (id = regione+data+ticker+setup, niente doppioni)
+  con stato "in attesa"; a ogni scan della stessa regione i segnali aperti vengono aggiornati con le nuove barre
+  tramite lo stesso motore. Stati: in_attesa, non_eseguito, aperto, chiuso. Data di inizio diario visibile.
+- Lo step va nel workflow `scan.yml` dopo lo scan (stessa regione); i dati servono già scaricati dallo scan
+  (riusare, non riscaricare tutto: per i ticker del diario scaricare solo il necessario).
+
+## Pagina `docs/simulatore.html` (link "Simulatore" nell'header di tutte le pagine)
+Due schede: **Backtest storico** e **Prova in tempo reale**. Per ciascuna:
+- riquadro "In sintesi" in parole semplici: "Su N trade eseguiti, il X% è andato in guadagno; in media ogni trade
+  ha reso Y R (cioè Y volte il rischio). Con 1.000 € per trade e le tue commissioni: Z € in media."
+- curva dei risultati cumulati in R nel tempo (SVG inline, accessibile, niente librerie), con drawdown;
+- tabella "La classificazione funziona?" con R medio, % vincenti e numero trade per classe e per stato di ogni pilastro;
+- filtri: regione, setup, direzione, classe, periodo; le statistiche si ricalcolano;
+- simulazione €: importo per trade (default importo_tipico) e commissioni dalle impostazioni condivise;
+- elenco trade (ultimi 200 o filtrati) con esito e link alla scheda TradingView.
+- box "Come leggere questi numeri e i limiti del backtest": liste titoli attuali (bias di sopravvivenza),
+  float attuale, ipotesi prudente stop-prima-del-target, barre giornaliere, nessuna slippage oltre a quanto
+  modellato, risultati passati non garantiscono quelli futuri.
+Guida: nuova sezione "Il simulatore" (metodo, ipotesi, come leggere i numeri) + voci di glossario (R, aspettativa,
+profit factor, drawdown, bias di sopravvivenza, intervallo di confidenza).
+
+## Formato dei file del simulatore (implementazione)
+
+### docs/data/backtest/<region>.json  (compatto, JSON senza spazi)
+```
+{ "format":1, "region", "generated_utc", "params":{anni,max_sedute,min_score,max_ticker}, "period":{from,to},
+  "counts":{universe,usable,candidate_tickers,with_float,with_earnings,errors,signals},
+  "stats":{"totale":{…},"ripartizioni":{setup,direzione,classe,conformita,regione,anno,pilastro_*}},
+  "fields":[nomi delle colonne], "tickers":[[ticker,simbolo_tradingview,valuta]], "trades":[[…], …] }
+```
+Colonne di `trades` (ordine in `fields`): data del segnale; indice in `tickers`; setup (0 retest, 1 rottura);
+direzione (0 long, 1 short); classe (0 completo, 1 con riserve, 2 osservazione); pilastri (4 lettere f/d/x/n per
+catalizzatore, struttura, rischio/rendimento, titolo: forte/discreto/debole/nd); filtri soddisfatti su 8; stato
+(0 in attesa, 1 non eseguito, 2 aperto, 3 chiuso); R; esito (chiuso: 0 stop, 1 pareggio, 2 T2, 3 tempo; non
+eseguito: 0 prezzo non raggiunto, 1 gap oltre il limite); sedute; ingresso; stop; T1; T2; prezzo eseguito;
+uscita delle due metà (diverse solo se T1 raggiunto); EUR per 1 unità di valuta alla data del segnale; MFE e MAE
+in R; giorni di calendario fra segnale e uscita.
+
+### docs/data/journal.json
+`{ "version":1, "start", "max_sedute", "updated":{regione: istante}, "trades":[ {id:"regione|data|ticker|setup",
+region, date, ticker, name, tradingview, currency, fx_eur, setup, direction, order_type, entry, limit, stop, t1, t2,
+price, classe, pilastri{}, conformita, status, reason, note, r, sessions, fill, x1, x2, t1_hit, mfe, mae,
+fill_date, exit_date} ] }`
+
+### Scelte di dettaglio del motore
+- R è sempre in multipli del rischio pianificato |ingresso − stop|, anche con esecuzione migliore o peggiore.
+- Pareggio = prezzo realmente eseguito, attivo dalla seduta successiva a T1. Target superati in gap: pagati al target.
+- LIMIT: se l'apertura del giorno d'ingresso aveva già superato T1, quel giorno non conta nessun target.
+- STOP-LIMIT: l'apertura oltre lo stop prima dell'attivazione non conta; il minimo oltre lo stop sì.
+- Euro (pagina): azioni = floor(importo / ingresso€); a T1 ne esce la metà per difetto.
+- Diario: ignorati i segnali e le barre di una seduta ancora in corso; dopo un frazionamento i livelli sono riscalati.
+- Intervallo di confidenza nella pagina: bootstrap fino a 1000 trade, oltre approssimazione normale (stesso risultato, molto più veloce sul telefono).
+- Lo scan aggiunge a ogni risultato `bar_date` (seduta del titolo a cui si riferisce il segnale).

@@ -209,3 +209,14 @@ def test_extract_constituents_rejects_oversized_tables():
     comps = pd.DataFrame({"Company": ["Siemens", "SAP", "BASF", "Bayer"], "Ticker": ["SIE", "SAP", "BAS", "BAYN"]})
     out = U.extract_constituents([history, comps], spec)
     assert out["ticker"].tolist() == ["SIE.DE", "SAP.DE", "BAS.DE", "BAYN.DE"]
+
+
+def test_drop_incomplete_removes_unfinished_session():
+    from datetime import date
+    from screener.data import drop_incomplete
+    idx = pd.to_datetime(["2026-12-18", "2026-12-21", "2026-12-22"])
+    df = pd.DataFrame({"Open": [1, 2, 3], "High": [1, 2, 3], "Low": [1, 2, 3], "Close": [1, 2, 3], "Volume": [1, 1, 1]},
+                      index=idx)
+    out, n = drop_incomplete({"A": df, "B": df.iloc[:2]}, date(2026, 12, 21))
+    assert n == 1 and list(out["A"].index.strftime("%Y-%m-%d")) == ["2026-12-18", "2026-12-21"]
+    assert len(out["B"]) == 2

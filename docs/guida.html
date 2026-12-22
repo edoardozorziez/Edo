@@ -11,7 +11,7 @@
 <header class="top">
   <div class="top-row">
     <h1>Guida e legenda</h1>
-    <nav><a class="navlink" href="index.html">← Scansioni</a></nav>
+    <nav class="nav"><a class="navlink" href="index.html">← Scansioni</a><a class="navlink" href="simulatore.html">Simulatore</a></nav>
   </div>
   <p class="sub">Cosa fa lo strumento, da dove viene la strategia, come leggere una scheda. Le soglie numeriche sono lette da <code>data/settings.json</code> (cioè da <code>config/settings.yaml</code>): se le cambi, la guida si aggiorna da sola.</p>
 </header>
@@ -28,6 +28,7 @@
     <li><a href="#routine">Routine operativa consigliata</a></li>
     <li><a href="#orari">Orari delle scansioni</a></li>
     <li><a href="#impostazioni">Impostazioni</a></li>
+    <li><a href="#simulatore-storico">Il simulatore</a></li>
     <li><a href="#glossario">Glossario</a></li>
     <li><a href="#limiti">Limiti noti</a></li>
   </ol>
@@ -336,8 +337,38 @@
 </section>
 
 <!-- ============================================================ 9 -->
+<section class="panel" id="simulatore-storico">
+  <h2>9. Il simulatore</h2>
+  <p>La pagina <a href="simulatore.html">Simulatore</a> serve a rispondere a una domanda: <i>se avessi seguito queste regole, cosa sarebbe successo?</i> Ha due schede.</p>
+  <ul>
+    <li><b>Backtest storico.</b> Le stesse regole delle scansioni (stesso codice) applicate a ogni seduta degli ultimi anni, usando ogni volta solo i dati disponibili fino a quel giorno. Si aggiorna il 1° del mese.</li>
+    <li><b>Prova in tempo reale.</b> Ogni segnale pubblicato dalle scansioni viene annotato in un diario; nelle sedute successive si registra cosa è successo. Nessun dato futuro può influenzarlo: è la prova più onesta, ma serve tempo. Se lanci una scansione a mercato ancora aperto, i suoi segnali non entrano nel diario.</li>
+  </ul>
+  <h3>Come vengono eseguiti gli ordini</h3>
+  <ul>
+    <li>Il segnale nasce alla chiusura; l'ordine vale <b>solo per la seduta successiva</b>.</li>
+    <li><b>Limit</b> (Retest 13EMA): eseguito se il prezzo scende fino all'ingresso; se apre già sotto, al prezzo di apertura.</li>
+    <li><b>Stop-limit</b> (Rottura massimo): eseguito se il prezzo raggiunge il trigger; se apre oltre il limite, non eseguito.</li>
+    <li>Gli ordini non eseguiti contano nel «tasso di esecuzione», non nei risultati.</li>
+    <li>Se il titolo apre oltre lo stop si esce all'apertura (la perdita può superare 1R). Se nella stessa seduta sono toccati stop e target, si assume <b>prima lo stop</b>.</li>
+    <li>A T1 esce metà posizione e lo stop del resto va al prezzo pagato (pareggio, dalla seduta successiva); a T2 esce il resto.</li>
+    <li>Con ordine limit, se nel giorno d'ingresso l'apertura era già sopra T1, i target di quel giorno non contano.</li>
+    <li>Dopo <span data-soglia="simulator.max_sedute">…</span> sedute si esce comunque alla chiusura («tempo scaduto»).</li>
+  </ul>
+  <h3>Come leggere i numeri</h3>
+  <ul>
+    <li><b>R medio (aspettativa)</b> è il numero più importante: quanto rende in media un trade, in multipli del rischio. +0,10 R con un rischio di 20 € per trade significa 2 € in media a trade, <i>prima</i> delle commissioni.</li>
+    <li><b>Intervallo 95%</b>: la fascia in cui il valore «vero» potrebbe stare. Se comprende lo zero, non c'è prova di un guadagno.</li>
+    <li><b>Percentuale di trade in guadagno</b> da sola dice poco: si può vincere spesso e perdere soldi, o il contrario.</li>
+    <li><b>La classificazione funziona?</b> Se i «setup completi» non fanno meglio di quelli in «solo osservazione», la classe non sta aiutando a scegliere.</li>
+    <li><b>Simulazione in euro</b>: azioni intere comprate con l'importo scelto, commissioni della regione prese dalle Impostazioni (3 ordini se si arriva a T1: acquisto, metà, resto). Il cambio è quello del giorno del segnale.</li>
+    <li>Guarda <b>i filtri</b> (regione, setup, classe, periodo) ma attenzione: provando tante combinazioni se ne trova sempre una che «funziona» per caso.</li>
+  </ul>
+  <p>I limiti (liste di oggi, float attuale, barre giornaliere, nessuno spread o tassa) sono elencati in fondo alla pagina del simulatore. <b>I risultati passati non garantiscono quelli futuri.</b></p>
+</section>
+
 <section class="panel" id="glossario">
-  <h2>9. Glossario</h2>
+  <h2>10. Glossario</h2>
   <dl class="gloss">
     <dt id="g-atr">ATR</dt><dd>Average True Range: di quanto si muove in media il titolo in una seduta (periodo <span data-soglia="indicators.atr_period">…</span>, media di Wilder). Serve come «unità di misura» per stop, distanze e ostacoli, adattandosi alla volatilità di ogni titolo.</dd>
     <dt id="g-ema">EMA</dt><dd>Media mobile esponenziale: media dei prezzi di chiusura che dà più peso ai giorni recenti. Qui si usano la EMA13 e la EMA20 (periodi <span data-soglia="indicators.ema_fast">…</span> e <span data-soglia="indicators.ema_slow">…</span>).</dd>
@@ -346,7 +377,7 @@
     <dt id="g-gap">Gap</dt><dd>Differenza fra il prezzo di apertura di oggi e la chiusura di ieri, in percentuale. Un gap al rialzo significa che il titolo ha aperto molto sopra la chiusura precedente.</dd>
     <dt id="g-float">Float</dt><dd>Numero di azioni effettivamente disponibili sul mercato (escluse quelle bloccate in mano a fondatori e insider). Meno float = prezzo più nervoso.</dd>
     <dt id="g-catalizzatore">Catalizzatore</dt><dd>La seduta in cui il titolo ha fatto un movimento forte (gap o variazione sopra soglia) che ha dato il via al setup. Vedi <a href="#filtri">sezione 3</a>.</dd>
-    <dt id="g-r">R</dt><dd>Il rischio per azione: distanza fra prezzo d'ingresso e stop. Gli obiettivi sono espressi in multipli di R (1,5R = 1,5 volte il rischio).</dd>
+    <dt id="g-r">R</dt><dd>Il rischio per azione: distanza fra prezzo d'ingresso e stop. Gli obiettivi sono espressi in multipli di R (1,5R = 1,5 volte il rischio). Nel simulatore anche i <i>risultati</i> sono in R: +1R = guadagnato quanto si rischiava, −1R = perso quanto si rischiava.</dd>
     <dt id="g-rr">R:R</dt><dd>Rapporto rischio/rendimento: quanto si può guadagnare per ogni euro rischiato. «R:R lordo» è verso T2 senza costi; «R:R realistico» tiene conto degli ostacoli prima del target; «R:R netto» include le commissioni e dipende dall'importo.</dd>
     <dt id="g-t1-t2">T1 / T2</dt><dd>I due obiettivi di prezzo: T1 a <span data-soglia="setups.targets.t1_r">…</span>R (a T1 il corso suggerisce di vendere metà e portare lo stop a pareggio) e T2 a <span data-soglia="setups.targets.t2_r">…</span>R.</dd>
     <dt id="g-stop">Stop</dt><dd>Prezzo oltre il quale chiudi la posizione in perdita per limitare il danno. Va deciso prima di entrare. Uno stop non garantisce di uscire esattamente a quel prezzo (ad esempio se il titolo apre con un salto oltre lo stop).</dd>
@@ -355,18 +386,23 @@
     <dt id="g-resistenza">Resistenza / supporto</dt><dd>Livello di prezzo dove il titolo tende a fermarsi: la resistenza sta sopra (ostacolo al rialzo), il supporto sotto. Qui: massimo/minimo a 52 settimane, SMA100, SMA200.</dd>
     <dt id="g-long-short">Long / short</dt><dd>Long = compri sperando che salga. Short = vendi allo scoperto sperando che scenda; richiede un broker che lo consenta e ha rischi maggiori.</dd>
     <dt id="g-max52">Massimo / minimo a 52 settimane</dt><dd>Il prezzo più alto e più basso dell'ultimo anno (<span data-soglia="indicators.week52_bars">…</span> sedute).</dd>
+    <dt id="g-aspettativa">Aspettativa</dt><dd>Il risultato medio di un trade (qui in R), contando vincite e perdite. Se è negativa, ripetere il metodo fa perdere soldi.</dd>
+    <dt id="g-profit-factor">Profit factor</dt><dd>Somma di tutti i guadagni divisa per la somma di tutte le perdite. Sopra 1 si guadagna, sotto 1 si perde.</dd>
+    <dt id="g-drawdown">Drawdown</dt><dd>La discesa dal punto più alto raggiunto dai risultati cumulati. Il «massimo drawdown» è la peggiore: quanto avresti visto andare in fumo prima di un eventuale recupero.</dd>
+    <dt id="g-sopravvivenza">Bias di sopravvivenza</dt><dd>Errore che nasce simulando il passato sui titoli che esistono ancora oggi negli indici: quelli andati male sono spariti, e i risultati sembrano migliori del vero.</dd>
+    <dt id="g-intervallo">Intervallo di confidenza</dt><dd>Fascia di incertezza attorno a una media. Qui al 95%, stimata ricampionando i trade (bootstrap). Più trade ci sono, più è stretta.</dd>
   </dl>
 </section>
 
 <!-- ============================================================ 10 -->
 <section class="panel" id="limiti">
-  <h2>10. Limiti noti</h2>
+  <h2>11. Limiti noti</h2>
   <ul>
     <li><b>Notizie da verificare a mano.</b> Lo screener riconosce solo gli earnings; per tutto il resto controlla su Investing.</li>
     <li><b>Prezzi su titoli asiatici (Giappone, Hong Kong).</b> Gli ordini sono arrotondati al centesimo, ma molti titoli giapponesi e di Hong Kong hanno un passo di prezzo (tick) diverso e dipendente dal prezzo: controlla che il broker accetti il prezzo indicato e correggilo al tick valido.</li>
     <li><b>Dati Yahoo Finance.</b> Gratuiti e senza garanzie: possono avere ritardi, buchi, errori o titoli mancanti; i titoli senza dati sufficienti vengono scartati e contati in «scartati». Verifica sempre i prezzi sul grafico del tuo broker o di TradingView.</li>
     <li><b>Liste dei titoli.</b> Gli indici sono ricavati da Wikipedia e possono essere incompleti o non aggiornati.</li>
-    <li><b>Strategia non testata storicamente.</b> I filtri vengono dal corso, ma i due setup giornalieri sono un adattamento mai verificato su dati passati: nulla garantisce che funzionino. Per questo il periodo di prova.</li>
+    <li><b>Strategia testata solo in modo approssimato.</b> I due setup giornalieri sono un adattamento del corso. Il <a href="simulatore.html">simulatore</a> li prova sul passato, con dei limiti (liste di oggi, barre giornaliere): guarda i risultati prima di usare soldi veri e non considerarli una garanzia.</li>
     <li><b>I costi sono solo le commissioni.</b> Il simulatore non considera spread, tasse, costi di cambio valuta né scivolamenti del prezzo.</li>
     <li><b>Un solo giorno di validità.</b> Gli ordini valgono per la sola seduta successiva; con un gap in apertura il prezzo può essere già oltre quello calcolato.</li>
     <li><b>Non è una raccomandazione di investimento.</b> Puoi perdere denaro.</li>

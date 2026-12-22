@@ -65,12 +65,16 @@ def fx_tables(rates: dict[str, float]) -> tuple[dict, dict]:
     return ({k: round(v, 6) for k, v in to_usd.items()}, {k: round(v, 6) for k, v in to_eur.items()})
 
 
-def analyze_technical(ind: pd.DataFrame, cfg: dict, fx_usd: float | None) -> dict:
-    """Parte che non richiede fondamentali: catalizzatore, livelli, filtri tecnici, setup, score tecnico."""
+def analyze_technical(ind: pd.DataFrame, cfg: dict, fx_usd: float | None, require_setup: bool = False) -> dict:
+    """Parte che non richiede fondamentali: catalizzatore, livelli, filtri tecnici, setup, score tecnico.
+    Con `require_setup` i filtri vengono calcolati solo se c'e' almeno un setup (il backtest li userebbe
+    comunque solo in quel caso): altrimenti filters={} e tech_score=0."""
     cat = find_catalyst(ind, cfg)
     levels = key_levels(ind, cfg)
-    filters = evaluate_filters(ind, cat, levels, cfg, fx_usd, None)
     setups = find_setups(ind, cat, levels, cfg)
+    if require_setup and not setups:
+        return {"cat": cat, "levels": levels, "filters": {}, "setups": setups, "tech_score": 0}
+    filters = evaluate_filters(ind, cat, levels, cfg, fx_usd, None)
     return {"cat": cat, "levels": levels, "filters": filters, "setups": setups,
             "tech_score": score_of(filters, TECH_KEYS)}
 
@@ -110,6 +114,7 @@ def build_result(meta: dict, ind: pd.DataFrame, cfg: dict, fx_usd: float | None,
         "exchange": fund.get("exchange"),
         "sector": sector,
         "tradingview": tradingview_symbol(meta["ticker"], fund.get("exchange")),
+        "bar_date": pd.Timestamp(ind.index[-1]).strftime("%Y-%m-%d"),   # seduta a cui si riferisce il segnale
         "price": round(float(last["Close"]), 4),
         "atr": round(atr, 4),
         "atr_usd": None if atr_usd is None else round(atr_usd, 4),

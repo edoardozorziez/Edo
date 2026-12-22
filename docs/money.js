@@ -112,11 +112,30 @@ const Money = (() => {
       frase: `Con ${fmtEur(amount)} le commissioni si mangiano il ${fmtPct(quota * 100)} del guadagno lordo a T2 (soglia ${fmtPct(thresholdPct)}); ${minTxt}.` };
   }
 
+  /* Risultato in EUR di un trade simulato, con importo fisso per trade e azioni intere.
+     p = { amount, fee, entry, fill, x1, x2, fx, direction } (x1/x2: prezzi di uscita delle due meta';
+     x1 != x2 significa che T1 e' stato raggiunto: 3 ordini). Azioni = floor(importo / ingresso previsto);
+     a T1 ne esce la meta' per difetto (con 1 sola azione non si vende nulla a T1: 2 ordini).
+     Ritorna { shares, gross, commissions, net }, oppure null se non calcolabile (cambio mancante). */
+  function tradeResult(p) {
+    const fx = p.fx;
+    if (!(fx > 0) || !(p.entry > 0) || !(p.fill > 0) || !(p.x1 > 0) || !(p.x2 > 0)) return null;
+    const shares = Math.floor(num(p.amount) / (p.entry * fx) + EPS);
+    if (shares === 0) return { shares: 0, gross: 0, commissions: 0, net: 0 };
+    const sign = p.direction === "short" ? -1 : 1;
+    const first = p.x1 !== p.x2 ? Math.floor(shares / 2) : 0;
+    const rest = shares - first;
+    const gross = sign * fx * (first * (p.x1 - p.fill) + rest * (p.x2 - p.fill));
+    const commissions = commission(shares * p.fill * fx, p.fee) + commission(first * p.x1 * fx, p.fee)
+      + commission(rest * p.x2 * fx, p.fee);
+    return { shares, gross, commissions, net: gross - commissions };
+  }
+
   /* Ordinamento per classe: indice piu' basso = migliore */
   const CLASS_RANK = { setup_completo: 0, setup_con_riserve: 1, solo_osservazione: 2 };
   const classRank = (c) => (c in CLASS_RANK ? CLASS_RANK[c] : 3);
 
-  return { normFee, feeIsUnset, commission, roundTrip, simulate, netRR, minConvenientAmount, costsPillar, classRank };
+  return { normFee, feeIsUnset, commission, roundTrip, tradeResult, simulate, netRR, minConvenientAmount, costsPillar, classRank };
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = Money;
