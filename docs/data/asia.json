@@ -1,24 +1,24 @@
 {
  "region": "asia",
- "generated_utc": "2026-12-22T08:42:47Z",
+ "generated_utc": "2026-12-22T09:12:29Z",
  "session_date": "2026-12-22",
  "fx_to_usd": {
   "USD": 1.0,
-  "EUR": 1.070549,
-  "AUD": 0.649519,
-  "GBP": 1.276927,
-  "JPY": 0.006193,
-  "HKD": 0.127647,
-  "CHF": 1.155669
+  "EUR": 1.071467,
+  "AUD": 0.65028,
+  "GBP": 1.277759,
+  "JPY": 0.006194,
+  "HKD": 0.127655,
+  "CHF": 1.15615
  },
  "fx_to_eur": {
-  "USD": 0.9341,
+  "USD": 0.9333,
   "EUR": 1.0,
-  "AUD": 0.606716,
-  "GBP": 1.192778,
-  "JPY": 0.005784,
-  "HKD": 0.119235,
-  "CHF": 1.07951
+  "AUD": 0.606906,
+  "GBP": 1.192533,
+  "JPY": 0.005781,
+  "HKD": 0.11914,
+  "CHF": 1.079034
  },
  "meta": {
   "universe": 531,
@@ -39,7 +39,7 @@
    "tradingview": "ASX:ALD",
    "price": 33.95,
    "atr": 1.0645,
-   "atr_usd": 0.6914,
+   "atr_usd": 0.6922,
    "avg_volume": 1963948,
    "rvol": 0.44,
    "cult": false,
@@ -51,7 +51,7 @@
    "filters": {
     "prezzo": {
      "ok": true,
-     "value": 22.05,
+     "value": 22.08,
      "note": "prezzo in USD, range 15-400"
     },
     "gap": {
@@ -159,8 +159,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "22,05 USD · float 238 M · 40,5 milioni di €/giorno · ATR 3,1%",
-      "spiegazione": "Il prezzo (22,05 USD) è nel range del corso (15-400 USD). Float di 238 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 40,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,1% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "22,08 USD · float 238 M · 40,5 milioni di €/giorno · ATR 3,1%",
+      "spiegazione": "Il prezzo (22,08 USD) è nel range del corso (15-400 USD). Float di 238 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 40,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,1% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -168,7 +168,7 @@
      "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
      "Il supporto più vicina (27,58) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
-     "Il prezzo (22,05 USD) è nel range del corso (15-400 USD).",
+     "Il prezzo (22,08 USD) è nel range del corso (15-400 USD).",
      "Float di 238 milioni di azioni: nel range del corso (60-400 milioni).",
      "Si scambiano in media 40,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
