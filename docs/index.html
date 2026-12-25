@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Screener swing</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +13,7 @@
 <header class="top">
   <div class="top-row">
     <h1>Screener swing</h1>
-    <nav class="nav"><a class="navlink" href="simulatore.html">Simulatore</a><a class="navlink" href="guida.html">Guida</a></nav>
+    <nav class="nav"><a class="navlink" href="watchlist.html">Watchlist</a><a class="navlink" href="simulatore.html">Simulatore</a><a class="navlink" href="guida.html">Guida</a></nav>
   </div>
   <p class="sub">Candidati serali su dati giornalieri (filtri del corso adattati). Non è una raccomandazione: la decisione è tua.</p>
 </header>
@@ -35,7 +37,9 @@
     <div id="fee-groups" class="fee-groups"></div>
   </details>
 
+  <div id="archive-banner" class="banner" hidden></div>
   <section class="panel filters" aria-label="Filtri">
+    <label>Archivio<select id="f-archive"><option value="">Ultima scansione</option></select></label>
     <label>Regione<select id="f-region"><option value="">Tutte</option><option value="asia">Asia</option><option value="europe">Europa</option><option value="us">USA</option></select></label>
     <label>Setup<select id="f-setup"><option value="">Tutti</option><option value="retest_13ema">Retest 13EMA</option><option value="rottura_massimo">Rottura massimo</option></select></label>
     <label>Direzione<select id="f-dir"><option value="">Tutte</option><option value="long">Long</option><option value="short">Short</option></select></label>
@@ -51,6 +55,11 @@
 
 <footer>Strumento di studio personale, non è una raccomandazione di investimento. · <a href="guida.html">Guida e legenda</a></footer>
 <script src="money.js"></script>
+<script src="store.js"></script>
+<script src="github.js"></script>
+<script src="diario.js"></script>
+<script src="csv.js"></script>
+<script src="lean.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -24,7 +24,8 @@ const DEFAULT_SETTINGS = { importoTipico: 1000, sogliaCosti: 10, showShort: fals
 const LS_KEY = "screener.settings.v2";
 const IS_DEMO = new URLSearchParams(location.search).get("demo") === "1";
 
-const state = { payloads: {}, missing: [], settings: loadSettings(), amounts: new Map() };
+const state = { payloads: {}, missing: [], settings: loadSettings(), amounts: new Map(), archive: "", archiveIndex: null, bars: [] };
+const diario = Diario.create({});   // watchlist: copia locale + repository privato (se collegato)
 
 /* ---------- utilità DOM ---------- */
 function h(tag, props, ...kids) {
@@ -87,9 +88,31 @@ async function fetchJson(url) {
   if (!r.ok) throw new Error(url + " " + r.status);
   return r.json();
 }
+async function loadArchiveIndex() {
+  const sel = document.getElementById("f-archive");
+  if (IS_DEMO) { sel.closest("label").hidden = true; return; }
+  try {
+    state.archiveIndex = await fetchJson("data/archive/index.json");
+    for (const d of Object.keys(state.archiveIndex.dates || {}).sort().reverse()) {
+      const regions = state.archiveIndex.dates[d];
+      const n = Object.values(regions).reduce((a, r) => a + (r.results || 0), 0);
+      sel.append(h("option", { value: d, text: `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)} (${n})` }));
+    }
+  } catch (_) { /* nessun archivio ancora */ }
+}
 async function loadData() {
   state.payloads = {};
   state.missing = [];
+  if (state.archive) {
+    const day = state.archive;
+    const regions = (state.archiveIndex && state.archiveIndex.dates[day]) || {};
+    const loaded = {};
+    await Promise.all(Object.keys(regions).map(async (k) => {
+      try { loaded[k] = await fetchJson(`data/archive/${day}/${k}.json`); } catch (_) { /* manca: «nessun dato» */ }
+    }));
+    if (day === state.archive) state.payloads = loaded;   // nel frattempo la data può essere cambiata
+    return;
+  }
   if (IS_DEMO) {
     try {
       const d = await fetchJson("data/demo.json");
@@ -124,7 +147,7 @@ function renderScans() {
       h("b", { text: label }),
       h("span", { text: "sessione " + p.session_date }),
       h("span", { text: "scansione " + fmtDateTime(p.generated_utc) }),
-      !IS_DEMO && ageDays > 4 ? h("span", { class: "stale", text: "dati vecchi" }) : null,
+      !IS_DEMO && !state.archive && ageDays > 4 ? h("span", { class: "stale", text: "dati vecchi" }) : null,
       h("span", { text: `universo ${m.universe ?? "?"} · scaricati ${m.downloaded ?? "?"} · scartati ${m.skipped ?? "?"} · pre-candidati ${m.prefiltered ?? "?"} · risultati ${m.results ?? "?"}` }),
       m.errors && m.errors.length ? h("span", { class: "stale", text: m.errors.length + " avvisi di scansione" }) : null));
   }
@@ -314,11 +337,59 @@ function renderCard(item) {
     if (isFinite(v) && v >= 0) { amount = v; state.amounts.set(key, v); refresh(); }
   });
   refresh();
-  card.append(renderDetails(r));
+  card.append(watchlistBar(item, () => amount));
+  const news = importedNews(r);
+  if (news.length) card.append(renderNews(news));
+  card.append(renderDetails(r, news));
   return card;
 }
 
-function renderChecklist(r) {
+/* ---------- watchlist e notizie importate (dati privati, solo da questo browser) ---------- */
+function watchlistBar(item, getAmount) {
+  const { r, setups, payload, region } = item;
+  const scanDate = r.bar_date || payload.session_date;
+  const box = h("div", { class: "wl-add" });
+  const link = () => h("a", { href: "watchlist.html", text: "Apri la watchlist" });
+  function draw(message) {
+    const found = !IS_DEMO && Lean.findFromScan(diario.items("watchlist"), r.ticker, region, scanDate);
+    if (found) {
+      box.replaceChildren(h("span", { text: message || "✓ Già in watchlist" }), link());
+      return;
+    }
+    const btn = h("button", { type: "button", class: "btn", text: "Aggiungi alla watchlist" });
+    btn.addEventListener("click", () => {
+      if (IS_DEMO) { box.replaceChildren(h("span", { text: "In modalità demo non si salva nulla." })); return; }
+      if (Lean.findFromScan(diario.items("watchlist"), r.ticker, region, scanDate)) { draw(); return; }
+      const now = new Date().toISOString();
+      const entry = Lean.fromScan(r, region, payload, scanDate, Store.newId("w"), now, r.setups.indexOf(bestSetup(setups)));
+      entry.plan.importo_eur = getAmount();
+      if (!diario.save("watchlist", entry)) { box.replaceChildren(h("span", { class: "dirty", text: diario.syncState().testo })); return; }
+      draw(diario.connected() ? "✓ Aggiunta alla watchlist"
+        : "✓ Salvata solo su questo dispositivo: collega il diario privato per conservarla.");
+    });
+    box.replaceChildren(btn);
+  }
+  draw();
+  state.bars.push(() => { if (box.querySelector("button")) draw(); });   // dopo la sincronizzazione
+  return box;
+}
+
+function importedNews(r) {
+  if (!diario.newsEnabled()) return [];
+  return Csv.matchNews(diario.items("notizie"), { ticker: r.ticker, name: r.name, date: r.catalyst && r.catalyst.date });
+}
+
+function renderNews(news) {
+  return h("details", { class: "newsbox" },
+    h("summary", { text: `Notizie importate (${news.length})` }),
+    h("ul", {}, news.map((n) => {
+      const link = Csv.safeLink(n.link);
+      return h("li", {}, h("b", { text: n.data.slice(8) + "/" + n.data.slice(5, 7) + " " }),
+        link ? linkEl(link, n.titolo) : n.titolo, n.fonte ? h("span", { class: "tk", text: " · " + n.fonte }) : null);
+    })));
+}
+
+function renderChecklist(r, news) {
   const ul = h("ul", { class: "checklist" });
   for (const k of Object.keys(FILTER_LABEL)) {
     const f = (r.filters || {})[k];
@@ -328,7 +399,7 @@ function renderChecklist(r) {
     ul.append(h("li", {},
       h("span", { class: "mark " + cls, text: sym }),
       h("span", {}, FILTER_LABEL[k] + val + " ", help(FILTER_HELP[k], FILTER_LABEL[k].replace(/^\d+\.\s*/, "filtro ")),
-        h("span", { class: "note", text: f.note || "" }))));
+        h("span", { class: "note", text: [f.note, k === "notizia" && news && news.length ? "verificata con notizia importata" : ""].filter(Boolean).join(" · ") }))));
   }
   return ul;
 }
@@ -337,7 +408,7 @@ function linkEl(url, text) {
   return h("a", { href: url, target: "_blank", rel: "noopener noreferrer", text });
 }
 
-function renderDetails(r) {
+function renderDetails(r, news) {
   const c = r.catalyst || {};
   const lv = r.levels || {};
   const kv = (pairs) => h("div", { class: "kv" }, pairs.flatMap(([a, b]) => [h("span", {}, a), h("span", { text: b })]));
@@ -346,7 +417,7 @@ function renderDetails(r) {
   const inv = "https://www.investing.com/search/?q=" + encodeURIComponent(r.ticker);
   return h("details", { class: "more" },
     h("summary", { text: "Dettagli e checklist degli 8 filtri" }),
-    renderChecklist(r),
+    renderChecklist(r, news),
     kv([[lab("Catalizzatore", "g-catalizzatore", "catalizzatore"), `${c.date} (${c.days_ago} sess. fa) · ${c.direction}`],
         [lab("Gap / variazione", "g-gap", "gap"), `${fmt(c.gap_pct)}% / ${fmt(c.change_pct)}%`],
         [lab("RVOL catalizzatore", "g-rvol", "RVOL"), fmt(c.rvol)],
@@ -397,6 +468,7 @@ function currentItems() {
 function renderList() {
   const items = currentItems();
   const list = document.getElementById("list");
+  state.bars = [];
   list.replaceChildren(...items.map(renderCard));
   document.getElementById("count").textContent = items.length + (items.length === 1 ? " candidato" : " candidati");
   const note = document.getElementById("feenote");
@@ -453,13 +525,26 @@ function bindSettings() {
     groups.append(g);
   }
   for (const id of ["f-region", "f-setup", "f-dir", "f-class", "f-sort"]) $(id).addEventListener("change", renderList);
+  $("f-archive").addEventListener("change", async () => {
+    state.archive = $("f-archive").value;
+    state.amounts.clear();
+    const banner = $("archive-banner");
+    banner.hidden = !state.archive;
+    banner.textContent = state.archive
+      ? `Archivio: scansione della seduta del ${state.archive.split("-").reverse().join("/")}. Gli ordini di allora non sono più validi.` : "";
+    await loadData();
+    renderAll();
+  });
 }
 
 (async function init() {
   document.getElementById("demo-banner").hidden = !IS_DEMO;
   bindSettings();
   if (location.hash === "#impostazioni") document.getElementById("settings").open = true;
-  await loadData();
+  await Promise.all([loadArchiveIndex(), loadData()]);
   renderAll();
+  window.addEventListener("online", () => diario.sync());
+  diario.on((kind) => { if (kind === "data") for (const f of state.bars) f(); });
+  diario.sync();             // se collegato: allinea la watchlist e invia le modifiche in coda
   window.__screener = { state }; // utile per verifiche manuali
 })();

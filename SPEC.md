@@ -281,3 +281,90 @@ fill_date, exit_date} ] }`
 - Diario: ignorati i segnali e le barre di una seduta ancora in corso; dopo un frazionamento i livelli sono riscalati.
 - Intervallo di confidenza nella pagina: bootstrap fino a 1000 trade, oltre approssimazione normale (stesso risultato, molto più veloce sul telefono).
 - Lo scan aggiunge a ogni risultato `bar_date` (seduta del titolo a cui si riferisce il segnale).
+
+---
+
+# v4 – Watchlist e archivio LEAN, orari reali degli eventi, notizie importate (dic 2026)
+
+## A. Chi è arrivato prima: stop o target? (risoluzione intraday)
+Problema: con barre giornaliere, se nella stessa seduta sono toccati sia lo stop sia un target (o ingresso e stop),
+non si sa l'ordine. Oggi si assume "prima lo stop". Soluzione: usare barre intraday di Yahoo quando disponibili.
+- Disponibilità Yahoo: 5 minuti per gli ultimi 60 giorni, 1 ora per gli ultimi 730 giorni.
+- `screener/intraday.py` (funzioni pure + fetch separato): data una seduta ambigua, riproduce le barre intraday in
+  ordine cronologico con le stesse regole del motore; restituisce gli eventi con data e ORA (fuso dell'exchange e
+  anche ora italiana). Se anche una barra intraday è ambigua (stop e target nella stessa barra) → resta l'ipotesi
+  prudente, ma ristretta a quella barra.
+- Il motore registra per ogni operazione `risoluzione`: "giornaliera" (nessuna ambiguità), "intraday_5m",
+  "intraday_1h", "prudente" (dati intraday non disponibili o barra ambigua), e per ogni evento (ingresso, T1, T2,
+  stop, uscita) `data` e, quando nota, `ora`.
+- Diario (prova in tempo reale): a ogni scan, per le sedute ambigue dei trade aperti si scaricano i 5 minuti di quel
+  ticker e giorno. Sempre (non solo se ambigua) si salva l'ora dell'esecuzione e delle uscite quando i 5 minuti sono
+  disponibili, così il diario mostra data e ora di ogni evento.
+- Backtest: le sedute ambigue degli ultimi 730 giorni si risolvono con le barre a 1 ora (cache in .cache/), quelle più
+  vecchie restano prudenti. Nuove statistiche: numero e % di trade con sedute ambigue, quante risolte, e una
+  **forbice**: R medio con ipotesi prudente vs ipotesi ottimista sulle sole ambigue non risolte (limite inferiore e
+  superiore del risultato vero). Mostrare tutto nella pagina simulatore e spiegarlo nella guida.
+
+## B. Archivio delle scansioni (pubblico, automatico)
+- Lo scan copia il proprio output in `docs/data/archive/<YYYY-MM-DD>/<region>.json` (data della seduta) e aggiorna
+  `docs/data/archive/index.json`. Conservazione: tutto (i file sono piccoli; se l'archivio supera 200 MB avvisare
+  nel log).
+- `docs/data/recent_prices/<region>.json`: ultime 30 barre giornaliere OHLC (arrotondate a 4 cifre significative)
+  di tutti i ticker apparsi in una scansione negli ultimi 90 giorni + date. Serve alla pagina watchlist per il
+  monitoraggio delle operazioni reali.
+- Pagina principale: selettore "Archivio" per rivedere le schede di una data passata.
+
+## C. Watchlist e archivio operazioni (dati PRIVATI)
+Il sito è pubblico: le note dell'utente stanno nel repository PRIVATO `edoardozorziez/Edo---Diario-Trade`.
+- Accesso: la pagina usa la GitHub REST API (Contents API, `https://api.github.com/repos/{owner}/{repo}/contents/…`)
+  con un **fine-grained personal access token** limitato a quel solo repository, permesso "Contents: Read and write".
+  Il token si inserisce una volta per dispositivo nelle impostazioni (campo password), salvato solo in localStorage,
+  mai inviato altrove; pulsante "Disconnetti" lo cancella. Owner e repo precompilati ma modificabili.
+- File nel repo privato (JSON leggibili, indentati): `watchlist.json` (elementi), `miglioramenti.json` (kaizen),
+  `notizie.json` (notizie importate), `config.json` (preferenze). Scrittura: GET per lo `sha` → PUT; su 409/422
+  rileggere, fondere per id (vince `updated_at` più recente per elemento) e riprovare. Cache locale + coda delle
+  modifiche non ancora salvate (funziona offline, sincronizza dopo), indicatore "salvato / da sincronizzare / errore".
+- Modulo JS puro e testato (`docs/store.js`): merge, serializzazione, coda; il client GitHub separato e mockabile.
+
+### Elemento della watchlist (scheda operazione, ciclo PDCA)
+```
+{ id, created_at, updated_at, ticker, name, region, tradingview, currency,
+  stato: "osservazione"|"pianificata"|"in_corso"|"chiusa"|"analizzata"|"scartata",
+  origine: { scan_date, region, snapshot: <copia integrale della scheda di scansione al momento dell'aggiunta> },
+  plan:  { perche, checklist: {notizia_verificata, grafico_visto, importo_deciso, ordini_preparati}, setup,
+           ingresso, stop, t1, t2, importo_eur, note },
+  do:    { data_ingresso, ora_ingresso, prezzo_ingresso, azioni, commissioni_eur, ordini_usati, note },
+  check: { data_uscita, prezzi_uscita: [ {data, ora, prezzo, azioni, motivo} ], risultato_eur, risultato_r,
+           regole_rispettate: { ingresso_al_livello, stop_rispettato, uscita_a_t1, nessuna_modifica_emotiva }, note },
+  act:   { errori: [ "selezione"|"tempi"|"esecuzione"|"gestione"|"emotivita"|"dati_strumento" ],
+           cinque_perche: [5 stringhe], lezione, miglioramento_id },
+  scarto: { motivo, data } , log: [ {ts, testo} ] }
+```
+- Dalla scheda di scansione: pulsante "Aggiungi alla watchlist" (copia snapshot e livelli nel plan).
+- Pagina `docs/watchlist.html`: elenco per stato (schede comprimibili), filtro e ricerca; editor della scheda con le 4
+  sezioni Pianifica / Esegui / Verifica / Agisci, campi guidati (menu, caselle) e testi liberi; R e € calcolati dai
+  dati inseriti (money.js, commissioni dalle impostazioni o reali); diario cronologico della scheda.
+- **Monitoraggio** (per stato pianificata/in_corso): usando `recent_prices` confronta i livelli con massimi/minimi
+  delle sedute dopo la data del piano/ingresso e produce **"Azioni da fare"** in cima alla pagina, es.
+  "ENTG: il minimo del 23/12 ha toccato l'ingresso: ordine probabilmente eseguito, inserisci stop e target",
+  "T1 toccato il 24/12: sposta lo stop a pareggio sulla metà restante", "stop e T1 nella stessa seduta: controlla
+  sul broker cosa è successo", "ordine scaduto senza esecuzione". Sono promemoria; i dati veri sono quelli del broker.
+- **Registro miglioramenti** (`miglioramenti.json`): {id, data, origine (id schede), problema, causa (5 perché),
+  proposta, verifica (come testarla: backtest/diario), stato: proposta|in_prova|adottata|scartata, esito}.
+- **Cruscotto LEAN**: % piani rispettati, R medio e € reali, distribuzione esiti, **Pareto degli errori**
+  (barre ordinate + cumulata), tempo medio fra segnale e analisi, numero schede in attesa di analisi
+  (chiuse ma non analizzate: evidenziarle, l'analisi è obbligatoria per chiudere il ciclo).
+- Esportazione/backup: scarica tutto in un file JSON e reimporta.
+
+## D. Notizie esportate da Investing (opzionale)
+Attivabile da impostazioni ("Uso notizie esportate da Investing Pro", default spento; spento = nessuna traccia
+nell'interfaccia). Import di un file CSV (o XLSX→ chiedere CSV) con **mappatura colonne** scelta dall'utente
+(data, titolo, ticker o nome società, fonte, link, testo), mappatura ricordata in `config.json`. Parser CSV robusto
+(virgolette, `;` o `,`, date italiane e ISO). Le notizie vanno in `notizie.json` (deduplica per data+titolo).
+Abbinamento a schede di scansione e watchlist per ticker (o nome normalizzato) e data vicina al catalizzatore
+(±3 giorni): nella scheda compare "Notizie importate (n)" con elenco e, nel filtro "notizia", la dicitura
+"verificata con notizia importata". Nessun dato di Investing viene pubblicato nel sito pubblico.
+
+## E. Guida
+Nuove sezioni: "Watchlist e metodo LEAN (PDCA, 5 perché, Pareto, kaizen)", "Come collegare il diario privato
+(creare il token passo passo)", "Stop o target: come si capisce chi è arrivato prima", "Importare notizie da Investing".

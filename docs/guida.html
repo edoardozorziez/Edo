@@ -11,7 +11,7 @@
 <header class="top">
   <div class="top-row">
     <h1>Guida e legenda</h1>
-    <nav class="nav"><a class="navlink" href="index.html">← Scansioni</a><a class="navlink" href="simulatore.html">Simulatore</a></nav>
+    <nav class="nav"><a class="navlink" href="index.html">← Scansioni</a><a class="navlink" href="watchlist.html">Watchlist</a><a class="navlink" href="simulatore.html">Simulatore</a></nav>
   </div>
   <p class="sub">Cosa fa lo strumento, da dove viene la strategia, come leggere una scheda. Le soglie numeriche sono lette da <code>data/settings.json</code> (cioè da <code>config/settings.yaml</code>): se le cambi, la guida si aggiorna da sola.</p>
 </header>
@@ -29,6 +29,10 @@
     <li><a href="#orari">Orari delle scansioni</a></li>
     <li><a href="#impostazioni">Impostazioni</a></li>
     <li><a href="#simulatore-storico">Il simulatore</a></li>
+    <li><a href="#watchlist">Watchlist e metodo LEAN</a></li>
+    <li><a href="#diario-privato">Come collegare il diario privato</a></li>
+    <li><a href="#stop-target">Stop o target: chi è arrivato prima</a></li>
+    <li><a href="#notizie-investing">Importare notizie da Investing</a></li>
     <li><a href="#glossario">Glossario</a></li>
     <li><a href="#limiti">Limiti noti</a></li>
   </ol>
@@ -287,7 +291,7 @@
     <li><b>Verifica la notizia su Investing</b> (link nella scheda), soprattutto se il filtro «Notizia» è n/d.</li>
     <li><b>Decidi l'importo</b> col simulatore, guardando perdita allo stop, costi e R:R netto.</li>
     <li><b>Inserisci l'ordine</b> per la seduta successiva col tipo, il prezzo e lo stop indicati. Ricorda: l'ordine vale una sola seduta.</li>
-    <li><b>Annota nel diario</b> (titolo, setup, importo, motivo, risultato): è il modo di capire nel tempo se la strategia funziona.</li>
+    <li><b>Annota nel diario</b>: premi «Aggiungi alla watchlist» sulla scheda e compila <a href="#watchlist">Pianifica, Esegui, Verifica, Agisci</a>. È il modo di capire nel tempo se la strategia (e tu) funzionate.</li>
   </ol>
   <p><b>Prima di usare soldi veri</b>: il corso consiglia 6-8 settimane di prova (simulazione o importi minimi) per verificare la strategia e il proprio comportamento.</p>
 </section>
@@ -305,6 +309,8 @@
     </tbody>
   </table>
   <p>GitHub può ritardare l'avvio di qualche minuto (a volte di più nelle ore di punta). I dati usano l'ultima seduta chiusa; la riga della regione mostra la data della sessione e l'ora della scansione.</p>
+  <h3 id="archivio">Archivio delle scansioni</h3>
+  <p>Ogni scansione viene conservata. Nella pagina principale il menu <b>Archivio</b> mostra le schede di una seduta passata (fra parentesi il numero di candidati di quel giorno): serve a rileggere cosa diceva lo strumento allora. Gli ordini di quelle schede sono scaduti, ma puoi comunque aggiungerle alla watchlist per conservarle e studiarle.</p>
   <h3>Se una scansione manca</h3>
   <ul>
     <li>Nelle «Ultime scansioni» una regione senza dati dice «nessun dato»; se i dati hanno più di 4 giorni compare «dati vecchi».</li>
@@ -350,7 +356,7 @@
     <li><b>Limit</b> (Retest 13EMA): eseguito se il prezzo scende fino all'ingresso; se apre già sotto, al prezzo di apertura.</li>
     <li><b>Stop-limit</b> (Rottura massimo): eseguito se il prezzo raggiunge il trigger; se apre oltre il limite, non eseguito.</li>
     <li>Gli ordini non eseguiti contano nel «tasso di esecuzione», non nei risultati.</li>
-    <li>Se il titolo apre oltre lo stop si esce all'apertura (la perdita può superare 1R). Se nella stessa seduta sono toccati stop e target, si assume <b>prima lo stop</b>.</li>
+    <li>Se il titolo apre oltre lo stop si esce all'apertura (la perdita può superare 1R). Se nella stessa seduta sono toccati stop e target, si guardano le barre intraday per capire l'ordine; quando non si può, si assume <b>prima lo stop</b> (<a href="#stop-target">come funziona</a>).</li>
     <li>A T1 esce metà posizione e lo stop del resto va al prezzo pagato (pareggio, dalla seduta successiva); a T2 esce il resto.</li>
     <li>Con ordine limit, se nel giorno d'ingresso l'apertura era già sopra T1, i target di quel giorno non contano.</li>
     <li>Dopo <span data-soglia="simulator.max_sedute">…</span> sedute si esce comunque alla chiusura («tempo scaduto»).</li>
@@ -364,11 +370,144 @@
     <li><b>Simulazione in euro</b>: azioni intere comprate con l'importo scelto, commissioni della regione prese dalle Impostazioni (3 ordini se si arriva a T1: acquisto, metà, resto). Il cambio è quello del giorno del segnale.</li>
     <li>Guarda <b>i filtri</b> (regione, setup, classe, periodo) ma attenzione: provando tante combinazioni se ne trova sempre una che «funziona» per caso.</li>
   </ul>
-  <p>I limiti (liste di oggi, float attuale, barre giornaliere, nessuno spread o tassa) sono elencati in fondo alla pagina del simulatore. <b>I risultati passati non garantiscono quelli futuri.</b></p>
+  <p>I limiti (liste di oggi, float attuale, barre giornaliere (intraday solo nei casi dubbi), nessuno spread o tassa) sono elencati in fondo alla pagina del simulatore. <b>I risultati passati non garantiscono quelli futuri.</b></p>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="panel" id="watchlist">
+  <h2>10. Watchlist e metodo LEAN</h2>
+  <p>La pagina <a href="watchlist.html">Watchlist</a> è il tuo diario delle operazioni. Serve a due cose: ricordare <i>perché</i> hai fatto una scelta e imparare dai risultati. Il metodo è quello <b>LEAN</b> (miglioramento continuo, in giapponese <i>kaizen</i>): piccoli cicli, fatti scritti, una modifica alla volta.</p>
+
+  <h3 id="pdca">Il ciclo PDCA</h3>
+  <table class="tbl">
+    <thead><tr><th>Fase</th><th>Domanda</th><th>Cosa compili</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pianifica</b> (Plan)</td><td>Perché entro, a che prezzi, con quanto?</td><td>Motivo, lista di controllo (notizia, grafico, importo, ordini), setup, ingresso, stop, T1, T2, importo</td></tr>
+      <tr><td><b>Esegui</b> (Do)</td><td>Cosa ho fatto davvero?</td><td>Data, ora e prezzo d'ingresso, azioni, commissioni, ordini usati</td></tr>
+      <tr><td><b>Verifica</b> (Check)</td><td>Com'è andata e ho rispettato il piano?</td><td>Uscite (anche parziali), risultato in € e in <a href="#g-r">R</a> calcolato, regole rispettate</td></tr>
+      <tr><td><b>Agisci</b> (Act)</td><td>Cosa cambio la prossima volta?</td><td>Tipo di errore, 5 perché, lezione, eventuale miglioramento</td></tr>
+    </tbody>
+  </table>
+  <p>Il risultato in R si calcola sulle azioni effettivamente vendute, rispetto al rischio che avevi <i>pianificato</i> (ingresso − stop). Se non inserisci le commissioni reali vengono stimate con quelle delle Impostazioni.</p>
+
+  <h3>Gli stati di una scheda</h3>
+  <ul>
+    <li><b>In osservazione</b>: l'hai salvata, non hai deciso nulla.</li>
+    <li><b>Pianificata</b>: hai scritto il piano e preparato l'ordine.</li>
+    <li><b>In corso</b>: l'ordine è stato eseguito.</li>
+    <li><b>Chiusa</b>: sei uscito ma non hai ancora analizzato. Resta evidenziata: l'analisi è <b>obbligatoria</b> per chiudere il ciclo.</li>
+    <li><b>Analizzata</b>: ciclo completo (serve almeno la lezione scritta).</li>
+    <li><b>Scartata</b>: idea non usata; scrivi il motivo, anche questo insegna.</li>
+  </ul>
+
+  <h3 id="routine-watchlist">Come usarla, passo per passo</h3>
+  <ol>
+    <li>Sulla scheda di scansione premi <b>Aggiungi alla watchlist</b>: viene copiata la scheda intera com'era quel giorno, con i livelli già nel piano.</li>
+    <li>Completa <b>Pianifica</b>, metti lo stato su «Pianificata» e premi <b>Salva scheda</b>.</li>
+    <li>La sera dopo apri la watchlist: in cima ci sono le <b>Azioni da fare</b>. Controlla sul broker, compila <b>Esegui</b> e passa a «In corso».</li>
+    <li>Quando esci, registra le uscite in <b>Verifica</b> e metti «Chiusa».</li>
+    <li>Entro qualche giorno compila <b>Agisci</b> e metti «Analizzata».</li>
+    <li>Una volta a settimana guarda il <b>cruscotto</b> e scegli <i>un solo</i> miglioramento da provare.</li>
+  </ol>
+
+  <h3 id="azioni">Azioni da fare: cosa sono</h3>
+  <p>Lo strumento confronta i tuoi livelli con massimi e minimi delle sedute successive (ultime 30 barre giornaliere pubblicate dalle scansioni) e scrive promemoria come «il minimo del 23/12 ha toccato l'ingresso», «T1 toccato: sposta lo stop a pareggio», «ordine scaduto senza esecuzione». <b>Non è collegato al tuo broker</b>: non sa se l'ordine è stato davvero eseguito, vede i prezzi solo a seduta chiusa e con 4 cifre significative. Il broker ha sempre ragione. Per non dipendere da questo controllo serale, inserisci subito sul broker lo stop e gli ordini di uscita.</p>
+
+  <h3 id="cinque-perche">I 5 perché</h3>
+  <p>Parti dal problema e chiedi «perché?» a ogni risposta, fino a una causa su cui puoi agire. Esempio: <i>ho perso più del previsto</i> → perché? ho spostato lo stop → perché? non volevo chiudere in perdita → perché? l'importo era troppo alto per stare tranquillo → perché? l'ho deciso dopo una vincita → perché? non ho una regola sull'importo. La proposta: decidere l'importo prima di guardare il grafico.</p>
+
+  <h3 id="errori">Le categorie di errore</h3>
+  <ul>
+    <li><b>Selezione</b>: il titolo non andava scelto (filtri deboli, notizia non verificata).</li>
+    <li><b>Tempi</b>: troppo presto, troppo tardi, ordine di una seduta già passata.</li>
+    <li><b>Esecuzione</b>: tipo di ordine, prezzo o quantità sbagliati.</li>
+    <li><b>Gestione</b>: stop o target non rispettati dopo l'ingresso.</li>
+    <li><b>Emotività</b>: paura, fretta, voglia di recuperare.</li>
+    <li><b>Dati / strumento</b>: un dato dello screener era sbagliato o mancante.</li>
+  </ul>
+  <p>Un trade in perdita non è per forza un errore: se hai rispettato il piano e lo stop ha fatto il suo lavoro, non segnare nulla.</p>
+
+  <h3 id="pareto">Cruscotto e Pareto</h3>
+  <p>Il cruscotto mostra quanti piani hai rispettato (tutte le domande sulle regole a «Sì»), R medio e € reali, quante schede aspettano l'analisi e il tempo medio fra segnale e analisi. Il <b>diagramma di Pareto</b> ordina gli errori dal più frequente e somma le percentuali: di solito poche cause spiegano la maggior parte dei problemi. Lavora sulla prima barra.</p>
+
+  <h3 id="kaizen">Registro miglioramenti (kaizen)</h3>
+  <p>Ogni miglioramento ha problema, causa, proposta, <b>come verificarla</b> (con il <a href="simulatore.html">simulatore</a> o con le prossime operazioni), stato (proposta → in prova → adottata o scartata) ed esito. Prova una cosa alla volta e decidi in anticipo quante operazioni ti servono per giudicarla: poche operazioni non dimostrano nulla.</p>
+
+  <h3>Salvataggio, backup e più dispositivi</h3>
+  <p>In alto la pagina dice se è tutto <b>salvato</b>, se ci sono modifiche <b>da sincronizzare</b> (per esempio senza rete: partono appena torna) o se c'è un <b>errore</b>. Premi sempre «Salva scheda»: ciò che scrivi senza salvare resta come bozza solo su quel dispositivo. Se due dispositivi modificano la stessa scheda, vince la modifica più recente. In «Backup ed esportazione» puoi scaricare tutto in un file e reimportarlo.</p>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="panel" id="diario-privato">
+  <h2>11. Come collegare il diario privato</h2>
+  <p>Il sito è <b>pubblico</b>: per questo le note non stanno qui ma nel repository <b>privato</b> <code>edoardozorziez/Edo---Diario-Trade</code> su GitHub. La pagina ci scrive per conto tuo con un <b>token</b>, una specie di password limitata. Si crea una volta:</p>
+  <ol>
+    <li>Entra su github.com con il tuo account. Controlla che il repository sia segnato <b>Private</b>.</li>
+    <li>Clicca la tua foto in alto a destra → <b>Settings</b>.</li>
+    <li>In fondo al menu a sinistra → <b>Developer settings</b>.</li>
+    <li><b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+    <li>Nome: per esempio «Diario screener – telefono». <b>Expiration</b>: un anno va bene (scegli «Custom» se serve). Segna la scadenza sul calendario: alla scadenza il collegamento smette di funzionare e va creato un token nuovo.</li>
+    <li><b>Repository access</b>: «<b>Only select repositories</b>» → scegli soltanto <b>Edo---Diario-Trade</b>.</li>
+    <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents: Read and write</b>. («Metadata: Read-only» viene aggiunto da solo.) Non serve nient'altro.</li>
+    <li><b>Generate token</b> e copialo subito: GitHub lo mostra una volta sola.</li>
+    <li>Apri la <a href="watchlist.html#collegamento">Watchlist → Collegamento al diario privato</a>, incolla il token e premi <b>Prova collegamento e salva</b>.</li>
+  </ol>
+  <p>Ripeti l'ultimo passo su <b>ogni dispositivo</b> (telefono, computer). Meglio un token per dispositivo: se ne perdi uno revochi solo quello.</p>
+  <h3>Sicurezza</h3>
+  <ul>
+    <li>Il token resta nella memoria di quel browser e viene inviato solo a GitHub. Non scriverlo in note, chat o e-mail.</li>
+    <li>Chi può usare il tuo telefono sbloccato può leggere il diario: proteggilo con il blocco schermo. Non collegare computer di altri.</li>
+    <li><b>Telefono perso o rubato:</b> da un altro dispositivo vai su GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens, apri il token di quel telefono e premi <b>Revoke</b> (o «Delete»). Da quel momento non funziona più. Le copie già scaricate sul telefono restano finché il telefono non viene cancellato da remoto.</li>
+    <li>«Disconnetti» cancella il token dal dispositivo; «Cancella i dati da questo dispositivo» elimina anche la copia locale.</li>
+    <li>La pagina controlla che il repository sia privato: se diventa pubblico <b>smette di scrivere</b> e ti avvisa.</li>
+  </ul>
+  <h3>Se qualcosa non va</h3>
+  <ul>
+    <li><b>Token non valido o scaduto (401):</b> creane uno nuovo e incollalo.</li>
+    <li><b>Accesso negato (403):</b> il permesso «Contents» non è «Read and write».</li>
+    <li><b>Repository non trovato (404):</b> nome sbagliato, oppure il token non è abilitato su quel repository.</li>
+    <li><b>Rete assente:</b> continua pure a scrivere, si sincronizza dopo.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="panel" id="stop-target">
+  <h2>12. Stop o target: come si capisce chi è arrivato prima</h2>
+  <p>Una candela giornaliera dice solo apertura, massimo, minimo e chiusura. Se nella stessa seduta il prezzo ha toccato <b>sia lo stop sia un obiettivo</b> (oppure l'ingresso e lo stop), dalla candela non si capisce quale è successo prima, e il risultato cambia da perdita a guadagno.</p>
+  <p>Per questo il simulatore, nei casi dubbi, rilegge la seduta con le <b>barre intraday</b> di Yahoo, in ordine di tempo e con le stesse regole:</p>
+  <table class="tbl">
+    <thead><tr><th>Dove</th><th>Barre usate</th><th>Fino a quando indietro</th></tr></thead>
+    <tbody>
+      <tr><td>Prova in tempo reale (diario)</td><td>5 minuti</td><td>ultimi 60 giorni</td></tr>
+      <tr><td>Backtest storico</td><td>1 ora</td><td>ultimi 730 giorni</td></tr>
+      <tr><td>Negli altri casi</td><td>nessuna</td><td>ipotesi prudente: <b>prima lo stop</b></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Se anche dentro una singola barra intraday sono toccati entrambi i livelli, l'ordine resta ignoto: vale l'ipotesi prudente, limitata a quella barra.</li>
+    <li>Ogni operazione indica come è stata risolta: <b>giornaliera</b> (nessun dubbio), <b>intraday 5 minuti</b>, <b>intraday 1 ora</b> o <b>prudente</b>.</li>
+    <li>Ogni evento (ingresso, T1, T2, stop, uscita) mostra la data e, quando è nota, l'<b>ora italiana</b>. L'ora è quella della barra: con barre di 5 minuti o di 1 ora è approssimata.</li>
+    <li>Il backtest mostra una <b>forbice</b>: l'R medio con l'ipotesi prudente e con quella ottimista sui casi rimasti dubbi. Il risultato vero sta fra i due; se la forbice attraversa lo zero, non si può dire se il metodo guadagna.</li>
+  </ul>
+  <p>Per le <b>tue</b> operazioni vere fa fede il broker, che conosce ora e prezzo di ogni eseguito. Le «Azioni da fare» della watchlist usano solo barre giornaliere: quando stop e obiettivo cadono nella stessa seduta ti chiedono di controllare sul broker.</p>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="panel" id="notizie-investing">
+  <h2>13. Importare notizie da Investing</h2>
+  <p>Funzione <b>opzionale</b> e spenta di default, utile se hai un abbonamento (per esempio Investing Pro) che permette di <b>esportare le notizie</b> in un file. Lo screener non si collega a Investing: sei tu a scaricare il file e a caricarlo.</p>
+  <ol>
+    <li>Nella <a href="watchlist.html">Watchlist</a> apri «Notizie da Investing» e attiva «Uso notizie esportate da Investing Pro».</li>
+    <li>Scegli il file <b>CSV</b> (se hai un file Excel XLSX, aprilo e salvalo come CSV).</li>
+    <li>Indica quale colonna contiene data, titolo, ticker o nome della società, fonte, link e testo. Servono almeno data e titolo, e per l'abbinamento il ticker o il nome. La scelta viene ricordata.</li>
+    <li>Controlla l'anteprima e premi «Importa». Le notizie doppie (stessa data e titolo) non si ripetono.</li>
+  </ol>
+  <p>Le notizie con lo stesso ticker (o, se manca il ticker, lo stesso nome) e data entro <b>3 giorni</b> dal catalizzatore compaiono nella scheda come «Notizie importate», e nel filtro «Notizia» leggi «verificata con notizia importata». È un aiuto: il voto dei filtri non cambia e sei tu a giudicare se la notizia spiega davvero il movimento.</p>
+  <p>Le notizie restano nel tuo repository privato e nel tuo browser: nel sito pubblico non finisce nulla. Rispetta le condizioni d'uso del tuo abbonamento.</p>
 </section>
 
 <section class="panel" id="glossario">
-  <h2>10. Glossario</h2>
+  <h2>14. Glossario</h2>
   <dl class="gloss">
     <dt id="g-atr">ATR</dt><dd>Average True Range: di quanto si muove in media il titolo in una seduta (periodo <span data-soglia="indicators.atr_period">…</span>, media di Wilder). Serve come «unità di misura» per stop, distanze e ostacoli, adattandosi alla volatilità di ogni titolo.</dd>
     <dt id="g-ema">EMA</dt><dd>Media mobile esponenziale: media dei prezzi di chiusura che dà più peso ai giorni recenti. Qui si usano la EMA13 e la EMA20 (periodi <span data-soglia="indicators.ema_fast">…</span> e <span data-soglia="indicators.ema_slow">…</span>).</dd>
@@ -389,20 +528,24 @@
     <dt id="g-aspettativa">Aspettativa</dt><dd>Il risultato medio di un trade (qui in R), contando vincite e perdite. Se è negativa, ripetere il metodo fa perdere soldi.</dd>
     <dt id="g-profit-factor">Profit factor</dt><dd>Somma di tutti i guadagni divisa per la somma di tutte le perdite. Sopra 1 si guadagna, sotto 1 si perde.</dd>
     <dt id="g-drawdown">Drawdown</dt><dd>La discesa dal punto più alto raggiunto dai risultati cumulati. Il «massimo drawdown» è la peggiore: quanto avresti visto andare in fumo prima di un eventuale recupero.</dd>
+    <dt id="g-pdca">PDCA</dt><dd>Plan, Do, Check, Act: pianifica, esegui, verifica, agisci. Il ciclo del <a href="#watchlist">miglioramento continuo</a>.</dd>
+    <dt id="g-kaizen">Kaizen</dt><dd>Miglioramento a piccoli passi, continuo. Qui: il registro dei miglioramenti.</dd>
+    <dt id="g-pareto">Pareto</dt><dd>Diagramma che ordina le cause dalla più frequente, con la somma progressiva: mostra dove conviene intervenire.</dd>
+    <dt id="g-token">Token</dt><dd>Codice che permette a una pagina di agire sul tuo account GitHub solo entro i permessi che gli dai. Va trattato come una password.</dd>
     <dt id="g-sopravvivenza">Bias di sopravvivenza</dt><dd>Errore che nasce simulando il passato sui titoli che esistono ancora oggi negli indici: quelli andati male sono spariti, e i risultati sembrano migliori del vero.</dd>
     <dt id="g-intervallo">Intervallo di confidenza</dt><dd>Fascia di incertezza attorno a una media. Qui al 95%, stimata ricampionando i trade (bootstrap). Più trade ci sono, più è stretta.</dd>
   </dl>
 </section>
 
-<!-- ============================================================ 10 -->
+<!-- ============================================================ 15 -->
 <section class="panel" id="limiti">
-  <h2>11. Limiti noti</h2>
+  <h2>15. Limiti noti</h2>
   <ul>
     <li><b>Notizie da verificare a mano.</b> Lo screener riconosce solo gli earnings; per tutto il resto controlla su Investing.</li>
     <li><b>Prezzi su titoli asiatici (Giappone, Hong Kong).</b> Gli ordini sono arrotondati al centesimo, ma molti titoli giapponesi e di Hong Kong hanno un passo di prezzo (tick) diverso e dipendente dal prezzo: controlla che il broker accetti il prezzo indicato e correggilo al tick valido.</li>
     <li><b>Dati Yahoo Finance.</b> Gratuiti e senza garanzie: possono avere ritardi, buchi, errori o titoli mancanti; i titoli senza dati sufficienti vengono scartati e contati in «scartati». Verifica sempre i prezzi sul grafico del tuo broker o di TradingView.</li>
     <li><b>Liste dei titoli.</b> Gli indici sono ricavati da Wikipedia e possono essere incompleti o non aggiornati.</li>
-    <li><b>Strategia testata solo in modo approssimato.</b> I due setup giornalieri sono un adattamento del corso. Il <a href="simulatore.html">simulatore</a> li prova sul passato, con dei limiti (liste di oggi, barre giornaliere): guarda i risultati prima di usare soldi veri e non considerarli una garanzia.</li>
+    <li><b>Strategia testata solo in modo approssimato.</b> I due setup giornalieri sono un adattamento del corso. Il <a href="simulatore.html">simulatore</a> li prova sul passato, con dei limiti (liste di oggi, barre giornaliere con intraday solo nei casi dubbi): guarda i risultati prima di usare soldi veri e non considerarli una garanzia.</li>
     <li><b>I costi sono solo le commissioni.</b> Il simulatore non considera spread, tasse, costi di cambio valuta né scivolamenti del prezzo.</li>
     <li><b>Un solo giorno di validità.</b> Gli ordini valgono per la sola seduta successiva; con un gap in apertura il prezzo può essere già oltre quello calcolato.</li>
     <li><b>Non è una raccomandazione di investimento.</b> Puoi perdere denaro.</li>

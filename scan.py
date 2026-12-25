@@ -63,6 +63,13 @@ def scan_region(region: str, cfg: dict, out_dir: Path = OUT_DIR, journal: bool =
         print(f"[{region}] nessun dato scaricato: JSON esistente NON sovrascritto", file=sys.stderr)
         return payload
     write_json(out_dir / f"{region}.json", payload)
+    try:        # archivio e prezzi recenti: un errore qui non deve far fallire la scansione
+        from screener.archive import update_archive
+        from screener.report import sanitize
+
+        update_archive(sanitize(payload), data, out_dir)
+    except Exception as e:
+        print(f"[{region}] archivio non aggiornato: {type(e).__name__}: {e}", file=sys.stderr)
     m = payload["meta"]
     print(f"[{region}] scritto {region}.json: universo {m['universe']}, scaricati {m['downloaded']}, "
           f"scartati {m['skipped']}, pre-candidati {m['prefiltered']}, risultati {m['results']}")

@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "dates": {
+  "2026-12-18": {
+   "asia": {
+    "generated_utc": "2026-12-20T14:47:48Z",
+    "results": 4,
+    "tickers": {
+     "MIN.AX": "AUD",
+     "4568.T": "JPY",
+     "CDA.AX": "AUD",
+     "TNE.AX": "AUD"
+    }
+   },
+   "europe": {
+    "generated_utc": "2026-12-20T14:47:07Z",
+    "results": 7,
+    "tickers": {
+     "CAP.PA": "EUR",
+     "BESI.AS": "EUR",
+     "FCT.MI": "EUR",
+     "BC8.DE": "EUR",
+     "MTX.DE": "EUR",
+     "SU.PA": "EUR",
+     "WAF.DE": "EUR"
+    }
+   },
+   "us": {
+    "generated_utc": "2026-12-20T14:49:38Z",
+    "results": 79,
+    "tickers": {
+     "ACAD": "USD",
+     "BTU": "USD",
+     "CMC": "USD",
+     "FIVN": "USD",
+     "FLR": "USD",
+     "MIR": "USD",
+     "RDDT": "USD",
+     "SCHL": "USD",
+     "YOU": "USD",
+     "AA": "USD",
+     "ACHC": "USD",
+     "AMRX": "USD",
+     "APPF": "USD",
+     "ARWR": "USD",
+     "BAH": "USD",
+     "CEG": "USD",
+     "CGNX": "USD",
+     "CHTR": "USD",
+     "CMCSA": "USD",
+     "CNR": "USD",
+     "CSGP": "USD",
+     "CXW": "USD",
+     "DTM": "USD",
+     "ENPH": "USD",
+     "FLS": "USD",
+     "KD": "USD",
+     "LEN": "USD",
+     "MRNA": "USD",
+     "NCLH": "USD",
+     "NKE": "USD",
+     "NUE": "USD",
+     "PRGO": "USD",
+     "PRGS": "USD",
+     "RCL": "USD",
+     "RGEN": "USD",
+     "RHP": "USD",
+     "RL": "USD",
+     "SCSC": "USD",
+     "SUPN": "USD",
+     "TDS": "USD",
+     "VIR": "USD",
+     "VRRM": "USD",
+     "WFRD": "USD",
+     "WGO": "USD",
+     "AAP": "USD",
+     "AMR": "USD",
+     "AMSF": "USD",
+     "AN": "USD",
+     "ANIP": "USD",
+     "AXON": "USD",
+     "BCO": "USD",
+     "BL": "USD",
+     "BROS": "USD",
+     "CAR": "USD",
+     "COKE": "USD",
+     "DOCN": "USD",
+     "ECHO": "USD",
+     "GE": "USD",
+     "GOOG": "USD",
+     "GOOGL": "USD",
+     "GSHD": "USD",
+     "HCC": "USD",
+     "JBLU": "USD",
+     "LEU": "USD",
+     "MTRN": "USD",
+     "MYRG": "USD",
+     "NABL": "USD",
+     "NE": "USD",
+     "P": "USD",
+     "PAHC": "USD",
+     "PGNY": "USD",
+     "PLUS": "USD",
+     "Q": "USD",
+     "REZI": "USD",
+     "TDW": "USD",
+     "TPC": "USD",
+     "VLO": "USD",
+     "VST": "USD",
+     "WH": "USD"
+    }
+   }
+  },
+  "2026-12-21": {
+   "asia": {
+    "generated_utc": "2026-12-21T09:27:30Z",
+    "results": 6,
+    "tickers": {
+     "6506.T": "JPY",
+     "2413.T": "JPY",
+     "9766.T": "JPY",
+     "PME.AX": "AUD",
+     "PNI.AX": "AUD",
+     "SGM.AX": "AUD"
+    }
+   },
+   "europe": {
+    "generated_utc": "2026-12-22T11:07:24Z",
+    "results": 1,
+    "tickers": {
+     "LOG.MC": "EUR"
+    }
+   },
+   "us": {
+    "generated_utc": "2026-12-22T08:44:03Z",
+    "results": 22,
+    "tickers": {
+     "ACAD": "USD",
+     "AMSF": "USD",
+     "ARWR": "USD",
+     "CNK": "USD",
+     "ENTG": "USD",
+     "UPBD": "USD",
+     "VST": "USD",
+     "ADSK": "USD",
+     "AIN": "USD",
+     "BCO": "USD",
+     "BJRI": "USD",
+     "COCO": "USD",
+     "EXLS": "USD",
+     "EXPE": "USD",
+     "GEO": "USD",
+     "LYFT": "USD",
+     "MOH": "USD",
+     "NABL": "USD",
+     "SONO": "USD",
+     "SPXC": "USD",
+     "STAA": "USD",
+     "VSEC": "USD"
+    }
+   }
+  },
+  "2026-12-22": {
+   "asia": {
+    "generated_utc": "2026-12-22T09:12:29Z",
+    "results": 1,
+    "tickers": {
+     "ALD.AX": "AUD"
+    }
+   },
+   "europe": {
+    "generated_utc": "2026-12-22T17:50:57Z",
+    "results": 0,
+    "tickers": {}
+   },
+   "us": {
+    "generated_utc": "2026-12-22T22:11:44Z",
+    "results": 8,
+    "tickers": {
+     "KBR": "USD",
+     "VSNT": "USD",
+     "CHTR": "USD",
+     "GNRC": "USD",
+     "KN": "USD",
+     "MTCH": "USD",
+     "TENB": "USD",
+     "YOU": "USD"
+    }
+   }
+  },
+  "2026-12-23": {
+   "asia": {
+    "generated_utc": "2026-12-23T09:13:05Z",
+    "results": 3,
+    "tickers": {
+     "9697.T": "JPY",
+     "9962.T": "JPY",
+     "SGM.AX": "AUD"
+    }
+   },
+   "europe": {
+    "generated_utc": "2026-12-23T17:53:04Z",
+    "results": 0,
+    "tickers": {}
+   },
+   "us": {
+    "generated_utc": "2026-12-23T22:12:39Z",
+    "results": 10,
+    "tickers": {
+     "CNR": "USD",
+     "SEI": "USD",
+     "A": "USD",
+     "AMTM": "USD",
+     "GNRC": "USD",
+     "KN": "USD",
+     "RVTY": "USD",
+     "SNX": "USD",
+     "TENB": "USD",
+     "UAA": "USD"
+    }
+   }
+  },
+  "2026-12-24": {
+   "asia": {
+    "generated_utc": "2026-12-24T09:14:26Z",
+    "results": 0,
+    "tickers": {}
+   },
+   "europe": {
+    "generated_utc": "2026-12-24T17:48:26Z",
+    "results": 0,
+    "tickers": {}
+   },
+   "us": {
+    "generated_utc": "2026-12-24T22:09:08Z",
+    "results": 7,
+    "tickers": {
+     "SN": "USD",
+     "WK": "USD",
+     "COCO": "USD",
+     "EEFT": "USD",
+     "NKE": "USD",
+     "Q": "USD",
+     "STAA": "USD"
+    }
+   }
+  },
+  "2026-12-25": {
+   "asia": {
+    "generated_utc": "2026-12-25T09:10:03Z",
+    "results": 1,
+    "tickers": {
+     "5707.T": "JPY"
+    }
+   }
+  }
+ }
+}

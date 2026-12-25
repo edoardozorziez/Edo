@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Watchlist – Screener swing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="watch">
+<header class="top">
+  <div class="top-row">
+    <h1>Watchlist</h1>
+    <nav class="nav"><a class="navlink" href="index.html">← Scansioni</a><a class="navlink" href="simulatore.html">Simulatore</a><a class="navlink" href="guida.html#watchlist">Guida</a></nav>
+  </div>
+  <p class="sub">Il tuo diario delle operazioni (ciclo Pianifica → Esegui → Verifica → Agisci). Le note stanno nel tuo repository privato, non nel sito.</p>
+</header>
+
+<main>
+  <div class="panel syncbar" role="status">
+    <span id="sync-state" class="sync">…</span>
+    <button type="button" id="sync-now" class="btn">Sincronizza</button>
+  </div>
+  <div id="not-connected" class="banner left" hidden>
+    <b>Diario privato non collegato.</b> Quello che scrivi resta solo su questo dispositivo finché non lo colleghi.
+    <a href="#collegamento" id="go-connect">Collega il diario</a> · <a href="guida.html#diario-privato">Come si fa</a>
+  </div>
+
+  <section class="panel" id="actions-panel">
+    <h2>Azioni da fare</h2>
+    <p class="hint">Promemoria calcolati sui prezzi giornalieri pubblicati dallo screener (aggiornati solo a seduta chiusa). <b>I dati veri sono quelli del broker.</b></p>
+    <ul id="actions" class="actions"></ul>
+  </section>
+
+  <section id="cards-panel">
+    <div class="panel filters wl-filters">
+      <label>Stato<select id="w-state"></select></label>
+      <label>Cerca<input id="w-search" type="search" placeholder="titolo, ticker, note…" autocomplete="off"></label>
+    </div>
+    <p id="wl-count" class="count" role="status"></p>
+    <div id="cards"></div>
+  </section>
+
+  <section class="panel" id="dashboard">
+    <h2>Cruscotto LEAN <a class="help" href="guida.html#watchlist" title="Spiegazione nella guida: metodo LEAN" aria-label="Spiegazione nella guida: metodo LEAN">?</a></h2>
+    <div id="dash"></div>
+  </section>
+
+  <section class="panel" id="improvements-panel">
+    <h2>Registro miglioramenti (kaizen)</h2>
+    <p class="hint">Un errore che si ripete diventa una proposta da provare: nel backtest o nel diario. Poi si adotta o si scarta.</p>
+    <div id="improvements"></div>
+    <button type="button" id="new-improvement" class="btn">Nuovo miglioramento</button>
+  </section>
+
+  <details class="panel" id="collegamento">
+    <summary>Collegamento al diario privato <a class="help" href="guida.html#diario-privato" title="Spiegazione nella guida: diario privato" aria-label="Spiegazione nella guida: diario privato">?</a></summary>
+    <form id="conn-form" autocomplete="off">
+      <div class="grid-form">
+        <label>Proprietario<input id="c-owner" type="text" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <label>Repository privato<input id="c-repo" type="text" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <label>Token di accesso<input id="c-token" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
+      </div>
+      <div class="btnrow">
+        <button type="submit" class="btn primary">Prova collegamento e salva</button>
+        <button type="button" id="disconnect" class="btn">Disconnetti</button>
+      </div>
+    </form>
+    <p id="conn-msg" class="info" hidden role="alert"></p>
+    <p class="hint">Il token resta solo in questo browser e viene inviato soltanto a api.github.com. Va inserito una volta su ogni dispositivo. «Disconnetti» lo cancella; le schede già scaricate restano sul dispositivo finché non le cancelli.</p>
+    <button type="button" id="clear-local" class="btn danger">Cancella i dati da questo dispositivo</button>
+  </details>
+
+  <details class="panel" id="backup">
+    <summary>Backup ed esportazione</summary>
+    <p class="hint">Scarica tutto (schede, miglioramenti, notizie, preferenze) in un file, senza token. Il file contiene le tue note: conservalo in un posto privato. Il reimport unisce i dati, non cancella nulla.</p>
+    <div class="btnrow">
+      <button type="button" id="export" class="btn">Scarica backup</button>
+      <label class="filebtn">Reimporta un backup<input id="import" type="file" accept=".json,application/json"></label>
+    </div>
+    <p id="backup-msg" class="info" hidden role="status"></p>
+  </details>
+
+  <details class="panel" id="news-settings">
+    <summary>Notizie da Investing (opzionale)</summary>
+    <label class="check"><input type="checkbox" id="news-on"> Uso notizie esportate da Investing Pro</label>
+    <div id="news-area"></div>
+  </details>
+</main>
+
+<footer>Strumento di studio personale, non è una raccomandazione di investimento. · <a href="guida.html">Guida e legenda</a></footer>
+<script src="money.js"></script>
+<script src="store.js"></script>
+<script src="github.js"></script>
+<script src="diario.js"></script>
+<script src="csv.js"></script>
+<script src="monitor.js"></script>
+<script src="lean.js"></script>
+<script src="watchlist.js"></script>
+</body>
+</html>
