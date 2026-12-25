@@ -487,6 +487,13 @@
     <li>Se anche dentro una singola barra intraday sono toccati entrambi i livelli, l'ordine resta ignoto: vale l'ipotesi prudente, limitata a quella barra.</li>
     <li>Ogni operazione indica come è stata risolta: <b>giornaliera</b> (nessun dubbio), <b>intraday 5 minuti</b>, <b>intraday 1 ora</b> o <b>prudente</b>.</li>
     <li>Ogni evento (ingresso, T1, T2, stop, uscita) mostra la data e, quando è nota, l'<b>ora italiana</b>. L'ora è quella della barra: con barre di 5 minuti o di 1 ora è approssimata.</li>
+    <li>Regole precise usate nella ricostruzione:
+      <ul>
+        <li>dopo T1 lo stop della metà restante va a pareggio <b>subito</b>, anche nella stessa seduta;</li>
+        <li>con un ordine <b>limit</b>, un obiettivo toccato nella seduta d'ingresso conta solo se è sicuramente avvenuto <b>dopo</b> l'esecuzione;</li>
+        <li>se il titolo <b>apre già oltre T1</b>, T1 conta come raggiunto per primo (all'apertura);</li>
+        <li>se mancano i dati di una seduta (Yahoo a volte salta un giorno), l'ordine <b>non</b> viene spostato al giorno dopo: il diario aspetta i dati e, se dopo <b>5 giorni</b> mancano ancora, segna l'operazione come <b>«Non verificabile (dati mancanti)»</b> ed esclusa dalle statistiche. Il calendario di borsa si ricava dall'indice principale di ogni mercato.</li>
+      </ul></li>
     <li>Il backtest mostra una <b>forbice</b>: l'R medio con l'ipotesi prudente e con quella ottimista sui casi rimasti dubbi. Il risultato vero sta fra i due; se la forbice attraversa lo zero, non si può dire se il metodo guadagna.</li>
   </ul>
   <p>Per le <b>tue</b> operazioni vere fa fede il broker, che conosce ora e prezzo di ogni eseguito. Le «Azioni da fare» della watchlist usano solo barre giornaliere: quando stop e obiettivo cadono nella stessa seduta ti chiedono di controllare sul broker.</p>

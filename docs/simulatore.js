@@ -8,7 +8,7 @@ const CLASS_LABEL = { setup_completo: "Setup completo", setup_con_riserve: "Setu
 const PILLAR_LABEL = { catalizzatore: "Catalizzatore", struttura: "Struttura", rischio_rendimento: "Rischio/rendimento", titolo: "Titolo" };
 const STATE_LABEL = { forte: "Forte", discreto: "Discreto", debole: "Debole", nd: "n/d" };
 const EXIT_LABEL = { stop: "Stop", pareggio: "Pareggio dopo T1", t2: "Target T2", tempo: "Tempo scaduto" };
-const STATUS_LABEL = { in_attesa: "In attesa", non_eseguito: "Non eseguito", aperto: "Aperto", chiuso: "Chiuso" };
+const STATUS_LABEL = { in_attesa: "In attesa", non_eseguito: "Non eseguito", aperto: "Aperto", chiuso: "Chiuso", dati_mancanti: "Non verificabile (dati mancanti)" };
 const EVENT_LABEL = { ingresso: "Ingresso", t1: "T1 (venduta metà)", t2: "Target T2", stop: "Stop", pareggio: "Stop a pareggio", tempo: "Uscita a tempo scaduto" };
 const RESOLUTION_LABEL = { giornaliera: "nessun dubbio sull'ordine dei prezzi", intraday_5m: "ordine ricostruito con barre a 5 minuti",
   intraday_1h: "ordine ricostruito con barre a 1 ora", prudente: "ordine non ricostruibile: registrato il caso peggiore" };

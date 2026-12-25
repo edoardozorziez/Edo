@@ -98,12 +98,12 @@ def test_run_reuses_data_and_downloads_only_missing(tmp_path, cfg):
         return {"AAA": bars([SIG, (101, 101, 99.5, 100.5)])}, []
 
     J.run("us", cfg, out_dir=tmp_path, now_utc=NOW, download=fake, log=lambda *_: None)
-    assert calls == [(["AAA"], "2025-02-28")]
+    assert calls[0] == (["AAA"], "2025-02-28") and calls[1][0] == ["SPY"]    # titolo + calendario di borsa
     d = json.loads((tmp_path / "journal.json").read_text())
     assert d["start"] == "2025-03-20" and d["trades"][0]["status"] == "aperto" and "us" in d["updated"]
     J.run("us", cfg, data={"AAA": bars([SIG, (101, 101, 99.5, 100.5)])}, out_dir=tmp_path, now_utc=NOW,
           download=fake, log=lambda *_: None)
-    assert len(calls) == 1
+    assert [c[0] for c in calls].count(["AAA"]) == 1                          # il titolo non si riscarica
 
 
 def test_corrupted_journal_is_not_overwritten(tmp_path, cfg):
@@ -111,3 +111,24 @@ def test_corrupted_journal_is_not_overwritten(tmp_path, cfg):
     with pytest.raises(ValueError):
         J.run("us", cfg, out_dir=tmp_path, now_utc=NOW, download=lambda *a, **k: ({}, []), log=lambda *_: None)
     assert (tmp_path / "journal.json").read_text() == "{rotto"
+
+
+def test_missing_session_keeps_order_pending_then_unverifiable():
+    # Yahoo non ha la barra dell'11/03 (seduta aperta secondo il calendario): l'ordine NON va spostato al 12/03
+    j = J.empty_journal(NOW, 10)
+    J.add_signals(j, payload(), 10)
+    t = j["trades"][0]
+    df = bars([SIG, (101, 101, 99.5, 100.5)])
+    df.index = pd.DatetimeIndex([df.index[0], pd.Timestamp("2025-03-12")])     # manca l'11
+    cal = {"SPY": pd.DatetimeIndex(["2025-03-10", "2025-03-11", "2025-03-12"])}
+    soon = datetime(2025, 3, 13, 23, 0, tzinfo=timezone.utc)
+    J.update_region(j, "us", {"AAA": df}, soon, calendars=cal)
+    assert t["status"] == "in_attesa" and "2025-03-11" in t["note"]
+    later = datetime(2025, 3, 20, 23, 0, tzinfo=timezone.utc)
+    J.update_region(j, "us", {"AAA": df}, later, calendars=cal)
+    assert t["status"] == "dati_mancanti"
+
+
+def test_benchmark_for_suffixes():
+    assert J.benchmark_for("AAPL") == "SPY" and J.benchmark_for("ENI.MI") == "FTSEMIB.MI"
+    assert J.benchmark_for("7203.T") == "^N225" and J.benchmark_for("XXX.ZZ") is None

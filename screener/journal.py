@@ -178,8 +178,31 @@ def _improves(old: dict, new: dict) -> bool:
     return timed(new) > timed(old) and not lost
 
 
+# indice di riferimento per il calendario di borsa di ogni mercato (per accorgersi delle barre mancanti)
+BENCHMARK = {"": "SPY", ".MI": "FTSEMIB.MI", ".DE": "^GDAXI", ".PA": "^FCHI", ".MC": "^IBEX", ".AS": "^AEX",
+             ".SW": "^SSMI", ".T": "^N225", ".HK": "^HSI", ".AX": "^AXJO"}
+GIORNI_ATTESA_DATI = 5     # dopo quanti giorni una barra ancora mancante rende il trade non verificabile
+
+
+def benchmark_for(ticker: str) -> str | None:
+    suf = "." + ticker.rsplit(".", 1)[1] if "." in ticker else ""
+    return BENCHMARK.get(suf)
+
+
+def missing_sessions(trade: dict, df: pd.DataFrame, calendar: pd.DatetimeIndex | None,
+                     limit: pd.Timestamp) -> list[str]:
+    """Sedute di borsa (secondo il calendario dell'indice di riferimento) dopo il segnale e fino a `limit` che
+    mancano nei dati del titolo, limitate alla finestra utile del trade (max_sedute + 1 sedute)."""
+    if calendar is None or len(calendar) == 0:
+        return []
+    start = pd.Timestamp(trade["date"])
+    cal = calendar[(calendar > start) & (calendar <= limit)][: trade.get("max_sedute", 10) + 1]
+    have = set(pd.DatetimeIndex(df.index).normalize())
+    return [d.strftime("%Y-%m-%d") for d in cal if d.normalize() not in have]
+
+
 def update_region(journal: dict, region: str, data: dict[str, pd.DataFrame], now_utc: datetime,
-                  fetcher: Fetcher | None = None) -> int:
+                  fetcher: Fetcher | None = None, calendars: dict[str, pd.DatetimeIndex] | None = None) -> int:
     limit = pd.Timestamp(last_complete_date(region, now_utc))
     today = now_utc.date() if fetcher else None
     n = 0
@@ -194,6 +217,16 @@ def update_region(journal: dict, region: str, data: dict[str, pd.DataFrame], now
         if df is None:
             continue
         frozen = t["status"] == "chiuso" and "eventi" in t
+        if not frozen and calendars is not None:
+            gaps = missing_sessions(t, df, calendars.get(benchmark_for(t["ticker"]) or ""), limit)
+            if gaps:
+                # senza la barra di una seduta non si sa cosa e' successo: non spostare l'ordine al giorno dopo
+                late = (now_utc.date() - date.fromisoformat(gaps[0])).days > GIORNI_ATTESA_DATI
+                t["note"] = f"mancano i dati del {gaps[0]}" + ("" if late else ": riprovo alla prossima scansione")
+                if late and t["status"] == "in_attesa":
+                    t["status"], t["reason"] = "dati_mancanti", "dati_mancanti"
+                n += 1
+                continue
         new = dict(t)
         update_trade(new, df[df.index <= limit], fetcher)
         if frozen and not _improves(t, new):
@@ -231,7 +264,18 @@ def run(region: str, cfg: dict, data: dict[str, pd.DataFrame] | None = None, out
         data.update(got)
         for e in errors[:5]:
             log(f"  diario: {e}")
-    updated = update_region(journal, region, data, now_utc, fetcher)
+    calendars = None
+    if need:
+        benches = sorted({b for t in need if (b := benchmark_for(t))})
+        try:
+            if download is None:
+                from .data import download_ohlcv as download
+            start = (date.fromisoformat(min(need.values())) - timedelta(days=10)).isoformat()
+            got, _ = download(benches, cfg, log=lambda *_: None, start=start)
+            calendars = {b: pd.DatetimeIndex(got[b].index).normalize() for b in benches if b in got}
+        except Exception as e:  # senza calendario si procede come prima
+            log(f"  diario: calendario di borsa non disponibile ({type(e).__name__})")
+    updated = update_region(journal, region, data, now_utc, fetcher, calendars)
     journal["updated"][region] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     save_journal(path, journal)
     log(f"[{region}] diario: {added} nuovi segnali, {updated} trade aggiornati, {len(journal['trades'])} in tutto")
