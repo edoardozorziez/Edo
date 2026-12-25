@@ -1,32 +1,183 @@
 {
  "region": "asia",
- "generated_utc": "2026-12-24T09:14:26Z",
- "session_date": "2026-12-24",
+ "generated_utc": "2026-12-25T09:10:03Z",
+ "session_date": "2026-12-25",
  "fx_to_usd": {
   "USD": 1.0,
-  "EUR": 1.067806,
-  "AUD": 0.651678,
-  "GBP": 1.275966,
-  "JPY": 0.006175,
-  "HKD": 0.127598,
-  "CHF": 1.155468
+  "EUR": 1.071582,
+  "AUD": 0.652571,
+  "GBP": 1.277939,
+  "JPY": 0.00618,
+  "HKD": 0.127588,
+  "CHF": 1.161305
  },
  "fx_to_eur": {
-  "USD": 0.9365,
+  "USD": 0.9332,
   "EUR": 1.0,
-  "AUD": 0.610297,
-  "GBP": 1.194942,
-  "JPY": 0.005783,
-  "HKD": 0.119496,
-  "CHF": 1.082096
+  "AUD": 0.608979,
+  "GBP": 1.192573,
+  "JPY": 0.005768,
+  "HKD": 0.119066,
+  "CHF": 1.08373
  },
  "meta": {
   "universe": 531,
-  "downloaded": 524,
-  "skipped": 10,
-  "prefiltered": 0,
-  "results": 0,
+  "downloaded": 525,
+  "skipped": 9,
+  "prefiltered": 1,
+  "results": 1,
   "errors": []
  },
- "results": []
+ "results": [
+  {
+   "ticker": "5707.T",
+   "name": "Toho Zinc Co., Ltd.",
+   "index": "Nikkei 225",
+   "currency": "JPY",
+   "exchange": "JPX",
+   "sector": "Basic Materials",
+   "tradingview": "TSE:5707",
+   "bar_date": "2026-12-25",
+   "price": 588.0,
+   "atr": 28.2432,
+   "atr_usd": 0.1745,
+   "avg_volume": 348805,
+   "rvol": 2.46,
+   "cult": false,
+   "warnings": [
+    "ATR in USD sotto 0.48 (soglia del corso)"
+   ],
+   "score": 5,
+   "grade": "B",
+   "filters": {
+    "prezzo": {
+     "ok": false,
+     "value": 3.63,
+     "note": "prezzo in USD, range 15-400"
+    },
+    "gap": {
+     "ok": true,
+     "value": 6.52,
+     "note": "catalizzatore del 2026-12-25: gap +0.18%, var +6.52%"
+    },
+    "float": {
+     "ok": false,
+     "value": 12.2,
+     "note": "milioni di azioni, range 60-400"
+    },
+    "notizia": {
+     "ok": null,
+     "value": null,
+     "note": "verifica notizia su Investing"
+    },
+    "pattern": {
+     "ok": true,
+     "value": 0.91,
+     "note": "chiusura a 0.91 del range (>= 0.66: ok); ritracciamento oltre 50% del corpo: no"
+    },
+    "volume": {
+     "ok": true,
+     "value": 2.46,
+     "note": "RVOL del catalizzatore (soglia 2.0)"
+    },
+    "spazio": {
+     "ok": true,
+     "value": 7.96,
+     "note": "resistenza piu' vicina: sma100 812.90, distanza in ATR (soglia 2.0)"
+    },
+    "giorni_caldi": {
+     "ok": true,
+     "value": 5,
+     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+    }
+   },
+   "catalyst": {
+    "date": "2026-12-25",
+    "gap_pct": 0.18,
+    "change_pct": 6.52,
+    "rvol": 2.46,
+    "direction": "long",
+    "days_ago": 0
+   },
+   "setups": [
+    {
+     "type": "rottura_massimo",
+     "direction": "long",
+     "short": false,
+     "order_type": "STOP-LIMIT",
+     "entry": 593.41,
+     "limit": 596.24,
+     "stop": 551.05,
+     "stop_clamped": true,
+     "valid": "solo sessione successiva",
+     "risk_per_share": 42.36,
+     "t1": 656.95,
+     "t2": 678.13,
+     "rr_t2": 2.0,
+     "rr_realistico": 2.0,
+     "resistance": 812.9,
+     "warnings": []
+    }
+   ],
+   "levels": {
+    "ema13": 551.4649,
+    "ema20": 559.2519,
+    "sma100": 812.9,
+    "sma200": 943.94,
+    "high52": 2510.0,
+    "low52": 508.0
+   },
+   "profile": {
+    "classe": "solo_osservazione",
+    "classe_motivo": "2 pilastri deboli (struttura, titolo): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
+    "conformita_corso": {
+     "soddisfatti": 5,
+     "totale": 8,
+     "nd": 1
+    },
+    "pilastri": [
+     {
+      "id": "catalizzatore",
+      "titolo": "Catalizzatore",
+      "stato": "discreto",
+      "valore_sintetico": "+6,5% · volume 2,5× · oggi",
+      "spiegazione": "Il movimento del catalizzatore è stato ampio (+6,5% in rialzo): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era 2,5 volte la media: interesse discreto, non eccezionale. La notizia dietro il movimento non è verificata: controllala su Investing prima di decidere. Il catalizzatore è di oggi: impulso ancora fresco."
+     },
+     {
+      "id": "struttura",
+      "titolo": "Struttura",
+      "stato": "debole",
+      "valore_sintetico": "pattern ok · contro SMA200 · 5 giorni caldi",
+      "spiegazione": "La candela del catalizzatore ha chiuso nella parte alta del suo range (91%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo. Il prezzo è sotto la media a 200 sedute (943,94): si opera contro il trend di fondo. 5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+     },
+     {
+      "id": "rischio_rendimento",
+      "titolo": "Rischio/rendimento",
+      "stato": "forte",
+      "valore_sintetico": "R:R 2,0 · stop 1,5 ATR · T2 +14,3% · stop -7,1%",
+      "spiegazione": "La resistenza più vicina (812,90) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio. Rendimento realistico di 2,0 volte il rischio: a favore del trade. Lo stop è a 1,5 ATR dall'ingresso. Stop ampio: ogni azione rischia di più, quindi a parità di euro comprerai meno azioni. Allo stop si perde circa il 7,1% del prezzo d'ingresso; al T2 si guadagna circa il 14,3%."
+     },
+     {
+      "id": "titolo",
+      "titolo": "Titolo",
+      "stato": "debole",
+      "valore_sintetico": "3,63 USD · float 12 M · 1,2 milioni di €/giorno · ATR 4,8%",
+      "spiegazione": "Il prezzo (3,63 USD) è fuori dal range del corso (15-400 USD): il corso lo considera meno adatto. Float di 12 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 1,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,8% del prezzo: oscillazioni giornaliere nella norma."
+     }
+    ],
+    "punti_forza": [
+     "Il movimento del catalizzatore è stato ampio (+6,5% in rialzo): il mercato ha reagito con decisione.",
+     "La candela del catalizzatore ha chiuso nella parte alta del suo range (91%) e il prezzo non ha restituito più del 50% del movimento: i compratori hanno mantenuto il controllo.",
+     "5 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "La resistenza più vicina (812,90) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
+     "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
+     "Si scambiano in media 1,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+    ],
+    "punti_deboli": [
+     "Il prezzo è sotto la media a 200 sedute (943,94): si opera contro il trend di fondo.",
+     "Float di 12 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile."
+    ]
+   }
+  }
+ ]
 }
