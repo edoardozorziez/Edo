@@ -34,6 +34,10 @@ const SimStats = (() => {
         entry: v("ingresso"), stop: v("stop"), t1: v("t1"), t2: v("t2"), fill: v("eseguito"),
         x1: v("uscita1"), x2: v("uscita2"), fx_eur: v("eur"),
         exit_date: gap === null || gap === undefined ? null : addDays(v("data"), gap),
+        /* v4: file precedenti non hanno queste colonne (ambigua resta undefined) */
+        ambigua: at.ambigua === undefined ? undefined : v("ambigua"),
+        r_max: at.r_max === undefined || v("r_max") === null ? v("R") : v("r_max"),
+        r_giornaliero: at.r_giornaliero === undefined || v("r_giornaliero") === null ? v("R") : v("r_giornaliero"),
       };
     });
   }
@@ -221,7 +225,31 @@ const SimStats = (() => {
     return a.ci95 && c.ci95 && a.ci95[0] > c.ci95[1] ? "si" : "forse";
   }
 
-  return { SETUPS, DIRS, CLASSES, PILLARS, EXITS, SMALL_SAMPLE, decodeBacktest, decodeJournal, filterTrades,
+  /* Stop o target, chi prima? Stesse definizioni di screener/stats.py:ambiguity. null se i dati non hanno
+     l'informazione. ambigua: 0 nessun dubbio, 1 risolta, 2 dubbio nella barra intraday, 3 barre mancanti,
+     4 seduta troppo vecchia. */
+  function ambiguity(trades) {
+    const done = trades.filter((t) => (t.status === "aperto" || t.status === "chiuso") && typeof t.ambigua === "number");
+    if (!done.length) return null;
+    const amb = done.filter((t) => t.ambigua > 0);
+    const closed = done.filter(isClosed);
+    const doubt = closed.filter((t) => t.ambigua >= 2);
+    const mean = (list, f) => (list.length ? list.reduce((s, t) => s + f(t), 0) / list.length : null);
+    const real = (t) => t.r;
+    const best = (t) => (typeof t.r_max === "number" ? t.r_max : t.r);
+    const old = (t) => (typeof t.r_giornaliero === "number" ? t.r_giornaliero : t.r);
+    const count = (code) => amb.filter((t) => t.ambigua === code).length;
+    return {
+      eseguiti: done.length, ambigue: amb.length, risolte: count(1), non_risolte: count(2) + count(3) + count(4),
+      motivi: { barra: count(2), dati: count(3), vecchia: count(4) },
+      chiusi: closed.length,
+      r_medio_giornaliero: mean(closed, old), r_medio: mean(closed, real), r_medio_ottimista: mean(closed, best),
+      non_risolte_chiuse: doubt.length,
+      r_non_risolte_prudente: mean(doubt, real), r_non_risolte_ottimista: mean(doubt, best),
+    };
+  }
+
+  return { ambiguity, SETUPS, DIRS, CLASSES, PILLARS, EXITS, SMALL_SAMPLE, decodeBacktest, decodeJournal, filterTrades,
     chronological, confidence, maxDrawdown, losingStreak, median, summarize, groupBy, equityCurve, monthlyTable,
     euroSummary, classVerdict };
 })();

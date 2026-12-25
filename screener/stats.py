@@ -108,5 +108,34 @@ def breakdowns(trades: list[dict]) -> dict:
     return {name: group_by(trades, fn) for name, fn in keys.items()}
 
 
+def ambiguity(trades: list[dict]) -> dict:
+    """Stop o target, chi prima? `ambigua`: 0 nessun dubbio, 1 risolta con le barre intraday, 2 dubbio anche nella
+    singola barra intraday, 3 barre mancanti o incoerenti, 4 seduta troppo vecchia per averle. La forbice e' l'R
+    medio nel caso peggiore (quello registrato) e nel caso migliore."""
+    done = [t for t in trades if t.get("status") in ("aperto", "chiuso")]
+    amb = [t for t in done if t.get("ambigua")]
+    closed = [t for t in done if t.get("status") == "chiuso" and t.get("r") is not None]
+    open_doubt = [t for t in closed if t.get("ambigua", 0) >= 2]
+    mean = lambda xs: sum(xs) / len(xs) if xs else None
+    best = lambda t: t["r"] if t.get("r_max") is None else t["r_max"]
+    old = lambda t: t["r"] if t.get("r_giornaliero") is None else t["r_giornaliero"]
+    return {
+        "eseguiti": len(done),
+        "ambigue": len(amb),
+        "risolte": sum(1 for t in amb if t["ambigua"] == 1),
+        "non_risolte": sum(1 for t in amb if t["ambigua"] >= 2),
+        "motivi": {name: sum(1 for t in amb if t["ambigua"] == code)
+                   for name, code in (("barra", 2), ("dati", 3), ("vecchia", 4))},
+        "chiusi": len(closed),
+        "r_medio_giornaliero": mean([old(t) for t in closed]),
+        "r_medio": mean([t["r"] for t in closed]),
+        "r_medio_ottimista": mean([best(t) for t in closed]),
+        "non_risolte_chiuse": len(open_doubt),
+        "r_non_risolte_prudente": mean([t["r"] for t in open_doubt]),
+        "r_non_risolte_ottimista": mean([best(t) for t in open_doubt]),
+    }
+
+
 def full_stats(trades: list[dict]) -> dict:
-    return {"totale": summarize(trades), "ripartizioni": breakdowns(trades)}
+    return {"totale": summarize(trades), "ripartizioni": breakdowns(trades), "intraday": ambiguity(trades),
+            "intraday_long": ambiguity([t for t in trades if t.get("direction") == "long"])}

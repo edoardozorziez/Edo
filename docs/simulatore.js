@@ -9,6 +9,9 @@ const PILLAR_LABEL = { catalizzatore: "Catalizzatore", struttura: "Struttura", r
 const STATE_LABEL = { forte: "Forte", discreto: "Discreto", debole: "Debole", nd: "n/d" };
 const EXIT_LABEL = { stop: "Stop", pareggio: "Pareggio dopo T1", t2: "Target T2", tempo: "Tempo scaduto" };
 const STATUS_LABEL = { in_attesa: "In attesa", non_eseguito: "Non eseguito", aperto: "Aperto", chiuso: "Chiuso" };
+const EVENT_LABEL = { ingresso: "Ingresso", t1: "T1 (venduta metà)", t2: "Target T2", stop: "Stop", pareggio: "Stop a pareggio", tempo: "Uscita a tempo scaduto" };
+const RESOLUTION_LABEL = { giornaliera: "nessun dubbio sull'ordine dei prezzi", intraday_5m: "ordine ricostruito con barre a 5 minuti",
+  intraday_1h: "ordine ricostruito con barre a 1 ora", prudente: "ordine non ricostruibile: registrato il caso peggiore" };
 const LS_KEY = "screener.settings.v2";      // stesse impostazioni della pagina principale (sola lettura)
 const LIST_MAX = 200;
 
@@ -184,6 +187,43 @@ function renderSummary(trades, s) {
     ` · aperti ${s.aperti}, in attesa ${s.in_attesa}, non eseguiti ${nf0.format(s.non_eseguiti)}.` : "";
 }
 
+/* ---------- stop o target: chi e' arrivato prima? ---------- */
+function renderWhoFirst(trades) {
+  const a = SimStats.ambiguity(trades);
+  $("who-first").hidden = !a;
+  if (!a) return;
+  const share = (x, y) => {
+    if (!y) return "n/d";
+    const p = (x / y) * 100;
+    return (p > 0 && p < 10 ? nf1.format(p) : nf0.format(p)) + "%";
+  };
+  const r3 = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const R = (x) => fmtR(x, r3);
+  let text = a.ambigue
+    ? `Su ${nf0.format(a.eseguiti)} trade eseguiti, ${nf0.format(a.ambigue)} (${share(a.ambigue, a.eseguiti)}) hanno almeno una seduta dubbia. ` +
+      `Di questi, ${nf0.format(a.risolte)} (${share(a.risolte, a.ambigue)}) sono stati chiariti con le barre intraday e ${nf0.format(a.non_risolte)} no.`
+    : `Su ${nf0.format(a.eseguiti)} trade eseguiti nessuno ha sedute dubbie: l'ordine di stop e target è sempre certo.`;
+  if (a.chiusi && a.ambigue) {
+    text += ` R medio dei trade chiusi: ${R(a.r_medio)}; il risultato vero sta fra ${R(a.r_medio)} (tutti i dubbi andati male) e ${R(a.r_medio_ottimista)} (tutti andati bene). ` +
+      `Con la vecchia regola sulle sole barre giornaliere era ${R(a.r_medio_giornaliero)}.`;
+  }
+  $("first-text").textContent = text;
+  $("first-tiles").hidden = !a.ambigue;
+  $("first-tiles").replaceChildren(
+    tile("Trade con sedute dubbie", share(a.ambigue, a.eseguiti), nf0.format(a.ambigue) + " trade"),
+    tile("Dubbi chiariti", a.ambigue ? share(a.risolte, a.ambigue) : "n/d", nf0.format(a.risolte) + " con barre intraday"),
+    tile("Forbice: caso peggiore", R(a.r_medio), "R medio registrato"),
+    tile("Forbice: caso migliore", R(a.r_medio_ottimista), "R medio"),
+    tile("Solo i non chiariti", a.non_risolte_chiuse ? `${signed(a.r_non_risolte_prudente)} … ${signed(a.r_non_risolte_ottimista)} R` : "nessuno",
+      a.non_risolte_chiuse ? nf0.format(a.non_risolte_chiuse) + " trade: peggiore … migliore" : null),
+    tile("Vecchia regola", R(a.r_medio_giornaliero), "solo barre giornaliere"));
+  const why = [];
+  if (a.motivi.vecchia) why.push(`${nf0.format(a.motivi.vecchia)} perché la seduta è troppo vecchia per avere barre intraday`);
+  if (a.motivi.barra) why.push(`${nf0.format(a.motivi.barra)} perché stop e target stanno nella stessa barra intraday`);
+  if (a.motivi.dati) why.push(`${nf0.format(a.motivi.dati)} perché le barre intraday mancano o non tornano con quella giornaliera`);
+  $("first-note").textContent = why.length ? "Non chiariti: " + why.join("; ") + "." : "";
+}
+
 /* ---------- grafico: R cumulato e drawdown (due riquadri, stesso asse del tempo) ---------- */
 function niceTicks(lo, hi, n) {
   if (hi - lo < 1e-9) hi = lo + 1;
@@ -332,6 +372,14 @@ function renderBreakdowns(trades) {
 }
 
 /* ---------- elenco trade ---------- */
+function eventList(t) {
+  if (!Array.isArray(t.eventi) || !t.eventi.length) return null;
+  return h("ul", { class: "tr-events" }, t.eventi.map((e) => h("li", { class: "tk" },
+    h("b", { text: EVENT_LABEL[e.tipo] || e.tipo }),
+    ` ${fmt(e.prezzo)} — ${fmtDate(e.data)}` +
+    (e.ora ? ` ore ${e.ora} (ora italiana)` : e.tipo === "tempo" ? ", in chiusura" : ", ora non disponibile"))));
+}
+
 function tradeRow(t) {
   const res = t.status === "chiuso" ? Money.tradeResult({ amount: state.amount, fee: state.settings.fees[t.region], entry: t.entry,
     fill: t.fill, x1: t.x1, x2: t.x2, fx: t.fx_eur, direction: t.direction }) : null;
@@ -341,6 +389,9 @@ function tradeRow(t) {
   const bits = [`ingresso ${fmt(t.entry)}`, `stop ${fmt(t.stop)}`, `T1 ${fmt(t.t1)}`, `T2 ${fmt(t.t2)}`];
   if (isNum(t.fill)) bits.push(`eseguito ${fmt(t.fill)}`);
   if (t.status === "chiuso") bits.push(`uscita ${fmtDate(t.exit_date)} dopo ${t.sessions} ${t.sessions === 1 ? "seduta" : "sedute"}`);
+  const events = eventList(t);
+  const doubt = t.ambigua > 0 || (events && t.risoluzione);
+  const label = t.risoluzione || (t.ambigua === 1 ? "intraday_1h" : t.ambigua >= 2 ? "prudente" : null);
   return h("li", {},
     h("div", { class: "tr-head" },
       h("span", {}, h("a", { href: tv, target: "_blank", rel: "noopener noreferrer", text: t.ticker }),
@@ -349,7 +400,10 @@ function tradeRow(t) {
     h("div", { class: "tk", text: `${SETUP_LABEL[t.setup] || t.setup} · ${t.direction === "long" ? "long" : "short"} · ${CLASS_LABEL[t.classe] || "n/d"}` }),
     h("div", { class: "tk" }, h("b", { text: outcome }),
       res && res.shares ? ` · ${fmtEur(res.net)} (${nf0.format(res.shares)} az.)` : res ? " · importo insufficiente per 1 azione" : ""),
-    h("div", { class: "tk", text: bits.join(" · ") }));
+    h("div", { class: "tk", text: bits.join(" · ") }),
+    events,
+    doubt && label ? h("div", { class: "tk tr-res", text: "Stop o target: " + RESOLUTION_LABEL[label] +
+      (label === "prudente" && isNum(t.r_max) && t.r_max !== t.r ? ` (nel caso migliore ${fmtR(t.r_max)})` : "") }) : null);
 }
 
 function renderTrades(trades) {
@@ -388,6 +442,7 @@ function render() {
   content.hidden = false;
   const s = SimStats.summarize(trades);
   renderSummary(trades, s);
+  renderWhoFirst(trades);
   renderChart(SimStats.equityCurve(trades));
   renderBreakdowns(trades);
   renderTrades(trades);

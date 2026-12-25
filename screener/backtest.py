@@ -13,9 +13,10 @@ import numpy as np
 import pandas as pd
 
 from .indicators import catalyst_mask, compute
+from .intraday import replay
 from .profile import CLASSI, PILASTRI
 from .report import analyze_technical, build_result, is_precandidate, sanitize
-from .simulator import ESITI, NOTA_GAP, NOTA_PREZZO, STATI_TRADE, simulate
+from .simulator import ESITI, NOTA_GAP, NOTA_PREZZO, STATI_TRADE
 from .stats import full_stats
 
 SETUPS = ("retest_13ema", "rottura_massimo")
@@ -23,7 +24,7 @@ DIRS = ("long", "short")
 STATO_CODE = {"forte": "f", "discreto": "d", "debole": "x", "nd": "n"}
 FIELDS = ["data", "ticker", "setup", "direzione", "classe", "pilastri", "conformita", "stato", "R", "esito",
           "sedute", "ingresso", "stop", "t1", "t2", "eseguito", "uscita1", "uscita2", "eur", "mfe", "mae",
-          "uscita_dopo_giorni"]
+          "uscita_dopo_giorni", "ambigua", "r_max", "r_giornaliero"]
 
 
 def signal_days(ind: pd.DataFrame, cfg: dict, start: date, min_bars: int) -> list[int]:
@@ -78,6 +79,25 @@ def signals_at(ind: pd.DataFrame, t: int, meta: dict, cfg: dict, fx_usd: float |
     return build_result(meta, day, cfg, fx_usd, fund_as_of(fund, ind.index[t].date(), cfg), tech, fx_eur)
 
 
+RESULT_KEYS = ("status", "reason", "note", "r", "sessions", "fill", "x1", "x2", "mfe", "mae", "ambigua",
+               "r_max", "r_giornaliero", "sedute_ambigue", "sedute_risolte")
+
+
+def resolve_trades(trades: list[dict], df: pd.DataFrame, cfg: dict, fetcher) -> None:
+    """Rigioca con le barre a 1 ora i soli trade di un titolo che hanno sedute ambigue (modifica sul posto)."""
+    ms = cfg["simulator"]["max_sedute"]
+    for t in trades:
+        if not t.get("sedute_ambigue"):
+            continue
+        a = int(df.index.searchsorted(pd.Timestamp(t["date"]), side="right"))
+        bars = df.iloc[a:a + ms]
+        days = [d.strftime("%Y-%m-%d") for d in bars.index]
+        res = replay(t, *(bars[k].to_numpy() for k in ("Open", "High", "Low", "Close")), max_sedute=ms, days=days,
+                     intraday=fetcher.provider(t["ticker"], days, intervals=("1h",)))
+        t.update({k: res[k] for k in RESULT_KEYS})
+        t["exit_date"] = None if res["exit_i"] is None else days[res["exit_i"]]
+
+
 def signals_for(df: pd.DataFrame, meta: dict, cfg: dict, days: list[int], fx_usd, fx_eur,
                 fund: dict | None) -> list[dict]:
     """Trade simulati per un titolo. fx_usd / fx_eur: funzioni data -> cambio."""
@@ -93,7 +113,7 @@ def signals_for(df: pd.DataFrame, meta: dict, cfg: dict, days: list[int], fx_usd
             continue
         a, b = t + 1, t + 1 + ms
         for s in r["setups"]:
-            res = simulate(s, o[a:b], h[a:b], lo[a:b], c[a:b], ms)
+            res = replay(s, o[a:b], h[a:b], lo[a:b], c[a:b], ms)     # senza barre intraday: caso prudente
             exit_date = None if res["exit_i"] is None else ind.index[a + res["exit_i"]].strftime("%Y-%m-%d")
             prof = r["profile"]
             out.append({
@@ -103,8 +123,8 @@ def signals_for(df: pd.DataFrame, meta: dict, cfg: dict, days: list[int], fx_usd
                 "pilastri": {p["id"]: p["stato"] for p in prof["pilastri"]},
                 "conformita": prof["conformita_corso"]["soddisfatti"],
                 "entry": s["entry"], "stop": s["stop"], "t1": s["t1"], "t2": s["t2"], "fx_eur": eur,
-                **{k: res[k] for k in ("status", "reason", "note", "r", "sessions", "fill", "x1", "x2",
-                                       "mfe", "mae")},
+                "order_type": s["order_type"], "limit": s.get("limit"),
+                **{k: res[k] for k in RESULT_KEYS},
             })
     return out
 
@@ -119,6 +139,11 @@ def _rnd(x, sig: int = 6):
 
 def _r3(x):
     return None if x is None else _rnd(round(float(x), 3))
+
+
+def _differs(value, r):
+    """Le colonne r_max e r_giornaliero si scrivono solo quando diverse da R (file piu' piccolo)."""
+    return None if value is None or r is None or _r3(value) == _r3(r) else _r3(value)
 
 
 def encode_trades(trades: list[dict]) -> tuple[list, list]:
@@ -139,7 +164,8 @@ def encode_trades(trades: list[dict]) -> tuple[list, list]:
             CLASSI.index(t["classe"]), "".join(STATO_CODE[t["pilastri"][p]] for p in PILASTRI), t["conformita"],
             STATI_TRADE.index(t["status"]), _r3(t["r"]), esito, t["sessions"],
             _rnd(t["entry"]), _rnd(t["stop"]), _rnd(t["t1"]), _rnd(t["t2"]), _rnd(t["fill"]), _rnd(t["x1"]),
-            _rnd(t["x2"]), _rnd(t["fx_eur"], 4), _r3(t["mfe"]), _r3(t["mae"]), gap])
+            _rnd(t["x2"]), _rnd(t["fx_eur"], 4), _r3(t["mfe"]), _r3(t["mae"]), gap, t.get("ambigua", 0),
+            _differs(t.get("r_max"), t["r"]), _differs(t.get("r_giornaliero"), t["r"])])
     return tickers, rows
 
 
@@ -148,7 +174,7 @@ def decode_trades(payload: dict) -> list[dict]:
     inv = {v: k for k, v in STATO_CODE.items()}
     out = []
     for row in payload["trades"]:
-        d = dict(zip(FIELDS, row))
+        d = dict(zip(payload.get("fields", FIELDS), row))
         tk = payload["tickers"][d["ticker"]]
         status = STATI_TRADE[d["stato"]]
         out.append({
@@ -162,6 +188,9 @@ def decode_trades(payload: dict) -> list[dict]:
             "x1": d["uscita1"], "x2": d["uscita2"], "fx_eur": d["eur"], "mfe": d["mfe"], "mae": d["mae"],
             "exit_date": None if d["uscita_dopo_giorni"] is None else
             (date.fromisoformat(d["data"]) + timedelta(days=d["uscita_dopo_giorni"])).isoformat(),
+            "ambigua": d.get("ambigua", 0),
+            "r_max": d["R"] if d.get("r_max") is None else d["r_max"],
+            "r_giornaliero": d["R"] if d.get("r_giornaliero") is None else d["r_giornaliero"],
         })
     return out
 

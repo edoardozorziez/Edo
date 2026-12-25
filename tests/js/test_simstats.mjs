@@ -105,3 +105,25 @@ test("classVerdict", () => {
   assert.equal(S.classVerdict({ setup_completo: g(-0.1, [0, 0]), solo_osservazione: g(0, [0, 0]) }), "no");
   assert.equal(S.classVerdict({ setup_completo: g(1, [1, 1], 5), solo_osservazione: g(0, [0, 0]) }), "poco_dati");
 });
+
+test("stop o target: conteggi, forbice e file senza le colonne v4", () => {
+  const t = (r, ambigua, r_max = r, r_giornaliero = r) => T(r, 0, { ambigua, r_max, r_giornaliero });
+  const a = S.ambiguity([t(1, 0), t(-1, 1, -1, 1.75), t(-1, 3, 0.75, 1.75), t(-1, 4, 0.75), t(null, 0, null, null)]);
+  assert.deepEqual([a.eseguiti, a.ambigue, a.risolte, a.non_risolte, a.non_risolte_chiuse], [5, 3, 1, 2, 2]);
+  assert.deepEqual(a.motivi, { barra: 0, dati: 1, vecchia: 1 });
+  close(a.r_medio, -0.5);
+  close(a.r_medio_ottimista, (1 - 1 + 0.75 + 0.75) / 4);
+  close(a.r_medio_giornaliero, (1 + 1.75 + 1.75 - 1) / 4);
+  close(a.r_non_risolte_prudente, -1);
+  close(a.r_non_risolte_ottimista, 0.75);
+  assert.equal(S.ambiguity([T(1)]), null);
+  const fields = ["data", "ticker", "setup", "direzione", "classe", "pilastri", "conformita", "stato", "R", "esito",
+    "sedute", "ingresso", "stop", "t1", "t2", "eseguito", "uscita1", "uscita2", "eur", "mfe", "mae",
+    "uscita_dopo_giorni", "ambigua", "r_max", "r_giornaliero"];
+  const row = ["2025-01-02", 0, 0, 0, 0, "ffff", 7, 3, -1, 0, 1, 100, 98, 103, 104, 100, 98, 98, 0.9, 0, -1, 1, 3, 0.75, null];
+  const [d] = S.decodeBacktest({ format: 1, region: "us", fields, tickers: [["A", "NYSE:A", "USD"]], trades: [row] });
+  assert.deepEqual([d.ambigua, d.r_max, d.r_giornaliero], [3, 0.75, -1]);
+  const [old] = S.decodeBacktest({ format: 1, region: "us", fields: fields.slice(0, 22), tickers: [["A", "NYSE:A", "USD"]], trades: [row.slice(0, 22)] });
+  assert.equal(old.ambigua, undefined);
+  assert.equal(S.ambiguity([old]), null);
+});

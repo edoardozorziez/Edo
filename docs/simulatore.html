@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <title>Simulatore – Screener swing</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  .tiles[hidden] { display: none; }
+  ul.tr-events { list-style: none; margin: 3px 0 0; padding: 0 0 0 8px; }
+  .trades ul.tr-events li { padding: 0; border: 0; font-size: .78rem; }
+  .tr-res { font-style: italic; }
+</style>
 </head>
 <body class="sim">
 <header class="top">
@@ -44,6 +50,13 @@
         <dl id="tiles" class="tiles"></dl>
         <p id="outcomes" class="hint"></p>
       </section>
+      <section class="panel" id="who-first" aria-labelledby="h-first" hidden>
+        <h2 id="h-first">Stop o target: chi è arrivato prima?</h2>
+        <p class="hint">La barra di una giornata dice <em>quali</em> prezzi sono stati toccati, non <em>in che ordine</em>. Se nella stessa seduta ci stanno sia lo stop sia un target (o l'ingresso e uno dei due), il guadagno o la perdita dipendono da chi è arrivato prima. Quando succede, il simulatore guarda le barre più piccole di Yahoo (5 minuti per gli ultimi 60 giorni, 1 ora per gli ultimi 730) e rigioca la seduta in ordine di tempo. Se non bastano, registra il caso <em>peggiore</em>.</p>
+        <p id="first-text" class="summary"></p>
+        <dl id="first-tiles" class="tiles"></dl>
+        <p id="first-note" class="hint"></p>
+      </section>
       <section class="panel" aria-labelledby="h-curve">
         <h2 id="h-curve">Risultati cumulati in R <a class="help" href="guida.html#g-drawdown" title="Spiegazione nella guida: R e drawdown" aria-label="Spiegazione nella guida: R e drawdown">?</a></h2>
         <p class="hint">Somma dei risultati di tutti i trade chiusi, in ordine di uscita, come se avessi preso ogni segnale rischiando sempre la stessa cifra. Sotto: la discesa dal massimo precedente (drawdown).</p>
@@ -69,7 +82,7 @@
           <li><b>R</b> è il risultato in multipli del rischio iniziale: +1 R = hai guadagnato quanto rischiavi, −1 R = hai perso quanto rischiavi. Non dipende da quanto investi.</li>
           <li><b>Liste di oggi.</b> Il passato è simulato sui titoli che sono negli indici <em>adesso</em>: chi è fallito, è stato tolto o è crollato non c'è. I risultati storici sono quindi probabilmente più belli del vero (bias di sopravvivenza).</li>
           <li><b>Float attuale.</b> Del float e dei frazionamenti si conosce solo il valore di oggi; la notizia è approssimata con le date degli earnings, quando Yahoo le fornisce.</li>
-          <li><b>Barre giornaliere.</b> Se in un giorno vengono toccati sia stop sia target si assume prima lo stop (prudente). Nel giorno d'ingresso l'ordine reale dei prezzi non è noto: in qualche caso il risultato può risultare migliore o peggiore del vero.</li>
+          <li><b>Ordine dei prezzi.</b> Le sedute dubbie si ricostruiscono con barre a 5 minuti o a 1 ora; dove non è possibile si registra il caso peggiore (vedi «Stop o target: chi è arrivato prima?»). Dopo T1 lo stop a pareggio vale subito, anche nella stessa seduta: si presume che tu lo sposti appena incassata la metà.</li>
           <li><b>Costi.</b> Nessuno scivolamento oltre a quello modellato (gap), niente spread, tasse, cambio valuta, costi di prestito per gli short. In Giappone e Hong Kong molti titoli si comprano solo a lotti (es. 100 azioni): qui il limite è ignorato.</li>
           <li><b>Segnali indipendenti.</b> Si contano tutti i segnali, senza limiti di capitale né di posizioni aperte: con pochi soldi ne avresti presi solo alcuni, con risultati diversi. Segnali dello stesso periodo si assomigliano, quindi l'incertezza vera è <em>maggiore</em> dell'intervallo mostrato.</li>
           <li><b>Prova in tempo reale.</b> Non può essere influenzata dal futuro, ma è partita da poco: servono almeno 30 trade chiusi prima di trarre conclusioni, meglio molti di più.</li>

@@ -5,7 +5,10 @@
   python backtest.py --region all
   python backtest.py --region us --max-ticker 50     # prova veloce
 
-Prezzi, cambi e fondamentali scaricati da Yahoo restano in .cache/ (non committata): un secondo lancio
+Le sedute in cui non si sa se e' arrivato prima lo stop o il target si risolvono con le barre a 1 ora di Yahoo
+(ultimi 730 giorni), scaricate solo per i titoli che ne hanno bisogno. `--no-intraday` salta questo passaggio.
+
+Prezzi, cambi, barre orarie e fondamentali scaricati da Yahoo restano in .cache/ (non committata): un secondo lancio
 nello stesso giorno non scarica di nuovo. `--refresh` ignora la cache.
 """
 from __future__ import annotations
@@ -22,8 +25,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from screener.backtest import build_output, candidate_days, fx_on, signals_for
+from screener.backtest import build_output, candidate_days, fx_on, resolve_trades, signals_for
 from screener.config import ROOT, load_settings
+from screener.intraday import Fetcher
 
 OUT_DIR = ROOT / "docs" / "data" / "backtest"
 CACHE_DIR = ROOT / ".cache"
@@ -134,6 +138,26 @@ def load_fundamentals(tickers, cfg, refresh) -> dict[str, dict]:
     return out
 
 
+def resolve_intraday(trades: list[dict], data: dict, cfg: dict, workers: int = 4) -> dict:
+    """Barre a 1 ora per i titoli con sedute ambigue recenti, poi si rigiocano quei soli trade."""
+    fetcher = Fetcher(log=log)
+    by_ticker: dict[str, list[dict]] = {}
+    for t in trades:
+        if t.get("sedute_ambigue"):
+            by_ticker.setdefault(t["ticker"], []).append(t)
+    cutoff = (fetcher.today - timedelta(days=740)).isoformat()     # segnali piu' vecchi: nessuna barra oraria
+    need = sorted(k for k, v in by_ticker.items() if any(t["date"] >= cutoff for t in v))
+    log(f"  barre a 1 ora per {len(need)} titoli con sedute ambigue")
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futures = ex.map(lambda k: fetcher.sessions(k, "1h", max(t["date"] for t in by_ticker[k])), need)
+        for i, _ in enumerate(futures, 1):
+            if i % 100 == 0:
+                log(f"  barre a 1 ora {i}/{len(need)}")
+    for ticker, group in by_ticker.items():
+        resolve_trades(group, data[ticker], cfg, fetcher)
+    return {"tickers_1h": len(need), "tickers_1h_failed": len(fetcher.failed)}
+
+
 # ------------------------------------------------------------------ calcolo (processi paralleli)
 def _fx_funcs(fx: dict[str, pd.Series], currency: str):
     cur, eur = fx.get(currency), fx.get("EUR")
@@ -166,7 +190,7 @@ def _pass2(args):
 
 
 def run_region(region: str, cfg: dict, anni: int, max_ticker: int | None, refresh: bool, out_dir: Path,
-               workers: int) -> dict | None:
+               workers: int, intraday: bool = True) -> dict | None:
     from screener.universe import load_universe
 
     t0 = time.time()
@@ -225,7 +249,14 @@ def run_region(region: str, cfg: dict, anni: int, max_ticker: int | None, refres
                 errors.append(err)
     for e in errors[:10]:
         log(f"  errore: {e}")
-    counts = {"universe": len(tickers), "usable": len(data), "candidate_tickers": len(days),
+    extra = {}
+    if intraday:
+        log(f"[{region}] {len(trades)} segnali ({time.time() - t0:.0f}s). Passata 3: ordine dei prezzi...")
+        try:
+            extra = resolve_intraday(trades, data, cfg)
+        except Exception as e:                # i trade restano con l'ipotesi prudente
+            log(f"[{region}] risoluzione intraday interrotta: {type(e).__name__}: {e}")
+    counts = {**extra, "universe": len(tickers), "usable": len(data), "candidate_tickers": len(days),
               "with_float": n_float, "with_earnings": n_earn, "errors": len(errors)}
     end = max(d.index[-1] for d in data.values()).strftime("%Y-%m-%d")
     out = build_output(region, trades, cfg, anni, start, end, counts, max_ticker)
@@ -237,6 +268,8 @@ def run_region(region: str, cfg: dict, anni: int, max_ticker: int | None, refres
     s = out["stats"]["totale"]
     log(f"[{region}] scritto {path} ({path.stat().st_size / 1e6:.2f} MB, {time.time() - t0:.0f}s): "
         f"segnali {s['segnali']}, chiusi {s['chiusi']}, R medio {s['r_medio']}, vincenti {s['perc_vincenti']}")
+    log(f"[{region}] ambiguita' (tutti): {out['stats']['intraday']}")
+    log(f"[{region}] ambiguita' (long): {out['stats']['intraday_long']}")
     return out
 
 
@@ -249,6 +282,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", help="cartella di uscita")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--config")
+    ap.add_argument("--no-intraday", action="store_true", help="niente barre a 1 ora: sedute ambigue tutte prudenti")
     a = ap.parse_args(argv)
     cfg = load_settings(a.config)
     out_dir = Path(a.out) if a.out else (CACHE_DIR / "prova" if a.max_ticker else OUT_DIR)
@@ -256,7 +290,7 @@ def main(argv=None) -> int:
     failures = 0
     for r in regions:
         try:
-            if run_region(r, cfg, a.anni, a.max_ticker, a.refresh, out_dir, a.workers) is None:
+            if run_region(r, cfg, a.anni, a.max_ticker, a.refresh, out_dir, a.workers, not a.no_intraday) is None:
                 failures += 1
         except Exception as e:
             failures += 1

@@ -4,6 +4,9 @@ Ogni segnale pubblicato dallo scan viene registrato; a ogni scan successivo dell
 non conclusi vengono rieseguiti con lo stesso motore del backtest (screener/simulator.py) sulle sole sedute
 successive al segnale e gia' concluse. Un trade chiuso o non eseguito non viene piu' toccato.
 
+Per ogni evento (ingresso, T1, T2, stop, uscita) si salvano data e, con le barre a 5 minuti, ora italiana; le
+sedute in cui non si sa cosa sia successo prima si risolvono con le barre intraday (screener/intraday.py).
+
   python -m screener.journal --region europe      # aggiunge i segnali dell'ultimo scan e aggiorna i trade
 """
 from __future__ import annotations
@@ -18,8 +21,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .config import ROOT, load_settings
+from .intraday import Fetcher, replay
 from .report import sanitize
-from .simulator import simulate_frame
 
 DATA_DIR = ROOT / "docs" / "data"
 JOURNAL_NAME = "journal.json"
@@ -101,15 +104,32 @@ def add_signals(journal: dict, payload: dict, max_sedute: int) -> int:
                 "status": "in_attesa", "reason": None, "note": None, "r": None, "sessions": 0,
                 "fill": None, "x1": None, "x2": None, "t1_hit": False, "mfe": None, "mae": None,
                 "fill_date": None, "exit_date": None,
+                "risoluzione": None, "ambigua": 0, "r_max": None, "r_giornaliero": None, "eventi": [],
             })
     return added
 
 
-def open_tickers(journal: dict, region: str) -> dict[str, str]:
-    """Ticker con trade non conclusi -> data del segnale piu' vecchio."""
+def _missing_times(t: dict) -> bool:
+    return any(e.get("ora") is None and e.get("tipo") != "tempo" for e in t.get("eventi") or [])
+
+
+def _needs_update(t: dict, today: date | None = None) -> bool:
+    """Trade non conclusi; trade chiusi prima della v4 (senza eventi); con `today`, anche i chiusi recenti a cui
+    manca ancora l'ora di un evento (le barre a 5 minuti restano scaricabili per circa 60 giorni)."""
+    if t["status"] in OPEN_STATES:
+        return True
+    if t["status"] != "chiuso":
+        return False
+    if "eventi" not in t:
+        return True
+    return today is not None and _missing_times(t) and (today - date.fromisoformat(t["date"])).days <= 55
+
+
+def open_tickers(journal: dict, region: str, today: date | None = None) -> dict[str, str]:
+    """Ticker con trade da aggiornare -> data del segnale piu' vecchio."""
     out: dict[str, str] = {}
     for t in journal["trades"]:
-        if t["region"] == region and t["status"] in OPEN_STATES:
+        if t["region"] == region and _needs_update(t, today):
             out[t["ticker"]] = min(out.get(t["ticker"], t["date"]), t["date"])
     return out
 
@@ -125,8 +145,9 @@ def _split_factor(trade: dict, df: pd.DataFrame) -> float:
     return f if abs(f - 1) > 0.05 else 1.0
 
 
-def update_trade(trade: dict, df: pd.DataFrame) -> None:
-    """Riesegue da zero un trade non concluso sulle sedute successive al segnale presenti in df."""
+def update_trade(trade: dict, df: pd.DataFrame, fetcher: Fetcher | None = None) -> None:
+    """Riesegue da zero un trade sulle sedute successive al segnale presenti in df. Con `fetcher` risolve le sedute
+    ambigue e registra l'ora degli eventi (5 minuti; 1 ora come ripiego per le sole sedute ambigue)."""
     f = _split_factor(trade, df)
     if f != 1.0:
         for k in ("price", "entry", "limit", "stop", "t1", "t2"):
@@ -134,34 +155,61 @@ def update_trade(trade: dict, df: pd.DataFrame) -> None:
                 trade[k] = round(trade[k] * f, 6)
         trade["note"] = "livelli riscalati per frazionamento"
     bars = df[df.index > pd.Timestamp(trade["date"])]
-    res = simulate_frame(trade, bars, trade.get("max_sedute", 10))
-    for k in ("status", "reason", "r", "sessions", "fill", "x1", "x2", "t1_hit", "mfe", "mae"):
+    days = [d.strftime("%Y-%m-%d") for d in bars.index]
+    provider = fetcher.provider(trade["ticker"], days) if fetcher else None
+    res = replay(trade, *(bars[k].to_numpy() for k in ("Open", "High", "Low", "Close")),
+                 max_sedute=trade.get("max_sedute", 10), days=days, intraday=provider, orari=True)
+    for k in ("status", "reason", "r", "sessions", "fill", "x1", "x2", "t1_hit", "mfe", "mae", "r_max",
+              "r_giornaliero", "ambigua", "risoluzione", "eventi"):
         v = res[k]
         trade[k] = round(v, 4) if isinstance(v, float) else v
     if res["note"]:
         trade["note"] = res["note"]
-    day = lambda i: None if i is None else bars.index[i].strftime("%Y-%m-%d")
+    day = lambda i: None if i is None else days[i]
     trade["fill_date"], trade["exit_date"] = day(res["fill_i"]), day(res["exit_i"])
 
 
-def update_region(journal: dict, region: str, data: dict[str, pd.DataFrame], now_utc: datetime) -> int:
+def _improves(old: dict, new: dict) -> bool:
+    """Un trade gia' chiuso si tocca solo per aggiungere informazione (orari, ordine dei prezzi), mai per perderla."""
+    if new["status"] != "chiuso" or new["fill_date"] != old.get("fill_date"):
+        return False
+    timed = lambda t: sum(1 for e in t.get("eventi") or [] if e.get("ora"))
+    lost = old.get("risoluzione") != "prudente" and new["risoluzione"] == "prudente"
+    return timed(new) > timed(old) and not lost
+
+
+def update_region(journal: dict, region: str, data: dict[str, pd.DataFrame], now_utc: datetime,
+                  fetcher: Fetcher | None = None) -> int:
     limit = pd.Timestamp(last_complete_date(region, now_utc))
+    today = now_utc.date() if fetcher else None
     n = 0
     for t in journal["trades"]:
-        if t["region"] != region or t["status"] not in OPEN_STATES:
+        if t["region"] != region:
+            continue
+        if t["status"] == "non_eseguito" and "eventi" not in t:      # diario precedente alla v4
+            t.update(risoluzione="giornaliera", ambigua=0, r_max=None, r_giornaliero=None, eventi=[])
+        if not _needs_update(t, today):
             continue
         df = data.get(t["ticker"])
         if df is None:
             continue
-        update_trade(t, df[df.index <= limit])
+        frozen = t["status"] == "chiuso" and "eventi" in t
+        new = dict(t)
+        update_trade(new, df[df.index <= limit], fetcher)
+        if frozen and not _improves(t, new):
+            continue
+        if new["status"] != "chiuso" and t["status"] == "chiuso":    # storia incompleta: non riaprire
+            continue
+        t.update(new)
         n += 1
     return n
 
 
 def run(region: str, cfg: dict, data: dict[str, pd.DataFrame] | None = None, out_dir: Path = DATA_DIR,
-        now_utc: datetime | None = None, download=None, log=print) -> dict:
+        now_utc: datetime | None = None, download=None, log=print, fetcher: Fetcher | None = None) -> dict:
     """Aggiunge i segnali di <out_dir>/<region>.json e aggiorna i trade aperti. `data`: barre gia' scaricate
-    dallo scan; si scarica solo cio' che manca."""
+    dallo scan; si scarica solo cio' che manca. `fetcher`: barre intraday (di default Yahoo, solo se non e' stato
+    passato un `download` finto)."""
     now_utc = now_utc or datetime.now(timezone.utc)
     max_sedute = cfg["simulator"]["max_sedute"]
     path = Path(out_dir) / JOURNAL_NAME
@@ -170,7 +218,9 @@ def run(region: str, cfg: dict, data: dict[str, pd.DataFrame] | None = None, out
     scan_file = Path(out_dir) / f"{region}.json"
     if scan_file.exists():
         added = add_signals(journal, json.loads(scan_file.read_text(encoding="utf-8")), max_sedute)
-    need = open_tickers(journal, region)
+    if fetcher is None and download is None:
+        fetcher = Fetcher(today=now_utc.date(), log=log)
+    need = open_tickers(journal, region, now_utc.date() if fetcher else None)
     data = dict(data or {})
     missing = sorted(t for t in need if t not in data or data[t].index[0] > pd.Timestamp(need[t]))
     if missing:
@@ -181,7 +231,7 @@ def run(region: str, cfg: dict, data: dict[str, pd.DataFrame] | None = None, out
         data.update(got)
         for e in errors[:5]:
             log(f"  diario: {e}")
-    updated = update_region(journal, region, data, now_utc)
+    updated = update_region(journal, region, data, now_utc, fetcher)
     journal["updated"][region] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     save_journal(path, journal)
     log(f"[{region}] diario: {added} nuovi segnali, {updated} trade aggiornati, {len(journal['trades'])} in tutto")

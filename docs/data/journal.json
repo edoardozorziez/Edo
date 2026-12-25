@@ -3,9 +3,9 @@
  "start": "2026-12-22",
  "max_sedute": 10,
  "updated": {
-  "asia": "2026-12-25T09:10:03Z",
-  "europe": "2026-12-24T17:48:27Z",
-  "us": "2026-12-24T22:09:08Z"
+  "asia": "2026-12-25T11:04:57Z",
+  "europe": "2026-12-25T11:04:59Z",
+  "us": "2026-12-25T11:04:59Z"
  },
  "trades": [
   {
@@ -47,7 +47,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|ACAD|retest_13ema",
@@ -85,10 +90,25 @@
    "x1": null,
    "x2": null,
    "t1_hit": false,
-   "mfe": 0.5253,
+   "mfe": 0.5303,
    "mae": -0.6263,
    "fill_date": "2026-12-22",
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 18.48,
+     "seduta": "2026-12-22",
+     "data": "2026-12-22",
+     "ora": "15:30",
+     "ora_borsa": "09:30",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "us|2026-12-21|AMSF|rottura_massimo",
@@ -129,7 +149,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|ARWR|retest_13ema",
@@ -170,7 +195,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|CNK|rottura_massimo",
@@ -211,7 +241,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|ENTG|retest_13ema",
@@ -249,10 +284,34 @@
    "x1": 143.97,
    "x2": 143.97,
    "t1_hit": false,
-   "mfe": 0.0,
+   "mfe": 0.0116,
    "mae": -0.5,
    "fill_date": "2026-12-22",
-   "exit_date": "2026-12-22"
+   "exit_date": "2026-12-22",
+   "r_max": -0.5,
+   "r_giornaliero": -0.5,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 146.77,
+     "seduta": "2026-12-22",
+     "data": "2026-12-22",
+     "ora": "15:30",
+     "ora_borsa": "09:30",
+     "barra": "5m"
+    },
+    {
+     "tipo": "stop",
+     "prezzo": 143.97,
+     "seduta": "2026-12-22",
+     "data": "2026-12-22",
+     "ora": "15:30",
+     "ora_borsa": "09:30",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "us|2026-12-21|UPBD|rottura_massimo",
@@ -284,16 +343,40 @@
    "status": "chiuso",
    "reason": "stop",
    "note": null,
-   "r": -1.0,
-   "sessions": 1,
-   "fill": 30.17,
+   "r": -1.0237,
+   "sessions": 2,
+   "fill": 30.13,
    "x1": 31.86,
    "x2": 31.86,
    "t1_hit": false,
    "mfe": 0.0,
-   "mae": -1.0,
-   "fill_date": "2026-12-23",
-   "exit_date": "2026-12-23"
+   "mae": -1.0237,
+   "fill_date": "2026-12-22",
+   "exit_date": "2026-12-23",
+   "r_max": -1.0237,
+   "r_giornaliero": -1.0237,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 30.13,
+     "seduta": "2026-12-22",
+     "data": "2026-12-22",
+     "ora": "15:30",
+     "ora_borsa": "09:30",
+     "barra": "5m"
+    },
+    {
+     "tipo": "stop",
+     "prezzo": 31.86,
+     "seduta": "2026-12-23",
+     "data": "2026-12-23",
+     "ora": "15:30",
+     "ora_borsa": "09:30",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "us|2026-12-21|VST|rottura_massimo",
@@ -334,7 +417,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|ADSK|retest_13ema",
@@ -375,7 +463,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|AIN|retest_13ema",
@@ -416,7 +509,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|BCO|retest_13ema",
@@ -457,7 +555,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|BJRI|retest_13ema",
@@ -498,7 +601,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|COCO|rottura_massimo",
@@ -539,7 +647,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|EXLS|retest_13ema",
@@ -580,7 +693,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|EXPE|retest_13ema",
@@ -621,7 +739,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|GEO|retest_13ema",
@@ -662,7 +785,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|LYFT|retest_13ema",
@@ -700,10 +828,34 @@
    "x1": 15.72,
    "x2": 15.72,
    "t1_hit": false,
-   "mfe": 0.7297,
+   "mfe": 0.5676,
    "mae": -1.1081,
    "fill_date": "2026-12-22",
-   "exit_date": "2026-12-24"
+   "exit_date": "2026-12-24",
+   "r_max": -1.1081,
+   "r_giornaliero": -1.1081,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 15.31,
+     "seduta": "2026-12-22",
+     "data": "2026-12-22",
+     "ora": "16:10",
+     "ora_borsa": "10:10",
+     "barra": "5m"
+    },
+    {
+     "tipo": "stop",
+     "prezzo": 15.72,
+     "seduta": "2026-12-24",
+     "data": "2026-12-24",
+     "ora": "15:30",
+     "ora_borsa": "09:30",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "us|2026-12-21|MOH|retest_13ema",
@@ -744,7 +896,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|NABL|retest_13ema",
@@ -776,16 +933,40 @@
    "status": "chiuso",
    "reason": "stop",
    "note": null,
-   "r": -0.6111,
-   "sessions": 1,
-   "fill": 5.27,
+   "r": -1.0,
+   "sessions": 2,
+   "fill": 5.34,
    "x1": 5.16,
    "x2": 5.16,
    "t1_hit": false,
-   "mfe": 0.0,
-   "mae": -0.6111,
-   "fill_date": "2026-12-23",
-   "exit_date": "2026-12-23"
+   "mfe": 1.3333,
+   "mae": -1.0,
+   "fill_date": "2026-12-22",
+   "exit_date": "2026-12-23",
+   "r_max": -1.0,
+   "r_giornaliero": -1.0,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 5.34,
+     "seduta": "2026-12-22",
+     "data": "2026-12-22",
+     "ora": "19:15",
+     "ora_borsa": "13:15",
+     "barra": "5m"
+    },
+    {
+     "tipo": "stop",
+     "prezzo": 5.16,
+     "seduta": "2026-12-23",
+     "data": "2026-12-23",
+     "ora": "16:05",
+     "ora_borsa": "10:05",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "us|2026-12-21|SONO|rottura_massimo",
@@ -826,7 +1007,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|SPXC|rottura_massimo",
@@ -867,7 +1053,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|STAA|rottura_massimo",
@@ -908,7 +1099,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-21|VSEC|rottura_massimo",
@@ -949,7 +1145,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "europe|2026-12-21|LOG.MC|rottura_massimo",
@@ -990,7 +1191,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-22|KBR|rottura_massimo",
@@ -1031,7 +1237,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-22|VSNT|rottura_massimo",
@@ -1072,7 +1283,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-22|CHTR|retest_13ema",
@@ -1113,7 +1329,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-22|GNRC|retest_13ema",
@@ -1154,7 +1375,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-22|KN|retest_13ema",
@@ -1195,7 +1421,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-22|MTCH|retest_13ema",
@@ -1233,10 +1464,25 @@
    "x1": null,
    "x2": null,
    "t1_hit": false,
-   "mfe": 1.2333,
+   "mfe": 1.2389,
    "mae": -0.4111,
    "fill_date": "2026-12-23",
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 42.31,
+     "seduta": "2026-12-23",
+     "data": "2026-12-23",
+     "ora": "15:50",
+     "ora_borsa": "09:50",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "us|2026-12-22|TENB|retest_13ema",
@@ -1277,7 +1523,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-22|YOU|retest_13ema",
@@ -1315,10 +1566,25 @@
    "x1": null,
    "x2": null,
    "t1_hit": false,
-   "mfe": 0.9579,
+   "mfe": 0.1313,
    "mae": -0.7374,
    "fill_date": "2026-12-23",
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 54.65,
+     "seduta": "2026-12-23",
+     "data": "2026-12-23",
+     "ora": "18:10",
+     "ora_borsa": "12:10",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "asia|2026-12-23|9697.T|retest_13ema",
@@ -1359,7 +1625,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "asia|2026-12-23|9962.T|retest_13ema",
@@ -1400,7 +1671,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "asia|2026-12-23|SGM.AX|retest_13ema",
@@ -1441,7 +1717,22 @@
    "mfe": 0.3537,
    "mae": -0.1646,
    "fill_date": "2026-12-24",
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": "giornaliera",
+   "eventi": [
+    {
+     "tipo": "ingresso",
+     "prezzo": 20.31,
+     "seduta": "2026-12-24",
+     "data": "2026-12-24",
+     "ora": "00:00",
+     "ora_borsa": "10:00",
+     "barra": "5m"
+    }
+   ]
   },
   {
    "id": "us|2026-12-23|CNR|rottura_massimo",
@@ -1482,7 +1773,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|SEI|retest_13ema",
@@ -1523,7 +1819,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|A|retest_13ema",
@@ -1564,7 +1865,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|AMTM|retest_13ema",
@@ -1605,7 +1911,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|GNRC|retest_13ema",
@@ -1646,7 +1957,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|KN|retest_13ema",
@@ -1687,7 +2003,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|RVTY|retest_13ema",
@@ -1728,7 +2049,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|SNX|retest_13ema",
@@ -1769,7 +2095,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|TENB|retest_13ema",
@@ -1810,7 +2141,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-23|UAA|rottura_massimo",
@@ -1851,7 +2187,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "risoluzione": "giornaliera",
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-24|SN|retest_13ema",
@@ -1892,7 +2233,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-24|WK|retest_13ema",
@@ -1933,7 +2279,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-24|COCO|retest_13ema",
@@ -1974,7 +2325,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-24|EEFT|retest_13ema",
@@ -2015,7 +2371,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-24|NKE|retest_13ema",
@@ -2056,7 +2417,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-24|Q|retest_13ema",
@@ -2097,7 +2463,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   },
   {
    "id": "us|2026-12-24|STAA|retest_13ema",
@@ -2138,7 +2509,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   },
   {
    "id": "asia|2026-12-25|5707.T|rottura_massimo",
@@ -2179,7 +2555,12 @@
    "mfe": null,
    "mae": null,
    "fill_date": null,
-   "exit_date": null
+   "exit_date": null,
+   "r_max": null,
+   "r_giornaliero": null,
+   "ambigua": 0,
+   "risoluzione": null,
+   "eventi": []
   }
  ]
 }
