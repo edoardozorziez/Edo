@@ -5,7 +5,7 @@
  "updated": {
   "asia": "2026-12-25T11:20:24Z",
   "europe": "2026-12-25T17:45:08Z",
-  "us": "2026-12-25T11:20:28Z"
+  "us": "2026-12-25T22:07:24Z"
  },
  "trades": [
   {
@@ -2560,6 +2560,52 @@
    "r_giornaliero": null,
    "ambigua": 0,
    "risoluzione": null,
+   "eventi": []
+  },
+  {
+   "id": "us|2026-12-24|PENN|retest_13ema",
+   "region": "us",
+   "date": "2026-12-24",
+   "ticker": "PENN",
+   "name": "PENN Entertainment, Inc.",
+   "tradingview": "NASDAQ:PENN",
+   "currency": "USD",
+   "fx_eur": 0.9342,
+   "setup": "retest_13ema",
+   "direction": "short",
+   "order_type": "LIMIT",
+   "entry": 18.08,
+   "limit": null,
+   "stop": 18.55,
+   "t1": 17.37,
+   "t2": 17.14,
+   "price": 17.45,
+   "classe": "solo_osservazione",
+   "pilastri": {
+    "catalizzatore": "debole",
+    "struttura": "forte",
+    "rischio_rendimento": "debole",
+    "titolo": "forte"
+   },
+   "conformita": 5,
+   "max_sedute": 10,
+   "status": "in_attesa",
+   "reason": null,
+   "note": null,
+   "r": null,
+   "sessions": 0,
+   "fill": null,
+   "x1": null,
+   "x2": null,
+   "t1_hit": false,
+   "mfe": null,
+   "mae": null,
+   "fill_date": null,
+   "exit_date": null,
+   "risoluzione": null,
+   "ambigua": 0,
+   "r_max": null,
+   "r_giornaliero": null,
    "eventi": []
   }
  ]

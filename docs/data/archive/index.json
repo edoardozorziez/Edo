@@ -232,14 +232,15 @@
     "tickers": {}
    },
    "us": {
-    "generated_utc": "2026-12-24T22:09:08Z",
-    "results": 7,
+    "generated_utc": "2026-12-25T22:07:23Z",
+    "results": 8,
     "tickers": {
      "SN": "USD",
      "WK": "USD",
      "COCO": "USD",
      "EEFT": "USD",
      "NKE": "USD",
+     "PENN": "USD",
      "Q": "USD",
      "STAA": "USD"
     }

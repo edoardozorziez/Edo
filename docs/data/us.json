@@ -1,31 +1,31 @@
 {
  "region": "us",
- "generated_utc": "2026-12-24T22:09:08Z",
+ "generated_utc": "2026-12-25T22:07:23Z",
  "session_date": "2026-12-24",
  "fx_to_usd": {
   "USD": 1.0,
-  "EUR": 1.069976,
-  "AUD": 0.651806,
-  "GBP": 1.279803,
-  "JPY": 0.006175,
-  "HKD": 0.127595,
-  "CHF": 1.159891
+  "EUR": 1.070435,
+  "AUD": 0.652571,
+  "GBP": 1.27964,
+  "JPY": 0.00618,
+  "HKD": 0.127588,
+  "CHF": 1.161305
  },
  "fx_to_eur": {
-  "USD": 0.9346,
+  "USD": 0.9342,
   "EUR": 1.0,
-  "AUD": 0.609177,
-  "GBP": 1.196104,
-  "JPY": 0.005771,
-  "HKD": 0.11925,
-  "CHF": 1.084034
+  "AUD": 0.609632,
+  "GBP": 1.195439,
+  "JPY": 0.005774,
+  "HKD": 0.119193,
+  "CHF": 1.084891
  },
  "meta": {
   "universe": 1502,
   "downloaded": 1502,
   "skipped": 18,
-  "prefiltered": 11,
-  "results": 7,
+  "prefiltered": 12,
+  "results": 8,
   "errors": []
  },
  "results": [
@@ -39,8 +39,8 @@
    "tradingview": "NYSE:SN",
    "bar_date": "2026-12-24",
    "price": 245.93,
-   "atr": 9.669,
-   "atr_usd": 9.669,
+   "atr": 9.6712,
+   "atr_usd": 9.6712,
    "avg_volume": 2758680,
    "rvol": 0.26,
    "cult": false,
@@ -161,8 +161,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "245,93 USD · float 87 M · 634,1 milioni di €/giorno · ATR 3,9%",
-      "spiegazione": "Il prezzo (245,93 USD) è nel range del corso (15-400 USD). Float di 87 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 634,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,9% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "245,93 USD · float 87 M · 633,8 milioni di €/giorno · ATR 3,9%",
+      "spiegazione": "Il prezzo (245,93 USD) è nel range del corso (15-400 USD). Float di 87 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 633,8 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,9% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -171,7 +171,7 @@
      "4 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
      "Il prezzo (245,93 USD) è nel range del corso (15-400 USD).",
      "Float di 87 milioni di azioni: nel range del corso (60-400 milioni).",
-     "Si scambiano in media 634,1 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Si scambiano in media 633,8 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
      "Il volume del giorno del catalizzatore era solo 0,7 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
@@ -191,8 +191,8 @@
    "tradingview": "NYSE:WK",
    "bar_date": "2026-12-24",
    "price": 61.84,
-   "atr": 2.6536,
-   "atr_usd": 2.6536,
+   "atr": 2.6851,
+   "atr_usd": 2.6851,
    "avg_volume": 819215,
    "rvol": 0.2,
    "cult": false,
@@ -232,7 +232,7 @@
     },
     "spazio": {
      "ok": true,
-     "value": 6.97,
+     "value": 6.89,
      "note": "supporto piu' vicina: low52 43.34, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
@@ -256,14 +256,14 @@
      "short": true,
      "order_type": "LIMIT",
      "entry": 63.44,
-     "stop": 64.77,
+     "stop": 64.78,
      "stop_clamped": true,
      "valid": "solo sessione successiva",
-     "risk_per_share": 1.33,
-     "t1": 61.44,
-     "t2": 60.78,
+     "risk_per_share": 1.34,
+     "t1": 61.43,
+     "t2": 60.76,
      "rr_t2": 2.0,
-     "rr_realistico": 0.54,
+     "rr_realistico": 0.53,
      "resistance": 62.73,
      "warnings": [
       "supporto prima del target",
@@ -461,8 +461,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "debole",
-      "valore_sintetico": "56,49 USD · float 51 M · 72,5 milioni di €/giorno · ATR 6,4%",
-      "spiegazione": "Il prezzo (56,49 USD) è nel range del corso (15-400 USD). Float di 51 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 72,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 6,4% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "56,49 USD · float 51 M · 72,4 milioni di €/giorno · ATR 6,4%",
+      "spiegazione": "Il prezzo (56,49 USD) è nel range del corso (15-400 USD). Float di 51 milioni di azioni, fuori dal range del corso (60-400 milioni): poche azioni in circolazione: il prezzo può muoversi in modo brusco e imprevedibile. Si scambiano in media 72,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 6,4% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -473,7 +473,7 @@
      "Il supporto più vicina (45,02) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
      "Il prezzo (56,49 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 72,5 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Si scambiano in media 72,4 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
      "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
@@ -644,8 +644,8 @@
    "tradingview": "NYSE:NKE",
    "bar_date": "2026-12-24",
    "price": 33.29,
-   "atr": 1.1564,
-   "atr_usd": 1.1564,
+   "atr": 1.1571,
+   "atr_usd": 1.1571,
    "avg_volume": 26139905,
    "rvol": 0.33,
    "cult": true,
@@ -763,8 +763,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "debole",
-      "valore_sintetico": "33,29 USD · float 1.180 M · 813,3 milioni di €/giorno · ATR 3,5%",
-      "spiegazione": "Il prezzo (33,29 USD) è nel range del corso (15-400 USD). Float di 1.180 milioni di azioni, fuori dal range del corso (60-400 milioni): molte azioni in circolazione: il titolo fatica a muoversi in modo netto. Si scambiano in media 813,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,5% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "33,29 USD · float 1.180 M · 812,9 milioni di €/giorno · ATR 3,5%",
+      "spiegazione": "Il prezzo (33,29 USD) è nel range del corso (15-400 USD). Float di 1.180 milioni di azioni, fuori dal range del corso (60-400 milioni): molte azioni in circolazione: il titolo fatica a muoversi in modo netto. Si scambiano in media 812,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 3,5% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -776,12 +776,165 @@
      "Il supporto più vicina (31,33) è oltre il T2: strada libera, guadagno realistico 2,0 volte il rischio.",
      "Rendimento realistico di 2,0 volte il rischio: a favore del trade.",
      "Il prezzo (33,29 USD) è nel range del corso (15-400 USD).",
-     "Si scambiano in media 813,3 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+     "Si scambiano in media 812,9 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
     ],
     "punti_deboli": [
      "Il catalizzatore è di 4 sedute fa (oltre 3): l'impulso si sta spegnendo.",
      "Dopo il catalizzatore il prezzo ha restituito più del 50% del movimento: l'impulso è stato in parte smentito.",
      "Float di 1.180 milioni di azioni, fuori dal range del corso (60-400 milioni): molte azioni in circolazione: il titolo fatica a muoversi in modo netto."
+    ]
+   }
+  },
+  {
+   "ticker": "PENN",
+   "name": "PENN Entertainment, Inc.",
+   "index": "S&P SmallCap 600",
+   "currency": "USD",
+   "exchange": "NMS",
+   "sector": "Consumer Cyclical",
+   "tradingview": "NASDAQ:PENN",
+   "bar_date": "2026-12-24",
+   "price": 17.45,
+   "atr": 0.7149,
+   "atr_usd": 0.7149,
+   "avg_volume": 2492475,
+   "rvol": 0.59,
+   "cult": false,
+   "warnings": [],
+   "score": 5,
+   "grade": "B",
+   "filters": {
+    "prezzo": {
+     "ok": true,
+     "value": 17.45,
+     "note": "prezzo in USD, range 15-400"
+    },
+    "gap": {
+     "ok": true,
+     "value": -5.66,
+     "note": "catalizzatore del 2026-12-22: gap +0.16%, var -5.66%"
+    },
+    "float": {
+     "ok": true,
+     "value": 125.3,
+     "note": "milioni di azioni, range 60-400"
+    },
+    "notizia": {
+     "ok": false,
+     "value": null,
+     "note": "nessun earnings vicino e volume del catalizzatore non eccezionale"
+    },
+    "pattern": {
+     "ok": true,
+     "value": 0.07,
+     "note": "chiusura a 0.07 del range (<= 0.34: ok); ritracciamento oltre 50% del corpo: no"
+    },
+    "volume": {
+     "ok": false,
+     "value": 1.09,
+     "note": "RVOL del catalizzatore (soglia 2.0)"
+    },
+    "spazio": {
+     "ok": false,
+     "value": 0.3,
+     "note": "supporto piu' vicina: sma100 17.24, distanza in ATR (soglia 2.0)"
+    },
+    "giorni_caldi": {
+     "ok": true,
+     "value": 6,
+     "note": "sessioni con |var| >= 3.0% nelle ultime 20 (minimo 3)"
+    }
+   },
+   "catalyst": {
+    "date": "2026-12-22",
+    "gap_pct": 0.16,
+    "change_pct": -5.66,
+    "rvol": 1.09,
+    "direction": "short",
+    "days_ago": 2
+   },
+   "setups": [
+    {
+     "type": "retest_13ema",
+     "direction": "short",
+     "short": true,
+     "order_type": "LIMIT",
+     "entry": 18.08,
+     "stop": 18.55,
+     "stop_clamped": false,
+     "valid": "solo sessione successiva",
+     "risk_per_share": 0.47,
+     "t1": 17.37,
+     "t2": 17.14,
+     "rr_t2": 2.0,
+     "rr_realistico": 0.88,
+     "resistance": 17.67,
+     "warnings": [
+      "supporto prima del target",
+      "rr realistico < 1.5"
+     ]
+    }
+   ],
+   "levels": {
+    "ema13": 18.0764,
+    "ema20": 18.121,
+    "sma100": 17.2369,
+    "sma200": 17.6651,
+    "high52": 22.36,
+    "low52": 11.65
+   },
+   "profile": {
+    "classe": "solo_osservazione",
+    "classe_motivo": "2 pilastri deboli (catalizzatore, rischio/rendimento): troppe riserve insieme, meglio solo osservare il titolo senza operare.",
+    "conformita_corso": {
+     "soddisfatti": 5,
+     "totale": 8,
+     "nd": 0
+    },
+    "pilastri": [
+     {
+      "id": "catalizzatore",
+      "titolo": "Catalizzatore",
+      "stato": "debole",
+      "valore_sintetico": "-5,7% · volume 1,1× · 2 sedute fa",
+      "spiegazione": "Il movimento del catalizzatore è stato ampio (-5,7% in ribasso): il mercato ha reagito con decisione. Il volume del giorno del catalizzatore era solo 1,1 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto. Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile. Il catalizzatore è di 2 sedute fa: impulso ancora fresco."
+     },
+     {
+      "id": "struttura",
+      "titolo": "Struttura",
+      "stato": "forte",
+      "valore_sintetico": "pattern ok · trend allineato · 6 giorni caldi",
+      "spiegazione": "La candela del catalizzatore ha chiuso nella parte bassa del suo range (93%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo. Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade. 6 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing."
+     },
+     {
+      "id": "rischio_rendimento",
+      "titolo": "Rischio/rendimento",
+      "stato": "debole",
+      "valore_sintetico": "R:R 0,9 · stop 0,7 ATR · T2 +5,2% · stop -2,6%",
+      "spiegazione": "Il supporto a 17,67 è prima del T2: il guadagno realistico è 0,9 volte il rischio (sul T2 sarebbe 2,0). Il rendimento realistico (0,9 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5. Lo stop è a 0,7 ATR dall'ingresso. Stop stretto: il rumore normale del titolo può bastare a fermarti. Allo stop si perde circa il 2,6% del prezzo d'ingresso; al T2 si guadagna circa il 5,2%."
+     },
+     {
+      "id": "titolo",
+      "titolo": "Titolo",
+      "stato": "forte",
+      "valore_sintetico": "17,45 USD · float 125 M · 40,6 milioni di €/giorno · ATR 4,1%",
+      "spiegazione": "Il prezzo (17,45 USD) è nel range del corso (15-400 USD). Float di 125 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 40,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,1% del prezzo: oscillazioni giornaliere nella norma."
+     }
+    ],
+    "punti_forza": [
+     "Il movimento del catalizzatore è stato ampio (-5,7% in ribasso): il mercato ha reagito con decisione.",
+     "La candela del catalizzatore ha chiuso nella parte bassa del suo range (93%) e il prezzo non ha restituito più del 50% del movimento: i venditori hanno mantenuto il controllo.",
+     "Prezzo, EMA13, EMA20 e SMA200 sono in ordine da ribasso: il trend di fondo aiuta il trade.",
+     "6 sedute su 20 con variazione di almeno il 3%: titolo abbastanza mosso, adatto allo swing.",
+     "Il prezzo (17,45 USD) è nel range del corso (15-400 USD).",
+     "Float di 125 milioni di azioni: nel range del corso (60-400 milioni).",
+     "Si scambiano in media 40,6 milioni di € al giorno: liquidità sufficiente per entrare e uscire."
+    ],
+    "punti_deboli": [
+     "Il volume del giorno del catalizzatore era solo 1,1 volte la media: pochi scambi, il movimento potrebbe non essere sostenuto.",
+     "Non risulta una notizia (earnings) dietro il movimento: potrebbe essere un rialzo senza motivo, più fragile.",
+     "Il supporto a 17,67 è prima del T2: il guadagno realistico è 0,9 volte il rischio (sul T2 sarebbe 2,0).",
+     "Il rendimento realistico (0,9 volte il rischio) è sotto 1,5: per ogni euro rischiato se ne possono guadagnare meno di 1,5."
     ]
    }
   },
@@ -795,8 +948,8 @@
    "tradingview": "NYSE:Q",
    "bar_date": "2026-12-24",
    "price": 107.67,
-   "atr": 5.2147,
-   "atr_usd": 5.2147,
+   "atr": 5.2355,
+   "atr_usd": 5.2355,
    "avg_volume": 1830895,
    "rvol": 0.46,
    "cult": false,
@@ -836,7 +989,7 @@
     },
     "spazio": {
      "ok": true,
-     "value": 5.01,
+     "value": 4.99,
      "note": "supporto piu' vicina: low52 81.56, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
@@ -860,12 +1013,12 @@
      "short": true,
      "order_type": "LIMIT",
      "entry": 110.47,
-     "stop": 113.08,
+     "stop": 113.09,
      "stop_clamped": true,
      "valid": "solo sessione successiva",
-     "risk_per_share": 2.61,
-     "t1": 106.56,
-     "t2": 105.25,
+     "risk_per_share": 2.62,
+     "t1": 106.54,
+     "t2": 105.23,
      "rr_t2": 2.0,
      "rr_realistico": 2.0,
      "resistance": 81.56,
@@ -914,8 +1067,8 @@
       "id": "titolo",
       "titolo": "Titolo",
       "stato": "forte",
-      "valore_sintetico": "107,67 USD · float 208 M · 184,2 milioni di €/giorno · ATR 4,8%",
-      "spiegazione": "Il prezzo (107,67 USD) è nel range del corso (15-400 USD). Float di 208 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 184,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,8% del prezzo: oscillazioni giornaliere nella norma."
+      "valore_sintetico": "107,67 USD · float 208 M · 184,2 milioni di €/giorno · ATR 4,9%",
+      "spiegazione": "Il prezzo (107,67 USD) è nel range del corso (15-400 USD). Float di 208 milioni di azioni: nel range del corso (60-400 milioni). Si scambiano in media 184,2 milioni di € al giorno: liquidità sufficiente per entrare e uscire. L'ATR è il 4,9% del prezzo: oscillazioni giornaliere nella norma."
      }
     ],
     "punti_forza": [
@@ -944,8 +1097,8 @@
    "tradingview": "NASDAQ:STAA",
    "bar_date": "2026-12-24",
    "price": 25.09,
-   "atr": 1.0275,
-   "atr_usd": 1.0275,
+   "atr": 1.0282,
+   "atr_usd": 1.0282,
    "avg_volume": 442580,
    "rvol": 0.34,
    "cult": false,
@@ -987,7 +1140,7 @@
     },
     "spazio": {
      "ok": true,
-     "value": 10.49,
+     "value": 10.48,
      "note": "resistenza piu' vicina: high52 35.87, distanza in ATR (soglia 2.0)"
     },
     "giorni_caldi": {
