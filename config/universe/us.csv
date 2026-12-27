@@ -12,7 +12,6 @@ APD,Air Products,S&P 500,USD
 ABNB,Airbnb,S&P 500,USD
 AKAM,Akamai Technologies,S&P 500,USD
 ALB,Albemarle Corporation,S&P 500,USD
-ARE,Alexandria Real Estate Equities,S&P 500,USD
 ALGN,Align Technology,S&P 500,USD
 ALLE,Allegion,S&P 500,USD
 LNT,Alliant Energy,S&P 500,USD
@@ -96,6 +95,7 @@ CF,CF Industries,S&P 500,USD
 CRL,Charles River Laboratories,S&P 500,USD
 SCHW,Charles Schwab Corporation,S&P 500,USD
 CHTR,Charter Communications,S&P 500,USD
+LNG,Cheniere Energy,S&P 500,USD
 CVX,Chevron Corporation,S&P 500,USD
 CMG,Chipotle Mexican Grill,S&P 500,USD
 CB,Chubb Limited,S&P 500,USD
@@ -319,7 +319,6 @@ MPWR,Monolithic Power Systems,S&P 500,USD
 MNST,Monster Beverage,S&P 500,USD
 MCO,Moody's Corporation,S&P 500,USD
 MS,Morgan Stanley,S&P 500,USD
-MOS,Mosaic Company (The),S&P 500,USD
 MSI,Motorola Solutions,S&P 500,USD
 MSCI,MSCI,S&P 500,USD
 NDAQ,"Nasdaq, Inc.",S&P 500,USD
@@ -393,6 +392,7 @@ RVTY,Revvity,S&P 500,USD
 HOOD,Robinhood Markets,S&P 500,USD
 RKT,Rocket Companies,S&P 500,USD
 ROK,Rockwell Automation,S&P 500,USD
+ROIV,Roivant Sciences,S&P 500,USD
 ROL,"Rollins, Inc.",S&P 500,USD
 ROP,Roper Technologies,S&P 500,USD
 ROST,Ross Stores,S&P 500,USD
@@ -701,7 +701,6 @@ JEF,Jefferies,S&P MidCap 400,USD
 JHX,James Hardie Industries,S&P MidCap 400,USD
 JLL,Jones Lang LaSalle,S&P MidCap 400,USD
 KBH,KB Home,S&P MidCap 400,USD
-KBR,"KBR, Inc.",S&P MidCap 400,USD
 KD,Kyndryl,S&P MidCap 400,USD
 KEX,Kirby Corporation,S&P MidCap 400,USD
 KNF,Knife River Corporation,S&P MidCap 400,USD
@@ -722,6 +721,7 @@ LOPE,Grand Canyon Education,S&P MidCap 400,USD
 LPX,Louisiana-Pacific,S&P MidCap 400,USD
 LSCC,Lattice Semiconductor,S&P MidCap 400,USD
 LSTR,Landstar System,S&P MidCap 400,USD
+LTH,"Life Time, Inc.",S&P MidCap 400,USD
 M,Macy's,S&P MidCap 400,USD
 MANH,Manhattan Associates,S&P MidCap 400,USD
 MAT,Mattel,S&P MidCap 400,USD
@@ -806,7 +806,6 @@ RIG,Transocean,S&P MidCap 400,USD
 RLI,RLI Corp.,S&P MidCap 400,USD
 RMBS,Rambus,S&P MidCap 400,USD
 RNR,RenaissanceRe,S&P MidCap 400,USD
-ROIV,Roivant Sciences,S&P MidCap 400,USD
 RPM,RPM International,S&P MidCap 400,USD
 RRC,Range Resources,S&P MidCap 400,USD
 RRX,Regal Rexnord,S&P MidCap 400,USD
@@ -839,6 +838,7 @@ SPXC,SPX Technologies,S&P MidCap 400,USD
 SR,Spire,S&P MidCap 400,USD
 SSB,South State Bank,S&P MidCap 400,USD
 SSD,Simpson Manufacturing,S&P MidCap 400,USD
+SSNC,SS&C Technologies,S&P MidCap 400,USD
 ST,Sensata Technologies,S&P MidCap 400,USD
 STAG,STAG Industrial,S&P MidCap 400,USD
 STRL,Sterling Infrastructure,S&P MidCap 400,USD
@@ -847,6 +847,7 @@ SUI,Sun Communities,S&P MidCap 400,USD
 SWX,Southwest Gas Corp,S&P MidCap 400,USD
 SYNA,Synaptics,S&P MidCap 400,USD
 TEX,Terex,S&P MidCap 400,USD
+TGTX,TG Therapeutics,S&P MidCap 400,USD
 THC,Tenet Health,S&P MidCap 400,USD
 THG,Hanover Insurance,S&P MidCap 400,USD
 THO,Thor Industries,S&P MidCap 400,USD
@@ -887,7 +888,6 @@ WCC,WESCO International,S&P MidCap 400,USD
 WEX,WEX Inc.,S&P MidCap 400,USD
 WFRD,Weatherford International,S&P MidCap 400,USD
 WH,Wyndham Hotels & Resorts,S&P MidCap 400,USD
-WHR,Whirlpool Corporation,S&P MidCap 400,USD
 WING,Wingstop,S&P MidCap 400,USD
 WLK,Westlake Corporation,S&P MidCap 400,USD
 WMG,Warner Music Group,S&P MidCap 400,USD
@@ -908,7 +908,6 @@ AAT,American Assets Trust,S&P SmallCap 600,USD
 ABCB,Ameris Bancorp,S&P SmallCap 600,USD
 ABG,Asbury Automotive Group,S&P SmallCap 600,USD
 ABM,"ABM Industries, Inc.",S&P SmallCap 600,USD
-ABR,Arbor Realty Trust,S&P SmallCap 600,USD
 ACAD,Acadia Pharmaceuticals,S&P SmallCap 600,USD
 ACHC,Acadia Healthcare,S&P SmallCap 600,USD
 ACIW,ACI Worldwide,S&P SmallCap 600,USD
@@ -961,6 +960,7 @@ ATEN,"A10 Networks, Inc.",S&P SmallCap 600,USD
 ATMU,Atmus Filtration Technologies Inc.,S&P SmallCap 600,USD
 AUB,"Atlantic Union Bankshares, Corp.",S&P SmallCap 600,USD
 AVA,Avista Corporation,S&P SmallCap 600,USD
+AVPT,AvePoint,S&P SmallCap 600,USD
 AWI,"Armstrong World Industries, Inc.",S&P SmallCap 600,USD
 AWR,American States Water Company,S&P SmallCap 600,USD
 AX,"Axos Financial, Inc.",S&P SmallCap 600,USD
@@ -1155,6 +1155,7 @@ HTH,Hilltop Holdings Inc.,S&P SmallCap 600,USD
 HTLD,"Heartland Express, Inc.",S&P SmallCap 600,USD
 HTO,H2O America,S&P SmallCap 600,USD
 HUBG,"Hub Group, Inc.",S&P SmallCap 600,USD
+HURN,Huron Consulting Group,S&P SmallCap 600,USD
 HWKN,"Hawkins, Inc.",S&P SmallCap 600,USD
 HZO,"MarineMax, Inc.",S&P SmallCap 600,USD
 IART,Integra Lifesciences Holdings,S&P SmallCap 600,USD
@@ -1163,7 +1164,7 @@ ICHR,"Ichor Holdings, Ltd.",S&P SmallCap 600,USD
 ICUI,ICU Medical,S&P SmallCap 600,USD
 IIPR,"Innovative Industrial Properties, Inc.",S&P SmallCap 600,USD
 INDB,Independent Bank Corp.,S&P SmallCap 600,USD
-INDV,Indivior,S&P SmallCap 600,USD
+INGM,Ingram Micro Holding Corp.,S&P SmallCap 600,USD
 INSP,"Inspire Medical Systems, Inc.",S&P SmallCap 600,USD
 INSW,"International Seaways, Inc.",S&P SmallCap 600,USD
 INVA,"Innoviva, Inc.",S&P SmallCap 600,USD
@@ -1210,15 +1211,14 @@ LKQ,LKQ Corporation,S&P SmallCap 600,USD
 LMAT,LeMaitre Vascular,S&P SmallCap 600,USD
 LNC,Lincoln Financial,S&P SmallCap 600,USD
 LNN,Lindsay Corporation,S&P SmallCap 600,USD
+LOAR,"Loar Holdings, Inc.",S&P SmallCap 600,USD
 LPG,Dorian LPG Ltd.,S&P SmallCap 600,USD
 LQDA,Liquidia Corporation,S&P SmallCap 600,USD
 LQDT,"Liquidity Services, Inc.",S&P SmallCap 600,USD
 LRN,"Stride, Inc.",S&P SmallCap 600,USD
 LTC,"LTC Properties, Inc.",S&P SmallCap 600,USD
-LTH,"Life Time Group Holdings, Inc.",S&P SmallCap 600,USD
 LUMN,Lumen Technologies,S&P SmallCap 600,USD
 LW,Lamb Weston,S&P SmallCap 600,USD
-LXP,Lexington Realty Trust,S&P SmallCap 600,USD
 LYFT,"Lyft, Inc.",S&P SmallCap 600,USD
 LZ,"LegalZoom.com, Inc.",S&P SmallCap 600,USD
 LZB,"La-Z-Boy, Inc.",S&P SmallCap 600,USD
@@ -1237,6 +1237,7 @@ MD,Pediatrix Medical Group,S&P SmallCap 600,USD
 MDU,"MDU Resources Group, Inc.",S&P SmallCap 600,USD
 MFP,"Midera Food Processing, Inc.",S&P SmallCap 600,USD
 MGEE,"MGE Energy, Inc.",S&P SmallCap 600,USD
+MGRC,McGrath RentCorp,S&P SmallCap 600,USD
 MGY,"Magnolia Oil & Gas, Corp.",S&P SmallCap 600,USD
 MHK,Mohawk Industries,S&P SmallCap 600,USD
 MHO,"M/I Homes, Inc.",S&P SmallCap 600,USD
@@ -1251,6 +1252,7 @@ MRP,"Millrose Properties, Inc.",S&P SmallCap 600,USD
 MRTN,"Marten Transport, Ltd.",S&P SmallCap 600,USD
 MSEX,Middlesex Water Company,S&P SmallCap 600,USD
 MSGK,MSG Knickerbockers Corp.,S&P SmallCap 600,USD
+MSGR,MSG Rangers Corp.,S&P SmallCap 600,USD
 MTCH,Match Group,S&P SmallCap 600,USD
 MTH,Meritage Homes Corporation,S&P SmallCap 600,USD
 MTRN,Materion Corp.,S&P SmallCap 600,USD
@@ -1302,7 +1304,6 @@ PAYO,Payoneer Global Inc.,S&P SmallCap 600,USD
 PATK,"Patrick Industries, Inc.",S&P SmallCap 600,USD
 PBH,Prestige Consumer Healthcare,S&P SmallCap 600,USD
 PBI,"Pitney Bowes, Inc.",S&P SmallCap 600,USD
-PCRX,"Pacira BioSciences, Inc.",S&P SmallCap 600,USD
 PDFS,"PDF Solutions, Inc.",S&P SmallCap 600,USD
 PEB,Pebblebrook Hotel Trust,S&P SmallCap 600,USD
 PECO,Phillips Edison & Company,S&P SmallCap 600,USD
@@ -1343,7 +1344,6 @@ PZZA,Papa John's Pizza,S&P SmallCap 600,USD
 QDEL,QuidelOrtho,S&P SmallCap 600,USD
 QNST,"QuinStreet, Inc.",S&P SmallCap 600,USD
 QTWO,"Q2 Holdings, Inc.",S&P SmallCap 600,USD
-RAMP,"LiveRamp Holdings, Inc.",S&P SmallCap 600,USD
 RAL,Ralliant Corp,S&P SmallCap 600,USD
 RCUS,"Arcus Biosciences, Inc.",S&P SmallCap 600,USD
 RDN,"Radian Group, Inc.",S&P SmallCap 600,USD
@@ -1408,7 +1408,7 @@ STBA,"S&T Bancorp, Inc.",S&P SmallCap 600,USD
 STC,Stewart Information Services Corporation,S&P SmallCap 600,USD
 STEP,StepStone Group,S&P SmallCap 600,USD
 STRA,"Strategic Education, Inc.",S&P SmallCap 600,USD
-SUPN,"Supernus, Inc.",S&P SmallCap 600,USD
+SUPN,"Supernus, Inc",S&P SmallCap 600,USD
 SXI,Standex International Corporation,S&P SmallCap 600,USD
 SXT,Sensient Technologies,S&P SmallCap 600,USD
 TALO,"Talos Energy, Inc.",S&P SmallCap 600,USD
@@ -1419,7 +1419,6 @@ TDW,"Tidewater, Inc.",S&P SmallCap 600,USD
 TENB,"Tenable, Inc.",S&P SmallCap 600,USD
 TFIN,"Triumph Bancorp, Inc.",S&P SmallCap 600,USD
 TFX,Teleflex,S&P SmallCap 600,USD
-TGTX,"TG Therapeutics, Inc.",S&P SmallCap 600,USD
 THRM,Gentherm Incorporated,S&P SmallCap 600,USD
 TILE,"Interface, Inc.",S&P SmallCap 600,USD
 TMDX,"TransMedics Group, Inc.",S&P SmallCap 600,USD
