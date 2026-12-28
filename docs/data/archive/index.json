@@ -268,6 +268,15 @@
     "generated_utc": "2026-12-28T17:53:31Z",
     "results": 0,
     "tickers": {}
+   },
+   "us": {
+    "generated_utc": "2026-12-28T22:12:34Z",
+    "results": 3,
+    "tickers": {
+     "AMRX": "USD",
+     "CHWY": "USD",
+     "TER": "USD"
+    }
    }
   }
  }
