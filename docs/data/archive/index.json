@@ -263,6 +263,11 @@
      "2359.HK": "HKD",
      "5707.T": "JPY"
     }
+   },
+   "europe": {
+    "generated_utc": "2026-12-28T17:53:31Z",
+    "results": 0,
+    "tickers": {}
    }
   }
  }

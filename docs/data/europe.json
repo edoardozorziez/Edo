@@ -1,29 +1,29 @@
 {
  "region": "europe",
- "generated_utc": "2026-12-25T17:45:08Z",
- "session_date": "2026-12-24",
+ "generated_utc": "2026-12-28T17:53:31Z",
+ "session_date": "2026-12-28",
  "fx_to_usd": {
   "USD": 1.0,
-  "EUR": 1.071582,
-  "AUD": 0.652571,
-  "GBP": 1.279165,
-  "JPY": 0.00618,
-  "HKD": 0.127593,
-  "CHF": 1.161305
+  "EUR": 1.067008,
+  "AUD": 0.650322,
+  "GBP": 1.275803,
+  "JPY": 0.006147,
+  "HKD": 0.127585,
+  "CHF": 1.155869
  },
  "fx_to_eur": {
-  "USD": 0.9332,
+  "USD": 0.9372,
   "EUR": 1.0,
-  "AUD": 0.608979,
-  "GBP": 1.193717,
-  "JPY": 0.005768,
-  "HKD": 0.11907,
-  "CHF": 1.08373
+  "AUD": 0.609482,
+  "GBP": 1.195683,
+  "JPY": 0.005761,
+  "HKD": 0.119573,
+  "CHF": 1.08328
  },
  "meta": {
-  "universe": 253,
-  "downloaded": 250,
-  "skipped": 4,
+  "universe": 245,
+  "downloaded": 244,
+  "skipped": 1,
   "prefiltered": 0,
   "results": 0,
   "errors": []
