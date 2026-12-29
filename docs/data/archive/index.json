@@ -291,6 +291,16 @@
     "generated_utc": "2026-12-29T17:51:28Z",
     "results": 0,
     "tickers": {}
+   },
+   "us": {
+    "generated_utc": "2026-12-29T22:10:15Z",
+    "results": 4,
+    "tickers": {
+     "DAVE": "USD",
+     "DG": "USD",
+     "VECO": "USD",
+     "WRLD": "USD"
+    }
    }
   }
  }
