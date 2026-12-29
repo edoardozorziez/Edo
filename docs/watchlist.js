@@ -5,7 +5,8 @@
   const REGIONS = ["asia", "europe", "us"];
   const SETTINGS_KEY = "screener.settings.v2";      // commissioni inserite nella pagina delle scansioni
   const diario = Diario.create({});
-  const ui = { open: new Set(), sections: new Set(), prices: {}, maxSedute: 10, drafts: diario.drafts(), stale: false, csv: null };
+  const DT = { dateStyle: "short", timeStyle: "short" };
+  const ui = { applying: false, open: new Set(), sections: new Set(), prices: {}, maxSedute: 10, drafts: diario.drafts(), stale: false, csv: null };
   const $ = (id) => document.getElementById(id);
 
   /* ---------- DOM ---------- */
@@ -62,6 +63,91 @@
     $("disconnect").hidden = !diario.connected();
   }
 
+  const itDateTime = (iso) => (isFinite(Date.parse(iso)) ? new Date(iso).toLocaleString("it-IT", DT) : "n/d");
+  const ext = (href, text) => h("a", { href, target: "_blank", rel: "noopener noreferrer", text });
+
+  /* ---------- verifica del salvataggio ---------- */
+  function renderSaveInfo() {
+    const box = $("save-info"), doc = diario.auto(), on = diario.connected();
+    box.hidden = !on && !doc;
+    if (box.hidden) return;
+    const { owner, repo } = diario.connection();
+    const base = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+    const saved = diario.lastSaved();
+    box.replaceChildren(
+      h("p", {}, "Ultimo salvataggio: ", h("b", { text: saved ? itDateTime(saved) : "nessuno finora" }), " — ",
+        ext(base + "/commits/main/watchlist.json", "vedi su GitHub")),
+      h("p", {}, "Ultimo aggiornamento automatico: ", h("b", { text: doc ? itDateTime(doc.updated_utc) : "non ancora eseguito" }), " — ",
+        ext(base + "/actions", "vedi le esecuzioni")));
+  }
+
+  /* ---------- esito automatico ---------- */
+  const outcomeOf = (id) => Auto.outcomeFor(diario.auto(), id);
+  const eurOf = (o) => (isNum(o.netto_eur) ? sign(o.netto_eur) + (o.commissioni_mancanti ? " € lordi" : " € netti") : null);
+  function outcomeSummary(o) {
+    if (!o) return "";
+    const diag = (o.diagnosi || []).map((d) => (Auto.DIAGNOSI.find((x) => x[0] === d.codice) || [d.codice, d.codice])[1]);
+    return [o.modo ? (o.modo === "reale" ? "reale" : "teorico") : null, Auto.STATUS[o.status] || o.status,
+      isNum(o.r) ? sign(o.r) + " R" : null, eurOf(o), ...diag].filter(Boolean).join(" · ");
+  }
+
+  function outcomeBox(it, ed, rebuild) {
+    const o = outcomeOf(it.id);
+    const box = h("section", { class: "autobox", "aria-label": "Esito automatico" });
+    if (!o) {
+      box.append(h("h4", { text: "Esito automatico" }), h("p", { class: "hint" }, "Non ancora calcolato: lo scrive il programma automatico del tuo repository privato dopo le scansioni. ",
+        h("a", { href: "guida.html#esito-automatico", text: "Come funziona" })));
+      return box;
+    }
+    box.append(h("h4", {}, "Esito automatico ",
+      o.modo ? h("span", { class: "badge", text: o.modo === "reale" ? "Reale" : "Teorico" }) : null,
+      h("span", { class: "badge st", text: Auto.STATUS[o.status] || String(o.status) })));
+    if (o.status === "ignorata") box.append(h("p", { class: "hint", text: "Motivo: " + (o.motivo || "n/d") }));
+    const facts = [["Risultato", isNum(o.r) ? sign(o.r) + " R" : null], ["Euro", eurOf(o)], ["Azioni", isNum(o.azioni) ? String(o.azioni) : null],
+      ["Sedute", o.sessions ? String(o.sessions) : null], ["Massimo a favore", isNum(o.mfe) && o.sessions ? sign(o.mfe) + " R" : null],
+      ["Massimo contro", isNum(o.mae) && o.sessions ? sign(o.mae) + " R" : null]].filter((x) => x[1] !== null);
+    if (facts.length) box.append(h("dl", { class: "facts" }, facts.map(([t, v]) => h("div", {}, h("dt", { text: t }), h("dd", { text: v })))));
+    if ((o.eventi || []).length) box.append(h("ul", { class: "events" }, o.eventi.map((e) => h("li", {},
+      h("b", { text: (Auto.EVENTI[e.tipo] || e.tipo) + " " }),
+      `${fmt(e.prezzo)} — ${itDate(e.data)}${e.ora ? " alle " + e.ora : " (ora non nota)"}`))));
+    if (o.risoluzione === "prudente") box.append(h("p", { class: "hint", text: "Ordine dei prezzi non ricostruibile: registrato il caso peggiore" + (isNum(o.r_max) && isNum(o.r) && o.r_max !== o.r ? ` (nel migliore ${sign(o.r_max)} R).` : ".") }));
+    if ((o.diagnosi || []).length) box.append(h("b", { class: "sub-h", text: "Diagnosi del metodo" }),
+      h("ul", { class: "diag" }, o.diagnosi.map((d) => h("li", { text: d.testo }))));
+    for (const a of [...(o.avvisi || []), o.note].filter(Boolean)) box.append(h("p", { class: "warnline", text: "⚠ " + a }));
+    box.append(h("p", { class: "hint", text: "Aggiornato il " + itDateTime(o.aggiornato) + ". Stima sui prezzi di borsa: fanno fede i dati del broker." }));
+    if (o.status === "aperto" || o.status === "chiuso") {
+      const msg = h("span", { class: "hint", role: "status", text: ed.copied || "" });
+      box.append(h("div", { class: "btnrow" }, h("button", { type: "button", class: "btn use-auto", text: "Usa questi dati", onclick: () => {
+        const r = Auto.useData(ed.draft.item, o, nowIso());
+        if (!r.filled) { msg.textContent = "Nessun campo vuoto da riempire: i tuoi dati restano come sono."; return; }
+        ed.draft.item = r.item; ed.changed(); ui.sections.add(it.id + ":do"); ui.sections.add(it.id + ":check");
+        rebuild(`Copiati ${r.filled} campi vuoti: controlla e premi «Salva scheda».`);
+      } }), msg));
+    }
+    return box;
+  }
+
+  /* schede chiuse in automatico -> «chiusa» (solo dopo aver riletto il repository, per non sovrascrivere altro) */
+  function applyAuto() {
+    if (ui.applying || (diario.connected() && !diario.synced())) return;
+    ui.applying = true;
+    for (const card of items("watchlist")) {
+      if (ui.drafts[card.id] && ui.drafts[card.id].dirty) continue;
+      const next = Auto.transition(card, outcomeOf(card.id), nowIso());
+      if (next) { delete ui.drafts[card.id]; diario.save("watchlist", next); }
+    }
+    ui.applying = false;
+  }
+
+  /* ---------- da analizzare ---------- */
+  function renderTodo() {
+    const list = items("watchlist").filter((x) => x.stato === "chiusa").sort((a, b) => String(a.updated_at).localeCompare(String(b.updated_at)));
+    $("todo-panel").hidden = !list.length;
+    $("todo-title").textContent = `Da analizzare (${list.length})`;
+    $("todo").replaceChildren(...list.map((x) => h("li", { class: "act u2" },
+      h("button", { type: "button", class: "linklike", onclick: () => openItem(x.id) }, h("b", { text: x.ticker + " " }), outcomeSummary(outcomeOf(x.id)) || "chiusa: compila «Agisci»"))));
+  }
+
   /* ---------- azioni da fare ---------- */
   function renderActions() {
     const list = Monitor.allActions(items("watchlist"), ui.prices, { maxSedute: ui.maxSedute });
@@ -81,7 +167,7 @@
   /* ---------- bozze ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
   function draftFor(item) {
-    if (!ui.drafts[item.id]) return { base: item.updated_at, item: clone(item), dirty: false };
+    if (!ui.drafts[item.id]) return { base: item.updated_at, baseStato: item.stato, item: clone(item), dirty: false };
     return ui.drafts[item.id];
   }
   const persistDrafts = () => diario.setDrafts(ui.drafts);
@@ -154,8 +240,8 @@
   }
 
   /* ---------- editor ---------- */
-  function renderEditor(it) {
-    const ed = { draft: draftFor(it) };
+  function renderEditor(it, copied = "") {
+    const ed = { draft: draftFor(it), copied };
     const msg = h("p", { class: "info", hidden: true, role: "alert" });
     const resultBox = h("div", { class: "resultbox" });
     const dirtyTag = h("span", { class: "dirty", text: "Modifiche non salvate", hidden: !ed.draft.dirty });
@@ -223,6 +309,9 @@
         msg.hidden = false; return false;
       }
       const ts = nowIso();
+      /* chiusa in automatico mentre scrivevi: lo stato che non hai toccato non torna indietro */
+      if (ed.draft.baseStato && item.stato === ed.draft.baseStato) item.stato = current.stato;
+      if (current.auto_chiusa !== undefined) item.auto_chiusa = current.auto_chiusa;
       item.log = Store.mergeLog(current.log, item.log);
       if (item.stato !== current.stato) item.log.push({ ts, testo: `Stato: ${stateLabel(current.stato)} → ${stateLabel(item.stato)}` });
       if (item.stato === "analizzata" && !item.act.data_analisi) item.act.data_analisi = today();
@@ -244,6 +333,7 @@
       h("div", { class: "fields" },
         field(ed, "Stato della scheda", "stato", "select", { options: Lean.STATI })),
       renderSnapshot(it), renderItemNews(it),
+      outcomeBox(it, ed, (note) => { body.replaceWith(renderEditor(it, note)); }),
       section(it.id, "plan", "1. Pianifica (Plan)",
         field(ed, "Perché questo titolo?", "plan.perche", "area"),
         h("div", { class: "checks" }, Lean.CHECKLIST.map(([k, t]) => field(ed, t, "plan.checklist." + k, "check"))),
@@ -261,6 +351,8 @@
           field(ed, "Data d'ingresso", "do.data_ingresso", "date"), field(ed, "Ora", "do.ora_ingresso", "time"),
           field(ed, "Prezzo d'ingresso", "do.prezzo_ingresso", "number"), field(ed, "Azioni", "do.azioni", "number"),
           field(ed, "Commissioni totali reali (€)", "do.commissioni_eur", "number"), field(ed, "Ordini usati", "do.ordini_usati")),
+        draft.do.auto && draft.do.auto.modo === "teorico" ? [field(ed, "Confermo: sono i dati del mio broker", "do.auto.confermato", "check"),
+          h("p", { class: "hint", text: "Dati copiati dall'esito teorico: finché non li correggi o non li confermi, non contano come operazione reale." })] : null,
         field(ed, "Note di esecuzione", "do.note", "area")),
       section(it.id, "check", "3. Verifica (Check)",
         exitsBox,
@@ -309,7 +401,10 @@
 
   function renderItem(it) {
     const m = Lean.metrics(it, feeFor(it.region));
-    const res = m.r !== null || m.eur !== null ? `${m.r === null ? "" : sign(m.r) + " R"}${m.eur === null ? "" : " · " + sign(m.eur) + " €"}` : "";
+    const o = outcomeOf(it.id);
+    let res = m.r !== null || m.eur !== null ? `${m.r === null ? "" : sign(m.r) + " R"}${m.eur === null ? "" : " · " + sign(m.eur) + " €"}` : "";
+    if (res && Lean.theoryCopy(it)) res += " (da automatico)";
+    else if (!res && o && o.status !== "ignorata") res = "automatico: " + outcomeSummary({ ...o, diagnosi: [] });
     const el = h("details", { class: "wl-item st-" + it.stato, "data-id": it.id, open: ui.open.has(it.id) },
       h("summary", {},
         h("span", { class: "wl-name" }, h("b", { text: it.ticker + " " }), it.name || ""),
@@ -345,31 +440,47 @@
     box.replaceChildren(h("div", { class: "tiles" },
       tile("Piani rispettati", s.piani_rispettati_pct === null ? "n/d" : nf0.format(s.piani_rispettati_pct) + "%", `su ${s.piani_valutati} operazioni valutate`),
       tile("R medio reale", s.r_medio === null ? "n/d" : sign(s.r_medio) + " R", `su ${s.r_n} operazioni`),
-      tile("Risultato in €", s.eur_totale === null ? "n/d" : sign(s.eur_totale) + " €", s.eur_n ? `media ${sign(s.eur_medio)} € · ${s.in_guadagno} in guadagno, ${s.in_perdita} in perdita` : "nessuna operazione chiusa"),
+      tile("Risultato in €", s.eur_totale === null ? "n/d" : sign(s.eur_totale) + " €", s.eur_n ? `media ${sign(s.eur_medio)} € · ${s.in_guadagno} in guadagno, ${s.in_perdita} in perdita` : "nessuna chiusa con dati tuoi"),
       tile("Da analizzare", String(s.da_analizzare), "chiuse senza analisi"),
       tile("Segnale → analisi", s.giorni_analisi === null ? "n/d" : nf0.format(s.giorni_analisi) + " giorni", "tempo medio"),
       tile("Schede", String(s.schede), `${s.chiuse} chiuse · ${s.scartate} scartate`)));
     if (s.da_analizzare) box.append(h("p", { class: "info", text: `${s.da_analizzare} ${s.da_analizzare === 1 ? "operazione chiusa aspetta" : "operazioni chiuse aspettano"} l'analisi: è obbligatoria per chiudere il ciclo.` }));
     if (s.esiti.length) box.append(h("p", { class: "hint", text: "Esiti (motivo dell'ultima uscita): " + s.esiti.map((e) => `${e.label} ${e.n}`).join(" · ") }));
-    box.append(h("h3", { text: "Pareto degli errori" }));
+    renderAutoStats(box, tile);
+    box.append(h("h3", { text: "Pareto degli errori personali" }));
     if (!s.pareto.total) box.append(h("p", { class: "hint", text: "Nessun errore registrato: compare quando analizzi le operazioni (sezione «Agisci»)." }));
     else box.append(paretoChart(s.pareto), paretoTable(s.pareto));
   }
 
+  function renderAutoStats(box, tile) {
+    const doc = diario.auto(), a = Auto.stats(items("watchlist"), doc), p = Auto.pareto(items("watchlist"), doc);
+    box.append(h("h3", { text: "Esiti automatici" }));
+    if (!a.seguite) { box.append(h("p", { class: "hint", text: "Ancora nessun esito automatico." })); return; }
+    const r = (x) => (x === null ? "n/d" : sign(x) + " R");
+    box.append(h("div", { class: "tiles" },
+      tile("Vincenti", a.chiuse ? `${a.vincenti} su ${a.chiuse}` : "n/d", `${a.aperte} aperte · ${a.non_eseguite} non eseguite`),
+      tile("R medio teorico", r(a.r_teorico), `su ${a.n_teorico} chiuse`),
+      tile("R medio reale", r(a.r_reale), `su ${a.n_reale} con ingresso tuo`),
+      tile(a.al_lordo ? "Euro (in parte lordi)" : "Euro netti", a.netto_eur === null ? "n/d" : sign(a.netto_eur) + " €", `su ${a.netto_n} chiuse`)));
+    box.append(h("h3", { text: "Pareto delle diagnosi (esiti del metodo)" }));
+    if (!p.total) box.append(h("p", { class: "hint", text: "Nessuna diagnosi per ora." }));
+    else box.append(paretoChart(p, "Pareto delle diagnosi", "della diagnosi"), paretoTable(p, "Diagnosi"));
+  }
+
   /* barre = quota di ciascun errore, linea = cumulata: stessa scala 0-100% */
-  function paretoChart(p) {
+  function paretoChart(p, title = "Pareto degli errori", what = "dell'errore") {
     const W = Math.max(280, Math.min(760, $("dash").clientWidth || 340)), H = 220, L = 40, R = 10, T = 20, B = 40;
     const step = (W - L - R) / p.rows.length, bw = Math.min(46, step * 0.6);
     const y = (v) => T + (H - T - B) * (1 - v / 100), cx = (i) => L + step * (i + 0.5);
     const tip = h("div", { class: "c-tip", hidden: true });
     const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
-      "aria-label": "Pareto degli errori: " + p.rows.map((r) => `${r.label} ${r.n}`).join(", ") });
+      "aria-label": title + ": " + p.rows.map((r) => `${r.label} ${r.n}`).join(", ") });
     for (const v of [0, 50, 80, 100]) root.append(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v === 80 ? "c-ref" : "c-grid" }),
       svg("text", { x: L - 5, y: y(v) + 4, "text-anchor": "end", class: "c-tick" }, v + "%"));
     p.rows.forEach((r, i) => {
       const top = y(r.pct), base = y(0), x = cx(i) - bw / 2, rad = Math.min(4, base - top);
       root.append(svg("path", { class: "c-bar", d: `M${x} ${base}V${top + rad}Q${x} ${top} ${x + rad} ${top}H${x + bw - rad}Q${x + bw} ${top} ${x + bw} ${top + rad}V${base}Z` }),
-        svg("text", { x: cx(i), y: H - B + 15, "text-anchor": "middle", class: "c-tick" }, r.label.split(" ")[0].slice(0, Math.max(3, Math.floor(step / 7)))),
+        svg("text", { x: cx(i), y: H - B + 15, "text-anchor": "middle", class: "c-tick" }, (r.short || r.label.split(" ")[0]).slice(0, Math.max(3, Math.floor(step / 6)))),
         svg("text", { x: cx(i), y: H - B + 29, "text-anchor": "middle", class: "c-tick" }, "n=" + r.n));
     });
     if (p.rows.length > 1) root.append(svg("path", { class: "c-line", d: p.rows.map((r, i) => `${i ? "L" : "M"}${cx(i)} ${y(r.cum)}`).join("") }));
@@ -382,11 +493,11 @@
       root.append(hit);
     });
     return h("div", { class: "chart pareto" },
-      h("div", { class: "legend" }, h("span", {}, h("i", { class: "k-bar" }), "quota dell'errore"), h("span", {}, h("i", { class: "k-line" }), "cumulata")),
+      h("div", { class: "legend" }, h("span", {}, h("i", { class: "k-bar" }), "quota " + what), h("span", {}, h("i", { class: "k-line" }), "cumulata")),
       root, tip);
   }
-  const paretoTable = (p) => h("table", { class: "stat-tbl" },
-    h("thead", {}, h("tr", {}, ["Errore", "Volte", "Quota", "Cumulata"].map((t) => h("th", { text: t })))),
+  const paretoTable = (p, what = "Errore") => h("table", { class: "stat-tbl" },
+    h("thead", {}, h("tr", {}, [what, "Volte", "Quota", "Cumulata"].map((t) => h("th", { text: t })))),
     h("tbody", {}, p.rows.map((r) => h("tr", {}, h("td", { text: r.label }), h("td", { text: String(r.n) }), h("td", { text: nf0.format(r.pct) + "%" }), h("td", { text: nf0.format(r.cum) + "%" })))));
 
   /* ---------- miglioramenti ---------- */
@@ -559,7 +670,7 @@
     return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !!a.closest("#cards, #improvements, #news-area");
   };
   function renderAll(force) {
-    renderStatus(); renderActions(); renderDashboard();
+    renderStatus(); renderSaveInfo(); renderTodo(); renderActions(); renderDashboard();
     if (!force && typing()) { ui.stale = true; return; }     // non strappare il campo da sotto le dita
     ui.stale = false;
     renderCards(); renderImprovements(); renderNewsArea();
@@ -581,11 +692,15 @@
     $("news-on").addEventListener("change", (e) => { diario.setNewsEnabled(e.target.checked); renderAll(true); });
     bindConnection();
     bindBackup();
-    diario.on((kind) => { if (kind === "status") renderStatus(); else renderAll(false); });
+    diario.on((kind) => {
+      if (kind === "status") { renderStatus(); return; }
+      applyAuto(); renderAll(false);
+    });
     document.addEventListener("focusout", () => setTimeout(() => { if (ui.stale && !typing()) renderAll(false); }, 200));
     window.addEventListener("online", () => diario.sync());
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") diario.sync(); });
     if (location.hash === "#collegamento") $("collegamento").open = true;
+    applyAuto();
     renderAll(true);
     loadPublic();
     diario.sync();

@@ -109,7 +109,34 @@ const Store = (() => {
     }
   }
 
-  return { FILES, KEYS, VERSION, MAX_RETRIES, emptyDoc, isItem, newId, parseDoc, serializeDoc, mergeItems, mergeLog, live,
+  /* ---------- impostazioni condivise fra dispositivi e workflow (config.json) ---------- */
+  const SETTINGS_ID = "impostazioni";
+  const nonNeg = (x, d) => (typeof x === "number" && isFinite(x) && x >= 0 ? x : d);
+  const cleanFees = (fees) => Object.fromEntries(["asia", "europe", "us"].map((r) => {
+    const f = (fees && fees[r]) || {};
+    return [r, { fixed: nonNeg(f.fixed, 0), pct: nonNeg(f.pct, 0), min: nonNeg(f.min, 0) }];
+  }));
+
+  /* local = impostazioni del browser (localStorage, forma {importoTipico, sogliaCosti, showShort, fees, updated_at?});
+     remote = elemento «impostazioni» di config.json. Ritorna { local, push }: local da riscrivere (o null),
+     push = elemento da salvare nel repository (o null). Vince la modifica più recente. */
+  function reconcileSettings(local, remote, now) {
+    const l = local || {};
+    const has = !!remote && !remote.deleted;
+    if (has && (!l.updated_at || time(remote) > time(l))) {
+      return { push: null, local: { ...l, importoTipico: nonNeg(remote.importo_tipico, 1000), sogliaCosti: nonNeg(remote.soglia_costi, 10),
+        fees: cleanFees(remote.commissioni), updated_at: remote.updated_at } };
+    }
+    const fees = cleanFees(l.fees);
+    const custom = !!l.updated_at || Object.values(fees).some((f) => f.fixed || f.pct || f.min)
+      || nonNeg(l.importoTipico, 1000) !== 1000 || nonNeg(l.sogliaCosti, 10) !== 10;
+    if (!custom || (has && time(l) <= time(remote))) return { push: null, local: null };
+    const updated_at = l.updated_at || now;
+    return { local: { ...l, updated_at }, push: { id: SETTINGS_ID, updated_at, importo_tipico: nonNeg(l.importoTipico, 1000),
+      soglia_costi: nonNeg(l.sogliaCosti, 10), commissioni: fees } };
+  }
+
+  return { SETTINGS_ID, reconcileSettings, FILES, KEYS, VERSION, MAX_RETRIES, emptyDoc, isItem, newId, parseDoc, serializeDoc, mergeItems, mergeLog, live,
     enqueue, pendingItems, ack, b64encode, b64decode, syncFile };
 })();
 

@@ -22,11 +22,18 @@
   <div class="panel syncbar" role="status">
     <span id="sync-state" class="sync">…</span>
     <button type="button" id="sync-now" class="btn">Sincronizza</button>
+    <div id="save-info" class="save-info" hidden></div>
   </div>
   <div id="not-connected" class="banner left" hidden>
     <b>Diario privato non collegato.</b> Quello che scrivi resta solo su questo dispositivo finché non lo colleghi.
     <a href="#collegamento" id="go-connect">Collega il diario</a> · <a href="guida.html#diario-privato">Come si fa</a>
   </div>
+
+  <section class="panel" id="todo-panel" hidden>
+    <h2 id="todo-title">Da analizzare</h2>
+    <p class="hint">Operazioni concluse: l'esito è già registrato, manca la tua analisi (sezione «Agisci»).</p>
+    <ul id="todo" class="actions"></ul>
+  </section>
 
   <section class="panel" id="actions-panel">
     <h2>Azioni da fare</h2>
@@ -98,6 +105,7 @@
 <script src="csv.js"></script>
 <script src="monitor.js"></script>
 <script src="lean.js"></script>
+<script src="auto.js"></script>
 <script src="watchlist.js"></script>
 </body>
 </html>

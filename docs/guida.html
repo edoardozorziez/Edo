@@ -405,10 +405,40 @@
     <li>Sulla scheda di scansione premi <b>Aggiungi alla watchlist</b>: viene copiata la scheda intera com'era quel giorno, con i livelli già nel piano.</li>
     <li>Completa <b>Pianifica</b>, metti lo stato su «Pianificata» e premi <b>Salva scheda</b>.</li>
     <li>La sera dopo apri la watchlist: in cima ci sono le <b>Azioni da fare</b>. Controlla sul broker, compila <b>Esegui</b> e passa a «In corso».</li>
-    <li>Quando esci, registra le uscite in <b>Verifica</b> e metti «Chiusa».</li>
+    <li>Quando l'operazione si conclude la scheda passa da sola a «Chiusa» (vedi <a href="#esito-automatico">esito automatico</a>); correggi i dati con quelli del broker in <b>Verifica</b>.</li>
     <li>Entro qualche giorno compila <b>Agisci</b> e metti «Analizzata».</li>
     <li>Una volta a settimana guarda il <b>cruscotto</b> e scegli <i>un solo</i> miglioramento da provare.</li>
   </ol>
+
+  <h3 id="diario-o-watchlist">Diario automatico e watchlist: la differenza</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>Diario automatico</th><th>Watchlist</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cosa segue</b></td><td>Tutti i segnali di tutte le scansioni</td><td>Solo le schede che scegli tu</td></tr>
+      <tr><td><b>Dove sta</b></td><td>Sito pubblico (pagina Simulatore)</td><td>Il tuo repository privato</td></tr>
+      <tr><td><b>Che risultato è</b></td><td>Teorico: serve a giudicare il metodo</td><td>Teorico o reale, più la tua analisi: serve a giudicare il metodo <i>e</i> te</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="esito-automatico">Esito automatico delle schede</h3>
+  <p>Non devi compilare nulla per sapere come è andata. Un programma nel repository privato legge le schede, scarica i prezzi e scrive per ognuna l'<b>esito automatico</b>, con le stesse regole del diario: stato, ingresso e uscite con data e ora italiana, risultato in <a href="#g-r">R</a> e in €, quanto il prezzo è andato a favore e contro, e una diagnosi.</p>
+  <ul>
+    <li><b>Teorico</b>: se non hai scritto il tuo ingresso, si applica l'ordine del piano, valido per la sola seduta successiva alla data del piano. Anche per le schede «in osservazione»: è il «cosa sarebbe successo».</li>
+    <li><b>Reale</b>: se in <b>Esegui</b> ci sono data e prezzo d'ingresso, si parte da lì, con stop, T1 e T2 del piano. L'ora (italiana) rende il calcolo più preciso: senza, nella seduta d'acquisto lo stop conta per tutta la giornata (ipotesi prudente).</li>
+    <li><b>Usa questi dati</b> copia l'esito nei soli campi vuoti: quello che hai scritto tu non viene mai toccato. Dati copiati da un esito teorico non contano come reali finché non li correggi o spunti «Confermo: sono i dati del mio broker».</li>
+    <li>Quando l'esito si chiude, la scheda passa da sola a <b>Chiusa</b> ed entra in <b>Da analizzare</b>: la sezione «Agisci» resta a te.</li>
+    <li>Un esito chiuso non viene più ricalcolato, a meno che tu cambi i livelli o i dati d'ingresso della scheda. Le schede «scartate» o senza ingresso, stop, T1 e T2 non vengono seguite.</li>
+    <li>La <b>diagnosi</b> descrive l'esito del metodo (ingresso non raggiunto, gap, stop subito, +1R e poi stop, T1 poi pareggio, T2, tempo scaduto, ingresso in gap o diverso dal piano). Non è un tuo errore: quelli li scegli tu in «Agisci».</li>
+    <li>Importo e commissioni sono quelli delle <a href="index.html#impostazioni">Impostazioni</a>: con il diario collegato vengono salvati anche nel repository privato, così valgono su PC, telefono e nel calcolo automatico.</li>
+  </ul>
+
+  <h3 id="verifica-salvataggio">Come verificare che tutto venga salvato</h3>
+  <ol>
+    <li>In alto nella watchlist leggi <b>Ultimo salvataggio</b> e tocca <b>vedi su GitHub</b>: ogni salvataggio è una riga nella cronologia del file <code>watchlist.json</code>.</li>
+    <li>Leggi <b>Ultimo aggiornamento automatico</b> e tocca <b>vedi le esecuzioni</b> (scheda <i>Actions</i> del repository privato): il segno verde dice che il calcolo è riuscito, quello rosso che è fallito (aprilo per leggere il motivo).</li>
+    <li>L'aggiornamento parte dal lunedì al venerdì dopo le tre scansioni (09:45, 17:45 e 22:45 UTC; GitHub può ritardare). Per averlo subito: <i>Actions</i> → <i>aggiorna</i> → <i>Run workflow</i>, poi premi «Sincronizza».</li>
+  </ol>
+  <p>Il programma automatico scrive solo <code>automatico.json</code> e non tocca mai le tue schede.</p>
 
   <h3 id="azioni">Azioni da fare: cosa sono</h3>
   <p>Lo strumento confronta i tuoi livelli con massimi e minimi delle sedute successive (ultime 30 barre giornaliere pubblicate dalle scansioni) e scrive promemoria come «il minimo del 23/12 ha toccato l'ingresso», «T1 toccato: sposta lo stop a pareggio», «ordine scaduto senza esecuzione». <b>Non è collegato al tuo broker</b>: non sa se l'ordine è stato davvero eseguito, vede i prezzi solo a seduta chiusa e con 4 cifre significative. Il broker ha sempre ragione. Per non dipendere da questo controllo serale, inserisci subito sul broker lo stop e gli ordini di uscita.</p>

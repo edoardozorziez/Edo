@@ -4,3 +4,4 @@ import("./test_simstats.mjs");
 import("./test_diario.mjs");
 import("./test_csv.mjs");
 import("./test_lean.mjs");
+import("./test_auto.mjs");

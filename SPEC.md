@@ -368,3 +368,62 @@ Abbinamento a schede di scansione e watchlist per ticker (o nome normalizzato) e
 ## E. Guida
 Nuove sezioni: "Watchlist e metodo LEAN (PDCA, 5 perché, Pareto, kaizen)", "Come collegare il diario privato
 (creare il token passo passo)", "Stop o target: come si capisce chi è arrivato prima", "Importare notizie da Investing".
+
+---
+
+# v5 – Esito automatico delle schede della watchlist (dic 2026)
+
+Richiesta dell'utente: le schede passate alla watchlist devono essere seguite e analizzate in automatico alla chiusura
+(guadagno o stop) per accumulare dati, senza compilazione manuale; l'utente interviene solo per confermare/correggere
+con i dati reali del broker e per l'analisi LEAN. Deve anche poter verificare facilmente che i dati vengono salvati.
+
+## Architettura
+- Il codice resta nel repo PUBBLICO (nessun dato privato): `watchlist_auto.py` + `screener/watchlist_auto.py`
+  (funzioni pure, testate) che riusano `screener/intraday.py`/`replay` (stesso motore del diario).
+- Nel repo PRIVATO `edoardozorziez/Edo---Diario-Trade` un workflow `.github/workflows/aggiorna.yml`:
+  cron lun–ven 09:45, 17:45, 22:45 UTC (dopo le tre scansioni) + workflow_dispatch; checkout del repo privato e del
+  repo pubblico `edoardozorziez/Edo` (pubblico: nessun token) in `screener-src/`; Python 3.12; pip install
+  requirements; `python screener-src/watchlist_auto.py --diario .`; commit SOLO di `automatico.json` con retry
+  `git pull --rebase` (permissions: contents: write; concurrency group). Mai modificare `watchlist.json` dal workflow
+  (lo scrive solo il browser: così non ci sono conflitti).
+- `automatico.json` = { version, updated_utc, items: { <id scheda>: <esito> } }.
+
+## Esito automatico per scheda
+Livelli: dal `plan` della scheda (ingresso, limite, stop, t1, t2, tipo ordine, direzione, data di validità =
+`plan.valido_dal` o `origine.scan_date`); importo = `plan.importo_eur` o `config.json → importo_tipico`;
+commissioni = `config.json → commissioni[region]` (vedi sotto); se mancano → esito in R e € lordi con avviso.
+- Se la scheda ha `do.prezzo_ingresso` e `do.data_ingresso` (operazione reale) → il monitoraggio parte da lì
+  (ingresso reale), con stop/T1/T2 del piano: `modo: "reale"`; altrimenti `modo: "teorico"` (ordine del piano valido una
+  seduta, come il diario).
+- Stesso motore del diario: risoluzione intraday (5 minuti ≤60 giorni, 1 ora ≤730), eventi con data e ora italiana,
+  stati in_attesa / non_eseguito / aperto / chiuso / dati_mancanti, R, € netti, MFE/MAE, sedute.
+- Schede in stato "scartata" o senza livelli → ignorate (motivo nell'esito). Esiti chiusi non si ricalcolano (solo per
+  aggiungere orari), come il diario.
+- **Diagnosi automatica** (lista di {codice, testo}), regole semplici e spiegate:
+  `non_raggiunto` (il prezzo non è arrivato all'ingresso: distanza minima in % e in ATR), `gap_oltre_limite`,
+  `stop_prima_seduta` (stop nella seduta d'ingresso o la successiva: possibile falsa rottura),
+  `favorevole_poi_stop` (MFE ≥ 1R prima dello stop), `t1_poi_pareggio`, `t2_raggiunto`, `tempo_scaduto` (con R finale),
+  `ingresso_in_gap` (eseguito all'apertura a prezzo migliore/peggiore), `reale_diverso` (in modo reale: ingresso reale
+  diverso dal piano di oltre 0,25 ATR → slittamento in R). Ogni diagnosi è un **esito del metodo**, distinto dagli
+  **errori personali** che l'utente indica nella sezione Agisci.
+
+## Pagina watchlist
+- Ogni scheda mostra in Esegui/Verifica un riquadro **"Esito automatico"** (modo teorico/reale, stato, eventi con data
+  e ora, R, €, diagnosi, data dell'ultimo aggiornamento). Pulsante **"Usa questi dati"**: copia nei campi vuoti
+  (mai sovrascrivere quelli compilati dall'utente) con la nota "da automatico".
+- Stato della scheda: quando l'esito automatico è chiuso, la scheda passa da sola a "chiusa" (se era osservazione/
+  pianificata/in_corso) ed entra nella lista **"Da analizzare"** in cima; la sezione Agisci resta all'utente.
+  Le schede "osservazione" chiuse in teorico restano utili: "cosa sarebbe successo".
+- Cruscotto: nuove viste "Esiti automatici" (vincenti, R medio teorico e reale, € netti) e **Pareto delle diagnosi**,
+  accanto al Pareto degli errori personali.
+- **Verifica del salvataggio**: l'indicatore mostra "Ultimo salvataggio: <data ora> — vedi su GitHub" con link alla
+  cronologia del file (`https://github.com/<owner>/<repo>/commits/main/watchlist.json`) e "Ultimo aggiornamento
+  automatico: <data ora>" da `automatico.json` con link alle esecuzioni del workflow
+  (`https://github.com/<owner>/<repo>/actions`).
+- Le impostazioni condivise (importo_tipico, commissioni per regione, soglia_costi) vengono salvate anche in
+  `config.json` del repo privato (così il workflow le usa e PC/telefono le condividono); localStorage resta cache.
+
+## Guida
+Aggiornare la sezione watchlist: differenza fra **diario automatico** (tutti i segnali di tutte le scansioni, pubblico,
+teorico) e **watchlist** (le schede scelte, privato: esito automatico teorico/reale + analisi personale); cosa fa il
+workflow del repo privato e come verificarlo (Actions, cronologia dei file).

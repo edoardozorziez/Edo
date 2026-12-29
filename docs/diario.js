@@ -5,11 +5,18 @@
 const Diario = (() => {
   const isNode = typeof module !== "undefined" && !!module.exports;
   const S = isNode ? require("./store.js") : Store;
+  const A = isNode ? require("./auto.js") : null;      // nel browser: Auto (solo nella pagina watchlist)
+  const parseAuto = (text) => {
+    const mod = A || (typeof Auto !== "undefined" ? Auto : null);
+    if (mod) return mod.parse(text);
+    try { return JSON.parse(text); } catch (_) { return null; }
+  };
   const GH = isNode ? require("./github.js") : GitHubClient;
 
   const K = {
     conn: "screener.diario.conn", token: "screener.diario.token", cache: "screener.diario.cache",
     queue: "screener.diario.queue", drafts: "screener.diario.drafts", news: "screener.diario.news",
+    auto: "screener.diario.auto", saved: "screener.diario.saved", settings: "screener.settings.v2",
   };
   const DEFAULT_CONN = { owner: "edoardozorziez", repo: "Edo---Diario-Trade" };
 
@@ -65,7 +72,7 @@ const Diario = (() => {
     }
     function disconnect() { try { ls.removeItem(K.token); } catch (_) { /* niente */ } status.last = null; setStatus("idle"); }
     function clearLocal() {
-      for (const k of [K.cache, K.queue, K.drafts]) { try { ls.removeItem(k); } catch (_) { /* niente */ } }
+      for (const k of [K.cache, K.queue, K.drafts, K.auto, K.saved]) { try { ls.removeItem(k); } catch (_) { /* niente */ } }
       emit("data");
     }
 
@@ -78,7 +85,20 @@ const Diario = (() => {
         const all = cache();
         all[file] = res.items;
         if (write(K.cache, all)) write(K.queue, S.ack(queue(), file, sent));
+        if (res.written && file === "watchlist") write(K.saved, new Date().toISOString());
       }
+      /* automatico.json: lo scrive solo il workflow, qui si legge soltanto */
+      const res = await c.getFile("automatico.json");
+      const doc = res ? parseAuto(res.text) : null;
+      if (doc || !res) write(K.auto, doc);
+    }
+
+    /* impostazioni condivise: allinea localStorage e l'elemento «impostazioni» di config.json */
+    function shareSettings() {
+      const remote = items("config", { withDeleted: true }).find((x) => x.id === S.SETTINGS_ID);
+      const r = S.reconcileSettings(read(K.settings, null), remote, new Date().toISOString());
+      if (r.local) write(K.settings, r.local);
+      if (r.push) save("config", r.push);
     }
 
     /* una sola sincronizzazione alla volta; le richieste nel frattempo ne accodano un'altra */
@@ -89,16 +109,26 @@ const Diario = (() => {
       running = (async () => {
         try {
           do { again = false; await syncOnce(); } while (again);
-          status.last = new Date().toISOString();
-          setStatus("idle");
-          emit("data");
-          return true;
         } catch (e) {
+          running = null;
           setStatus("errore", e && e.message ? e.message : "errore sconosciuto");
           return false;
-        } finally { running = null; }
+        }
+        running = null;          // prima degli avvisi: chi salva in risposta avvia una nuova sincronizzazione
+        status.last = new Date().toISOString();
+        setStatus("idle");
+        shareSettings();
+        emit("data");
+        return true;
       })();
       return running;
+    }
+
+    /* ultima modifica delle schede arrivata nel repository (vista da questo dispositivo) */
+    function lastSaved() {
+      const times = [read(K.saved, null), ...(cache().watchlist || []).map((x) => x.updated_at)]
+        .map((t) => Date.parse(t)).filter(isFinite);
+      return times.length ? new Date(Math.max(...times)).toISOString() : null;
     }
 
     /* "salvato / da sincronizzare / errore" */
@@ -116,7 +146,7 @@ const Diario = (() => {
     const setNewsEnabled = (v) => { write(K.news, v === true); emit("data"); };
 
     return { connection, connected, items, save, remove, connect, disconnect, clearLocal, sync, syncState, queue, cache,
-      newsEnabled, setNewsEnabled, on: (f) => listeners.push(f),
+      newsEnabled, setNewsEnabled, shareSettings, lastSaved, auto: () => read(K.auto, null), synced: () => status.last !== null, on: (f) => listeners.push(f),
       drafts: () => read(K.drafts, {}) || {}, setDrafts: (d) => write(K.drafts, d) };
   }
 

@@ -44,6 +44,12 @@ const Lean = (() => {
     return out;
   }
 
+  /* campi «Esegui» copiati dall'esito TEORICO e non confermati: non sono un'operazione reale */
+  function theoryCopy(item) {
+    const d = (item && item.do) || {}, a = d.auto;
+    return !!a && a.modo === "teorico" && !a.confermato && d.prezzo_ingresso === a.prezzo_ingresso && d.data_ingresso === a.data_ingresso;
+  }
+
   /* piano rispettato: null se le domande non hanno risposta; false se almeno una è «no» */
   function planRespected(item) {
     const r = (item.check && item.check.regole_rispettate) || {};
@@ -79,11 +85,11 @@ const Lean = (() => {
   function stats(items, feeFor = () => null) {
     const live = (items || []).filter((x) => !x.deleted);
     const done = live.filter((x) => x.stato === "chiusa" || x.stato === "analizzata");
-    const m = done.map((x) => metrics(x, feeFor(x.region)));
+    const m = done.filter((x) => !theoryCopy(x)).map((x) => metrics(x, feeFor(x.region)));
     const rs = m.map((x) => x.r).filter((x) => x !== null);
     const eur = m.map((x) => x.eur).filter((x) => x !== null);
     const resp = done.map(planRespected).filter((x) => x !== null);
-    const esiti = MOTIVI.map(([k, label]) => ({ id: k, label, n: done.filter((x) => outcome(x) === k).length })).filter((x) => x.n);
+    const esiti = MOTIVI.map(([k, label]) => ({ id: k, label, n: done.filter((x) => !theoryCopy(x) && outcome(x) === k).length })).filter((x) => x.n);
     const delays = live.filter((x) => x.stato === "analizzata" && x.origine && x.origine.scan_date && x.act && x.act.data_analisi)
       .map((x) => (Date.parse(x.act.data_analisi) - Date.parse(x.origine.scan_date)) / 864e5).filter((x) => isFinite(x) && x >= 0);
     return {
@@ -123,7 +129,7 @@ const Lean = (() => {
   const findFromScan = (items, ticker, region, scanDate) => (items || []).find((x) => !x.deleted && x.ticker === ticker
     && x.region === region && x.origine && x.origine.scan_date === scanDate) || null;
 
-  return { STATI, ERRORI, REGOLE, MOTIVI, CHECKLIST, metrics, planRespected, outcome, canAnalyze, pareto, stats, fromScan, findFromScan };
+  return { STATI, ERRORI, REGOLE, MOTIVI, CHECKLIST, metrics, theoryCopy, planRespected, outcome, canAnalyze, pareto, stats, fromScan, findFromScan };
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = Lean;

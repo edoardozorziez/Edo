@@ -166,17 +166,21 @@ def event_out(tipo: str, price: float, seduta: str | None, ts: datetime | None, 
 
 
 def replay(setup: dict, opens, highs, lows, closes, max_sedute: int = 10, days: list[str] | None = None,
-           intraday=None, orari: bool = False) -> dict:
+           intraday=None, orari: bool = False, open_fill: float | None = None) -> dict:
     """Come `simulator.simulate`, ma risolvendo l'ordine dei prezzi.
 
     intraday(i, ambigua) -> None (seduta troppo vecchia) oppure lista di (intervallo, righe) in ordine di
     preferenza; righe = (istante con fuso, open, high, low, close). Con `orari=True` viene chiamata anche per le
-    sedute non ambigue in cui succede qualcosa, per sapere a che ora.
+    sedute non ambigue in cui succede qualcosa, per sapere a che ora. Con `open_fill` la posizione e' GIA' aperta a
+    quel prezzo nella prima seduta (operazione reale dell'utente): la prima barra deve partire da `open_fill`.
 
     Ritorna le chiavi di `simulate` piu': r_giornaliero (motore v3), r_max (caso migliore; = r se non ci sono
     dubbi), ambigua (codice AMB_*), risoluzione (giornaliera | intraday_5m | intraday_1h | prudente),
     sedute_ambigue, sedute_risolte, eventi."""
-    base = simulate(setup, opens, highs, lows, closes, max_sedute)
+    if open_fill is None:
+        base = simulate(setup, opens, highs, lows, closes, max_sedute)
+    else:
+        base = {"status": "aperto", "reason": None, "note": None, "fill": float(open_fill), "r": None}
     extra = {"r_giornaliero": base["r"], "r_max": base["r"], "ambigua": AMB_NESSUNA, "risoluzione": None,
              "sedute_ambigue": 0, "sedute_risolte": 0, "eventi": []}
     if base["status"] in ("in_attesa", "non_eseguito"):
@@ -193,7 +197,8 @@ def replay(setup: dict, opens, highs, lows, closes, max_sedute: int = 10, days: 
         o, h, lo, c = float(opens[i]), float(highs[i]), float(lows[i]), float(closes[i])
         return (o, h, lo, c) if k > 0 else (-o, -lo, -h, -c)
 
-    states = [_State("wait", False, None, None, None, None)]
+    states = [_State("wait", False, None, None, None, None) if open_fill is None else
+              _State("open", False, None, None, None, None, (("ingresso", fill, 0, None, None),))]
     ambiguous = resolved = 0
     worst_code, used = AMB_NESSUNA, set()
     last = 0

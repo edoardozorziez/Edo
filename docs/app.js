@@ -76,10 +76,36 @@ function loadSettings() {
     sogliaCosti: num(s.sogliaCosti, DEFAULT_SETTINGS.sogliaCosti),
     showShort: s.showShort === true,
     fees,
+    updated_at: typeof s.updated_at === "string" ? s.updated_at : undefined,
   };
 }
 function saveSettings() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state.settings)); } catch (_) { /* modalità privata */ }
+}
+
+/* importo, soglia e commissioni cambiati: segna l'ora e (se collegato) copia in config.json del repo privato */
+let shareTimer = null;
+function changedSettings() {
+  state.settings.updated_at = new Date().toISOString();
+  saveSettings();
+  clearTimeout(shareTimer);
+  shareTimer = setTimeout(() => { if (diario.connected()) diario.shareSettings(); }, 1500);
+}
+/* impostazioni arrivate da un altro dispositivo */
+function reloadSettings() {
+  const s = loadSettings();
+  if (s.updated_at === state.settings.updated_at) return false;
+  state.settings = s;
+  state.amounts.clear();
+  showSettings();
+  return true;
+}
+function showSettings() {
+  const s = state.settings;
+  const put = (id, v) => { const el = document.getElementById(id); if (el && el !== document.activeElement) el.value = String(v); };
+  put("s-importo", s.importoTipico);
+  put("s-soglia", s.sogliaCosti);
+  for (const [k] of REGIONS) for (const [field] of FEE_FIELDS) put(`fee-${k}-${field}`, s.fees[k][field]);
 }
 
 /* ---------- caricamento dati ---------- */
@@ -503,13 +529,13 @@ function bindSettings() {
   const $ = (id) => document.getElementById(id);
   const readNum = (el, apply) => el.addEventListener("input", () => {
     const v = parseFloat(el.value.replace(",", "."));
-    if (isFinite(v) && v >= 0) { apply(v); saveSettings(); }
+    if (isFinite(v) && v >= 0) apply(v);
   });
   $("s-importo").value = s.importoTipico;
   $("s-soglia").value = s.sogliaCosti;
   $("s-short").checked = s.showShort;
-  readNum($("s-importo"), (v) => { state.settings.importoTipico = v; state.amounts.clear(); renderList(); });
-  readNum($("s-soglia"), (v) => { state.settings.sogliaCosti = v; renderList(); });
+  readNum($("s-importo"), (v) => { state.settings.importoTipico = v; changedSettings(); state.amounts.clear(); renderList(); });
+  readNum($("s-soglia"), (v) => { state.settings.sogliaCosti = v; changedSettings(); renderList(); });
   $("s-short").addEventListener("change", () => { state.settings.showShort = $("s-short").checked; saveSettings(); renderList(); });
 
   const groups = $("fee-groups");
@@ -518,7 +544,7 @@ function bindSettings() {
     const grid = h("div", { class: "fee-grid" });
     for (const [field, text] of FEE_FIELDS) {
       const inp = h("input", { id: `fee-${k}-${field}`, type: "number", min: "0", step: "any", inputmode: "decimal", value: String(s.fees[k][field]) });
-      readNum(inp, (v) => { state.settings.fees[k][field] = v; renderList(); renderFeeWarnings(); });
+      readNum(inp, (v) => { state.settings.fees[k][field] = v; changedSettings(); renderList(); renderFeeWarnings(); });
       grid.append(h("label", {}, text, inp));
     }
     g.append(grid, h("p", { class: "info", id: "feewarn-" + k, hidden: true, text: "Imposta le commissioni del tuo broker per questa regione: finché sono a zero i guadagni netti sono al lordo." }));
@@ -544,7 +570,11 @@ function bindSettings() {
   await Promise.all([loadArchiveIndex(), loadData()]);
   renderAll();
   window.addEventListener("online", () => diario.sync());
-  diario.on((kind) => { if (kind === "data") for (const f of state.bars) f(); });
+  diario.on((kind) => {
+    if (kind !== "data") return;
+    if (reloadSettings()) renderAll();
+    else for (const f of state.bars) f();
+  });
   diario.sync();             // se collegato: allinea la watchlist e invia le modifiche in coda
   window.__screener = { state }; // utile per verifiche manuali
 })();
