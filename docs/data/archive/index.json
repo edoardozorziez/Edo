@@ -310,6 +310,17 @@
     "tickers": {
      "0316.HK": "HKD"
     }
+   },
+   "us": {
+    "generated_utc": "2026-12-30T23:09:04Z",
+    "results": 5,
+    "tickers": {
+     "NOG": "USD",
+     "TNDM": "USD",
+     "JBLU": "USD",
+     "UA": "USD",
+     "WING": "USD"
+    }
    }
   }
  }
