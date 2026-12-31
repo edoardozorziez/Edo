@@ -335,6 +335,20 @@
     "generated_utc": "2026-12-31T17:51:49Z",
     "results": 0,
     "tickers": {}
+   },
+   "us": {
+    "generated_utc": "2026-12-31T22:10:02Z",
+    "results": 8,
+    "tickers": {
+     "AVPT": "USD",
+     "BTU": "USD",
+     "JBLU": "USD",
+     "ALK": "USD",
+     "CVSA": "USD",
+     "DCH": "USD",
+     "LBRT": "USD",
+     "WS": "USD"
+    }
    }
   }
  }
