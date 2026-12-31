@@ -330,6 +330,11 @@
     "tickers": {
      "CSC.AX": "AUD"
     }
+   },
+   "europe": {
+    "generated_utc": "2026-12-31T17:51:49Z",
+    "results": 0,
+    "tickers": {}
    }
   }
  }
