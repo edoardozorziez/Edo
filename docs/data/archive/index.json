@@ -322,6 +322,15 @@
      "WING": "USD"
     }
    }
+  },
+  "2026-12-31": {
+   "asia": {
+    "generated_utc": "2026-12-31T09:11:36Z",
+    "results": 1,
+    "tickers": {
+     "CSC.AX": "AUD"
+    }
+   }
   }
  }
 }
