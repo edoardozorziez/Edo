@@ -5,7 +5,7 @@
  "updated": {
   "asia": "2027-01-01T09:13:05Z",
   "europe": "2027-01-01T17:42:12Z",
-  "us": "2026-12-31T22:10:03Z"
+  "us": "2027-01-01T22:06:32Z"
  },
  "trades": [
   {
@@ -3172,7 +3172,7 @@
    "x2": null,
    "t1_hit": false,
    "mfe": 0.2701,
-   "mae": -0.5841,
+   "mae": -0.6217,
    "fill_date": "2026-12-30",
    "exit_date": null,
    "risoluzione": "giornaliera",
