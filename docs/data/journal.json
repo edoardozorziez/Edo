@@ -3,7 +3,7 @@
  "start": "2026-12-22",
  "max_sedute": 10,
  "updated": {
-  "asia": "2026-12-31T09:11:36Z",
+  "asia": "2027-01-01T09:13:05Z",
   "europe": "2026-12-31T17:51:50Z",
   "us": "2026-12-31T22:10:03Z"
  },
@@ -3220,7 +3220,7 @@
    "max_sedute": 10,
    "status": "aperto",
    "reason": null,
-   "note": null,
+   "note": "mancano i dati del 2026-12-31: riprovo alla prossima scansione",
    "r": null,
    "sessions": 1,
    "fill": 159.42,
